@@ -84,3 +84,13 @@ python scripts/run_tanda4.py
 ```
 
 [Correr la cuarta tanda](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/correr_tanda4.ipynb)
+
+## Quinta tanda
+
+Barrido sobre la misma ResNet-56, en `resultados/tanda5/`. Varía el ancho de cada etapa, la poda de canales internos (30, 50 y 70 %), Tucker sobre las 3×3, la destilación (alpha 0, 0.5 y 0.9) y las épocas. Tres recetas además proyectan los pesos a int8 y ajustan unas épocas, que es la idea de TQT de ESP-DL y de la poda estructurada seguida de QAT. Al terminar escribe `niveles.json`: accuracy de validación float y tamaño estimado, no el int8 del test.
+
+```bash
+python scripts/run_tanda5.py
+```
+
+[Correr la quinta tanda](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/correr_tanda5.ipynb)
