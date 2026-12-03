@@ -2,3 +2,4 @@
 {"estado": "empezada", "cuando": "2026-12-03T14:46:40", "epocas": 10, "batch": 64, "device": "cpu", "solo": null, "carpeta": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10"}
 {"estado": "reanudada", "cuando": "2026-12-03T19:19:12", "epocas": 10, "batch": 128, "device": "cuda", "solo": null, "carpeta": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10", "saltadas": ["cuantizacion", "poda"]}
 {"estado": "modelo_listo", "cuando": "2026-12-03T19:23:16", "nombre": "factorizacion", "epocas": 10, "carpeta": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10", "accuracy_val": 0.6728, "segundos": 243.9, "error": null}
+{"estado": "modelo_listo", "cuando": "2026-12-03T19:24:21", "nombre": "arquitectura", "epocas": 10, "carpeta": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10", "accuracy_val": 0.4054, "segundos": 60.8, "error": null}
