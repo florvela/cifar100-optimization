@@ -12,6 +12,8 @@ arquitectura chica y destilación. No hay nada en paralelo.
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
 import time
 import traceback
@@ -31,6 +33,49 @@ PRUEBAS = [
     ("arquitectura", arquitectura.ejecutar),
     ("destilacion", destilacion.ejecutar),
 ]
+REMOTO = "https://github.com/florvela/cifar100-optimization.git"
+
+
+def _relativo(ruta: Path) -> str:
+    try:
+        return str(ruta.resolve().relative_to(RAIZ))
+    except ValueError:
+        return str(ruta)
+
+
+def subir_progreso(carpeta: Path, mensaje: str) -> None:
+    """Commit y push de esta corrida. Solo corre si el notebook dejó GITHUB_TOKEN."""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        return
+    rutas = ["resultados/optimizaciones/indice.jsonl", _relativo(carpeta)]
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    try:
+        subprocess.run(["git", "add", "--", *rutas], cwd=RAIZ, check=True)
+        commit = subprocess.run(
+            [
+                "git", "-c", "user.email=colab@users.noreply.github.com", "-c", "user.name=colab",
+                "commit", "-m", mensaje, "--", *rutas,
+            ],
+            cwd=RAIZ, capture_output=True, text=True,
+        )
+        if commit.returncode != 0:
+            print(commit.stdout)
+            print(commit.stderr)
+            print("  No se creó un commit. La corrida sigue.", flush=True)
+            return
+        push = subprocess.run(
+            ["git", "push", f"https://x-access-token:{token}@{REMOTO.removeprefix('https://')}", "HEAD:main"],
+            cwd=RAIZ, capture_output=True, text=True, env=env,
+        )
+        print(push.stderr.replace(token, "***"))
+        if push.returncode == 0:
+            print(f"  Push listo: {mensaje}", flush=True)
+        else:
+            print("  El push falló. La corrida sigue.", flush=True)
+    except Exception as exc:  # noqa: BLE001 — un fallo de git no tiene que cortar el entrenamiento
+        print(f"  No pude subir ({type(exc).__name__}: {exc}). La corrida sigue.", flush=True)
 
 
 def main() -> int:
@@ -74,6 +119,17 @@ def main() -> int:
         resultado["segundos"] = round(time.perf_counter() - inicio, 1)
         resultados.append(resultado)
         ruta.write_text(json.dumps(resultados, indent=2, ensure_ascii=False) + "\n")
+        anotar_indice({
+            "estado": "modelo_listo",
+            "cuando": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "nombre": resultado.get("nombre", nombre),
+            "epocas": args.epocas,
+            "carpeta": str(carpeta),
+            "accuracy_val": resultado.get("accuracy_val"),
+            "segundos": resultado["segundos"],
+            "error": resultado.get("error"),
+        })
+        subir_progreso(carpeta, f"Resultados de {resultado.get('nombre', nombre)}, {args.epocas} épocas.")
 
     print("\nResumen", flush=True)
     for resultado in resultados:
@@ -99,6 +155,7 @@ def main() -> int:
         ],
     })
     print(f"\nGuardado en {ruta}", flush=True)
+    subir_progreso(carpeta, f"Corrida completa, {args.epocas} épocas.")
     return 1 if fallos else 0
 
 

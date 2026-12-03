@@ -41,4 +41,4 @@ evaluador y baseline). El archivo original de la materia no se mueve.
 
 [Ver métricas e imágenes](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/visualizar_resultados.ipynb)
 
-El enlace abre el notebook cuando esos archivos están en `main`. En Colab conviene una T4: el notebook clona el repo, corre `scripts/run_optimizations.py` y, si hay un token de GitHub, sube la carpeta de esa corrida. Si no, descarga un zip con los JSON, los `.pth` y los `.onnx`.
+El enlace abre el notebook cuando esos archivos están en `main`. En Colab conviene una T4: el notebook clona el repo, corre `scripts/run_optimizations.py` y, si hay un token de GitHub, sube cada modelo apenas termina. Si no hay token, o el push falla, descarga un zip con los JSON, los `.pth` y los `.onnx`.
