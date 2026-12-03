@@ -14,6 +14,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/medir_baseline.py
 python scripts/ver_salida.py
+python scripts/run_optimizations.py
+```
+
+`run_optimizations.py` corre las pruebas en serie. Elige solo CUDA, si no Metal, y si no CPU. En CUDA usa batch 128 y float16. Por defecto son 2 épocas. Cada corrida crea su carpeta en `resultados/optimizaciones/` (`fecha_epocas-N`). Correr de nuevo con `--epocas 5` no pisa la anterior. Una sola prueba:
+
+```bash
+python scripts/run_optimizations.py --solo poda --epocas 5
 ```
 
 El informe queda en `resultados/baseline_local.txt` y `resultados/baseline_local.json`.
@@ -22,5 +29,16 @@ La accuracy es sobre las 5 000 imágenes de validación que arma `datos.py`
 (semilla fija). El test de 10 000 no se usa. La primera corrida descarga
 CIFAR-100 a `.cache/`.
 
-Esta medición no reemplaza a `evaluar.py`. El entorno es Python 3.11,
+Esta medición no reemplaza a `evaluar.py`. El entorno local es Python 3.11,
 la última versión que acepta el TP (`requires-python < 3.12`).
+
+Lo del enunciado que usa este repo está copiado en `curso/` (datos, modelo,
+evaluador y baseline). El archivo original de la materia no se mueve.
+
+## Colab, con GPU
+
+[Correr las optimizaciones](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/correr_optimizaciones.ipynb)
+
+[Ver métricas e imágenes](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/visualizar_resultados.ipynb)
+
+El enlace abre el notebook cuando esos archivos están en `main`. En Colab conviene una T4: el notebook clona el repo, corre `scripts/run_optimizations.py` y, si hay un token de GitHub, sube la carpeta de esa corrida. Si no, descarga un zip con los JSON, los `.pth` y los `.onnx`.
