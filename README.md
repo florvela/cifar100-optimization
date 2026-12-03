@@ -70,3 +70,17 @@ python scripts/run_tanda3.py --epocas 100
 ```
 
 [Correr la tercera tanda](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/correr_tanda3.ipynb)
+
+## Cuarta tanda
+
+Tres podas de la ResNet-56 del baseline, una por nivel, en `resultados/tanda4/`. La profundidad no cambia. No usa las redes de las tandas 2 y 3.
+
+- `tanda4_bronce.py`: la ResNet-56 podada a 8-13-24 canales, 50 épocas. 23.6 M MACs, 24 KB.
+- `tanda4_plata.py`: la misma red podada a 4-8-16, 70 épocas. 7.94 M MACs, 12 KB.
+- `tanda4_oro.py`: la misma red podada a 2-4-7, 90 épocas. 1.86 M MACs, 6 KB.
+
+```bash
+python scripts/run_tanda4.py
+```
+
+[Correr la cuarta tanda](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/correr_tanda4.ipynb)
