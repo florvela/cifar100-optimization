@@ -1,3 +1,4 @@
 {"estado": "empezada", "cuando": "2026-12-03T21:15:54", "epocas": 100, "batch": 128, "device": "cuda", "solo": null, "carpeta": "/content/cifar100-optimization/resultados/tanda3/20261203-211554_epocas-100", "saltadas": []}
 {"estado": "modelo_listo", "cuando": "2026-12-03T21:31:05", "nombre": "oro", "epocas": 100, "carpeta": "/content/cifar100-optimization/resultados/tanda3/20261203-211554_epocas-100", "accuracy_val": 0.4616, "segundos": 911.5, "error": null}
 {"estado": "modelo_listo", "cuando": "2026-12-03T21:45:43", "nombre": "plata", "epocas": 100, "carpeta": "/content/cifar100-optimization/resultados/tanda3/20261203-211554_epocas-100", "accuracy_val": 0.572, "segundos": 875.1, "error": null}
+{"estado": "modelo_listo", "cuando": "2026-12-03T22:05:04", "nombre": "bronce", "epocas": 100, "carpeta": "/content/cifar100-optimization/resultados/tanda3/20261203-211554_epocas-100", "accuracy_val": 0.6274, "segundos": 1157.4, "error": null}
