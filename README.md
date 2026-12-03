@@ -56,3 +56,17 @@ python scripts/run_tanda2.py --epocas 80
 ```
 
 [Correr la segunda tanda](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/correr_tanda2.ipynb)
+
+## Tercera tanda
+
+La segunda tanda se quedó corta de accuracy con esas formas. Esta no las modifica y escribe en `resultados/tanda3/`:
+
+- `tanda3_oro.py`: stem con stride 2 y ancho 8-16-24, 1.78 M MACs, 6 KB de pico.
+- `tanda3_plata.py`: la etapa de 8×8 pasa a 40 canales, 7.86 M MACs, 24 KB.
+- `tanda3_bronce.py`: la etapa de 32×32 pasa a 10 canales, 19.2 M MACs, 30 KB.
+
+```bash
+python scripts/run_tanda3.py --epocas 100
+```
+
+[Correr la tercera tanda](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/correr_tanda3.ipynb)
