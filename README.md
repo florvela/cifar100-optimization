@@ -42,3 +42,17 @@ evaluador y baseline). El archivo original de la materia no se mueve.
 [Ver métricas e imágenes](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/visualizar_resultados.ipynb)
 
 El enlace abre el notebook cuando esos archivos están en `main`. En Colab conviene una T4: el notebook clona el repo, corre `scripts/run_optimizations.py` y, si hay un token de GitHub, sube cada modelo apenas termina. Si no hay token, o el push falla, descarga un zip con los JSON, los `.pth` y los `.onnx`.
+
+## Segunda tanda
+
+La poda y la factorización de la primera tanda no bajan el pico de 48 KB ni entran en los MACs de Bronce. La segunda tanda no modifica esos archivos ni escribe en `resultados/optimizaciones`. Entrena tres redes nuevas con destilación, en `resultados/tanda2/`:
+
+- `destilacion_oro.py`: ancho 4-8-16, 1.75 M MACs, 12 KB de pico.
+- `destilacion_plata.py`: la red chica de la primera tanda, 6.78 M MACs, 24 KB, con muchas más épocas.
+- `destilacion_bronce.py`: el mismo ancho y el doble de bloques, 13.9 M MACs, 24 KB.
+
+```bash
+python scripts/run_tanda2.py --epocas 80
+```
+
+[Correr la segunda tanda](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/correr_tanda2.ipynb)
