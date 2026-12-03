@@ -1,0 +1,7 @@
+# Python 3.11. El TP pide >=3.10,<3.12 (esp-ppq no entra en 3.12).
+torch>=2.2
+numpy>=1.26
+pillow>=10
+pyarrow>=15
+onnx>=1.16
+onnxsim>=0.4.36

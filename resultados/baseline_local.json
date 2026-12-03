@@ -1,0 +1,2413 @@
+{
+  "paso": "baseline_local",
+  "descripcion": "ResNet-56 float32, sin compresión",
+  "fecha": "2026-12-03",
+  "origen": {
+    "pth": "/Users/prisci/Documents/MIA/IAE/repo-de-la-materia/IA_Embebida/evaluaciones/tp_cifar100/baseline_resnet56.pth",
+    "onnx": "/Users/prisci/Documents/MIA/IAE/repo-de-la-materia/IA_Embebida/evaluaciones/tp_cifar100/baseline_resnet56.onnx"
+  },
+  "cfg": {
+    "stem": [
+      16,
+      1
+    ],
+    "stages": [
+      [
+        "basic",
+        16,
+        9,
+        1,
+        1
+      ],
+      [
+        "basic",
+        32,
+        9,
+        2,
+        1
+      ],
+      [
+        "basic",
+        64,
+        9,
+        2,
+        1
+      ]
+    ]
+  },
+  "maquina": {
+    "sistema": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2",
+    "cpu_count": 8,
+    "torch": "2.15.0",
+    "hilos_torch": 4,
+    "mps": true
+  },
+  "tamano": {
+    "pth_bytes": 3581869,
+    "onnx_bytes": 3467716,
+    "state_dict_bytes": 3463960,
+    "parametros_bytes_float32": 3446480,
+    "buffers_bytes_float32": 17480
+  },
+  "perfil": {
+    "parametros": 861620,
+    "buffers": 4313,
+    "macs": 125753600,
+    "logits_shape": [
+      1,
+      100
+    ],
+    "por_resolucion": [
+      {
+        "resolucion": "32x32",
+        "macs": 42909696,
+        "params": 41904,
+        "capas": 19
+      },
+      {
+        "resolucion": "16x16",
+        "macs": 41418752,
+        "params": 161792,
+        "capas": 19
+      },
+      {
+        "resolucion": "8x8",
+        "macs": 41418752,
+        "params": 647168,
+        "capas": 19
+      },
+      {
+        "resolucion": "fc",
+        "macs": 6400,
+        "params": 6500,
+        "capas": 1
+      }
+    ],
+    "top_macs": [
+      {
+        "nombre": "features.1.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.1.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.2.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.2.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.3.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.3.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.4.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.4.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      }
+    ],
+    "activacion_mas_grande": {
+      "nombre": "features.0.0",
+      "salida": [
+        1,
+        16,
+        32,
+        32
+      ],
+      "bytes_float32": 65536,
+      "bytes_int8": 16384
+    },
+    "capas": [
+      {
+        "nombre": "features.0.0",
+        "tipo": "Conv2d",
+        "params": 432,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 442368,
+        "cin": 3,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.0.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.1.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.1.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.1.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.1.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.2.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.2.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.2.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.2.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.3.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.3.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.3.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.3.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.4.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.4.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.4.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.4.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.5.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.5.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.5.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.5.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.6.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.6.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.6.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.6.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.7.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.7.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.7.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.7.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.8.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.8.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.8.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.8.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.9.c1.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.9.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.9.c2.0",
+        "tipo": "Conv2d",
+        "params": 2304,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 2359296,
+        "cin": 16,
+        "cout": 16,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.9.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 32,
+        "salida": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.10.atajo.0",
+        "tipo": "Conv2d",
+        "params": 512,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 131072,
+        "cin": 16,
+        "cout": 32,
+        "kernel": [
+          1,
+          1
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.10.atajo.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.10.c1.0",
+        "tipo": "Conv2d",
+        "params": 4608,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 1179648,
+        "cin": 16,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.10.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.10.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.10.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.11.c1.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.11.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.11.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.11.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.12.c1.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.12.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.12.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.12.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.13.c1.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.13.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.13.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.13.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.14.c1.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.14.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.14.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.14.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.15.c1.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.15.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.15.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.15.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.16.c1.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.16.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.16.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.16.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.17.c1.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.17.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.17.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.17.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.18.c1.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.18.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.18.c2.0",
+        "tipo": "Conv2d",
+        "params": 9216,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 2359296,
+        "cin": 32,
+        "cout": 32,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.18.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 64,
+        "salida": [
+          1,
+          32,
+          16,
+          16
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.19.atajo.0",
+        "tipo": "Conv2d",
+        "params": 2048,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 131072,
+        "cin": 32,
+        "cout": 64,
+        "kernel": [
+          1,
+          1
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.19.atajo.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.19.c1.0",
+        "tipo": "Conv2d",
+        "params": 18432,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 1179648,
+        "cin": 32,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.19.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.19.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.19.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.20.c1.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.20.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.20.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.20.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.21.c1.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.21.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.21.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.21.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.22.c1.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.22.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.22.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.22.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.23.c1.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.23.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.23.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.23.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.24.c1.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.24.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.24.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.24.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.25.c1.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.25.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.25.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.25.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.26.c1.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.26.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.26.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.26.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.27.c1.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.27.c1.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "features.27.c2.0",
+        "tipo": "Conv2d",
+        "params": 36864,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 2359296,
+        "cin": 64,
+        "cout": 64,
+        "kernel": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "groups": 1
+      },
+      {
+        "nombre": "features.27.c2.1",
+        "tipo": "BatchNorm2d",
+        "params": 128,
+        "salida": [
+          1,
+          64,
+          8,
+          8
+        ],
+        "macs": 0
+      },
+      {
+        "nombre": "fc",
+        "tipo": "Linear",
+        "params": 6500,
+        "salida": [
+          1,
+          100
+        ],
+        "macs": 6400,
+        "cin": 64,
+        "cout": 100
+      }
+    ]
+  },
+  "estaticas_oficiales": {
+    "disponible": true,
+    "parametros": 859492,
+    "macs": 125753600,
+    "pico_activaciones_bytes": 49152,
+    "pico_en": "Conv /features/features.1/c2/c2.0/Conv",
+    "ops_no_permitidos": [],
+    "errores_interfaz": []
+  },
+  "latencia_batch": 1,
+  "latencia": [
+    {
+      "device": "cpu",
+      "batch": 1,
+      "warmup": 20,
+      "repeticiones": 100,
+      "precision": "float32",
+      "layout": "NCHW",
+      "ms_media_bucle": 6.1759150004945695,
+      "ms_por_imagen": 6.1759150004945695,
+      "imagenes_por_segundo": 161.91932692077523,
+      "ms_media": 6.057130816625431,
+      "ms_mediana": 6.054707977455109,
+      "ms_std": 0.7783317076115274,
+      "ms_min": 4.788583028130233,
+      "ms_p95": 7.33885204535909,
+      "ms_max": 8.564666961319745
+    },
+    {
+      "device": "mps",
+      "batch": 1,
+      "warmup": 20,
+      "repeticiones": 100,
+      "precision": "float32",
+      "layout": "NCHW",
+      "ms_media_bucle": 7.786960829980671,
+      "ms_por_imagen": 7.786960829980671,
+      "imagenes_por_segundo": 128.41980611355947,
+      "ms_media": 8.17836960311979,
+      "ms_mediana": 7.9927920014597476,
+      "ms_std": 0.38432234068524973,
+      "ms_min": 7.739166030660272,
+      "ms_p95": 8.723754767561331,
+      "ms_max": 10.109708062373102
+    }
+  ],
+  "accuracy_val": {
+    "split": "val",
+    "n": 5000,
+    "top1": 0.728,
+    "device": "cpu",
+    "batch": 128,
+    "segundos": 23.55,
+    "ejemplo": {
+      "real": 39,
+      "real_nombre": "keyboard",
+      "pred": 39,
+      "pred_nombre": "keyboard",
+      "confianza": 0.22771279513835907,
+      "top5": [
+        {
+          "clase": 39,
+          "nombre": "keyboard",
+          "prob": 0.22771279513835907
+        },
+        {
+          "clase": 20,
+          "nombre": "chair",
+          "prob": 0.2102501392364502
+        },
+        {
+          "clase": 86,
+          "nombre": "telephone",
+          "prob": 0.164554163813591
+        },
+        {
+          "clase": 5,
+          "nombre": "bed",
+          "prob": 0.08138509839773178
+        },
+        {
+          "clase": 22,
+          "nombre": "clock",
+          "prob": 0.07869783788919449
+        }
+      ]
+    }
+  },
+  "referencia_enunciado": {
+    "parametros": 859492,
+    "pesos_bytes": 971760,
+    "macs": 125753600,
+    "pico_activaciones_bytes": 49152,
+    "acc_int8": 0.7183,
+    "acc_float": 0.7206
+  },
+  "niveles": [
+    {
+      "nombre": "Bronce",
+      "pesos_max": 163840,
+      "activ_max": 32768,
+      "macs_max": 30000000,
+      "acc_min": 0.63
+    },
+    {
+      "nombre": "Plata",
+      "pesos_max": 131072,
+      "activ_max": 24576,
+      "macs_max": 8000000,
+      "acc_min": 0.62
+    },
+    {
+      "nombre": "Oro",
+      "pesos_max": 65536,
+      "activ_max": 16384,
+      "macs_max": 2000000,
+      "acc_min": 0.52
+    }
+  ]
+}
