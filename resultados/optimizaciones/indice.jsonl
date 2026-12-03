@@ -1,1 +1,2 @@
 {"estado": "empezada", "cuando": "2026-12-03T12:45:09", "epocas": 2, "solo": null, "carpeta": "/Users/prisci/Documents/MIA/IAE/repo-de-la-materia/IA_Embebida/cifar100-optimization/resultados/optimizaciones/20261203-124509_epocas-2"}
+{"estado": "empezada", "cuando": "2026-12-03T14:46:40", "epocas": 10, "batch": 64, "device": "cpu", "solo": null, "carpeta": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10"}

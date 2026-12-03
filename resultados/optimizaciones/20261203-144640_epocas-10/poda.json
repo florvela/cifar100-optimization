@@ -1,0 +1,107 @@
+{
+  "nombre": "poda",
+  "tecnica": "poda estructurada de canales intermedios del bloque residual",
+  "fraccion": 0.5,
+  "canales_quitados": 504,
+  "entrenamiento": {
+    "epocas": 10,
+    "mejor_val": 0.6988,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 1.6219261666827731,
+        "val": 0.5132
+      },
+      {
+        "epoca": 2,
+        "loss": 1.20772432890998,
+        "val": 0.534
+      },
+      {
+        "epoca": 3,
+        "loss": 1.0774530283821955,
+        "val": 0.6016
+      },
+      {
+        "epoca": 4,
+        "loss": 0.9968056105719673,
+        "val": 0.6324
+      },
+      {
+        "epoca": 5,
+        "loss": 0.9298696259180704,
+        "val": 0.6162
+      },
+      {
+        "epoca": 6,
+        "loss": 0.8602665769577026,
+        "val": 0.6442
+      },
+      {
+        "epoca": 7,
+        "loss": 0.7691465148925781,
+        "val": 0.6662
+      },
+      {
+        "epoca": 8,
+        "loss": 0.6635541000154284,
+        "val": 0.6938
+      },
+      {
+        "epoca": 9,
+        "loss": 0.5778856377495659,
+        "val": 0.6974
+      },
+      {
+        "epoca": 10,
+        "loss": 0.5236248864809672,
+        "val": 0.6988
+      }
+    ],
+    "lr": 0.01
+  },
+  "parametros_pytorch": 436676,
+  "parametros_onnx": 435052,
+  "macs": 63232256,
+  "macs_pytorch": 63232256,
+  "pico_activaciones_bytes": 49152,
+  "pico_en": "Add /features/features.1/Add",
+  "ops_no_permitidos": [],
+  "accuracy_val": 0.6988,
+  "latencia_ms": 9.674278179991234,
+  "latencia_device": "cpu",
+  "pth": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10/poda.pth",
+  "onnx": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10/poda.onnx",
+  "pth_bytes": 1854581,
+  "onnx_bytes": 1769935,
+  "por_resolucion": [
+    {
+      "resolucion": "32x32",
+      "macs": 21676032,
+      "params": 21168,
+      "capas": 19
+    },
+    {
+      "resolucion": "16x16",
+      "macs": 20774912,
+      "params": 81152,
+      "capas": 19
+    },
+    {
+      "resolucion": "8x8",
+      "macs": 20774912,
+      "params": 324608,
+      "capas": 19
+    },
+    {
+      "resolucion": "fc",
+      "macs": 6400,
+      "params": 6500,
+      "capas": 1
+    }
+  ],
+  "epocas_pedidas": 10,
+  "device": "cpu",
+  "batch": 64,
+  "carpeta": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10"
+}
