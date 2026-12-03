@@ -1,0 +1,335 @@
+[
+  {
+    "nombre": "bronce",
+    "tecnica": "poda de canales de la ResNet-56 a 8-13-24 y fine-tuning, apuntando a Bronce",
+    "nivel_objetivo": "bronce",
+    "anchos": [
+      8,
+      13,
+      24
+    ],
+    "poda": {
+      "anchos": [
+        8,
+        13,
+        24
+      ],
+      "anchos_base": [
+        16,
+        32,
+        64
+      ],
+      "bloques_por_etapa": 9,
+      "canales_etapa1": 8,
+      "canales_etapa2": 13,
+      "canales_etapa3": 24
+    },
+    "alpha": 0.5,
+    "temperatura": 4.0,
+    "lr": 0.01,
+    "arranque": "filtros de la ResNet-56 baseline",
+    "entrenamiento": {
+      "epocas": 50,
+      "mejor_val": 0.6142,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": 9.82608030005561,
+          "val": 0.124
+        },
+        {
+          "epoca": 2,
+          "loss": 7.238570930480957,
+          "val": 0.208
+        },
+        {
+          "epoca": 3,
+          "loss": 6.041792979939778,
+          "val": 0.264
+        },
+        {
+          "epoca": 4,
+          "loss": 5.454270553927952,
+          "val": 0.332
+        },
+        {
+          "epoca": 5,
+          "loss": 5.110899592505561,
+          "val": 0.3804
+        },
+        {
+          "epoca": 6,
+          "loss": 4.838098813968235,
+          "val": 0.4302
+        },
+        {
+          "epoca": 7,
+          "loss": 4.654229646894667,
+          "val": 0.3914
+        },
+        {
+          "epoca": 8,
+          "loss": 4.4651078453911675,
+          "val": 0.4364
+        },
+        {
+          "epoca": 9,
+          "loss": 4.3619431043836805,
+          "val": 0.449
+        },
+        {
+          "epoca": 10,
+          "loss": 4.247188842010498,
+          "val": 0.4388
+        },
+        {
+          "epoca": 11,
+          "loss": 4.1550189483642574,
+          "val": 0.465
+        },
+        {
+          "epoca": 12,
+          "loss": 4.061922126939562,
+          "val": 0.4754
+        },
+        {
+          "epoca": 13,
+          "loss": 4.0061147644042965,
+          "val": 0.464
+        },
+        {
+          "epoca": 14,
+          "loss": 3.9343373824225534,
+          "val": 0.4864
+        },
+        {
+          "epoca": 15,
+          "loss": 3.8943901841905384,
+          "val": 0.4936
+        },
+        {
+          "epoca": 16,
+          "loss": 3.83412172164917,
+          "val": 0.5158
+        },
+        {
+          "epoca": 17,
+          "loss": 3.7727681617736817,
+          "val": 0.517
+        },
+        {
+          "epoca": 18,
+          "loss": 3.725986542638143,
+          "val": 0.4856
+        },
+        {
+          "epoca": 19,
+          "loss": 3.700841411717733,
+          "val": 0.4726
+        },
+        {
+          "epoca": 20,
+          "loss": 3.6589355218251547,
+          "val": 0.5296
+        },
+        {
+          "epoca": 21,
+          "loss": 3.603477512910631,
+          "val": 0.4874
+        },
+        {
+          "epoca": 22,
+          "loss": 3.5756208843655055,
+          "val": 0.5106
+        },
+        {
+          "epoca": 23,
+          "loss": 3.555932382541233,
+          "val": 0.4906
+        },
+        {
+          "epoca": 24,
+          "loss": 3.5137864511701795,
+          "val": 0.5186
+        },
+        {
+          "epoca": 25,
+          "loss": 3.475717128753662,
+          "val": 0.5432
+        },
+        {
+          "epoca": 26,
+          "loss": 3.4532727425045437,
+          "val": 0.5096
+        },
+        {
+          "epoca": 27,
+          "loss": 3.40759189652337,
+          "val": 0.5148
+        },
+        {
+          "epoca": 28,
+          "loss": 3.3724199144999187,
+          "val": 0.5504
+        },
+        {
+          "epoca": 29,
+          "loss": 3.347232748243544,
+          "val": 0.5566
+        },
+        {
+          "epoca": 30,
+          "loss": 3.3244851579030357,
+          "val": 0.5638
+        },
+        {
+          "epoca": 31,
+          "loss": 3.2867044538286,
+          "val": 0.5488
+        },
+        {
+          "epoca": 32,
+          "loss": 3.2641799480014377,
+          "val": 0.5576
+        },
+        {
+          "epoca": 33,
+          "loss": 3.2325200588650174,
+          "val": 0.5598
+        },
+        {
+          "epoca": 34,
+          "loss": 3.193068331315782,
+          "val": 0.569
+        },
+        {
+          "epoca": 35,
+          "loss": 3.1627092922210696,
+          "val": 0.5728
+        },
+        {
+          "epoca": 36,
+          "loss": 3.132736327701145,
+          "val": 0.583
+        },
+        {
+          "epoca": 37,
+          "loss": 3.102112717522515,
+          "val": 0.5746
+        },
+        {
+          "epoca": 38,
+          "loss": 3.071596454450819,
+          "val": 0.5852
+        },
+        {
+          "epoca": 39,
+          "loss": 3.038949239730835,
+          "val": 0.591
+        },
+        {
+          "epoca": 40,
+          "loss": 3.0079099425421822,
+          "val": 0.6004
+        },
+        {
+          "epoca": 41,
+          "loss": 2.974029741499159,
+          "val": 0.596
+        },
+        {
+          "epoca": 42,
+          "loss": 2.945898760392931,
+          "val": 0.609
+        },
+        {
+          "epoca": 43,
+          "loss": 2.919247550201416,
+          "val": 0.6042
+        },
+        {
+          "epoca": 44,
+          "loss": 2.890187876171536,
+          "val": 0.612
+        },
+        {
+          "epoca": 45,
+          "loss": 2.8623291952345107,
+          "val": 0.6076
+        },
+        {
+          "epoca": 46,
+          "loss": 2.8247442785474988,
+          "val": 0.6102
+        },
+        {
+          "epoca": 47,
+          "loss": 2.8237881645202636,
+          "val": 0.614
+        },
+        {
+          "epoca": 48,
+          "loss": 2.8100336980607774,
+          "val": 0.6128
+        },
+        {
+          "epoca": 49,
+          "loss": 2.7949192087809243,
+          "val": 0.6142
+        },
+        {
+          "epoca": 50,
+          "loss": 2.7987792764875623,
+          "val": 0.613
+        }
+      ],
+      "lr": 0.01
+    },
+    "parametros_pytorch": 132939,
+    "parametros_onnx": 132084,
+    "macs": 23565920,
+    "macs_pytorch": 23565920,
+    "pico_activaciones_bytes": 24576,
+    "pico_en": "Conv /features/features.1/c2/c2.0/Conv",
+    "ops_no_permitidos": [],
+    "accuracy_val": 0.6142,
+    "latencia_ms": 5.576451359997918,
+    "latencia_device": "cuda",
+    "pth": "/content/cifar100-optimization/resultados/tanda4/20261203-222613_epocas-propias/bronce.pth",
+    "onnx": "/content/cifar100-optimization/resultados/tanda4/20261203-222613_epocas-propias/bronce.onnx",
+    "pth_bytes": 641265,
+    "onnx_bytes": 557967,
+    "por_resolucion": [
+      {
+        "resolucion": "32x32",
+        "macs": 10838016,
+        "params": 10584,
+        "capas": 19
+      },
+      {
+        "resolucion": "16x16",
+        "macs": 6885632,
+        "params": 26897,
+        "capas": 19
+      },
+      {
+        "resolucion": "8x8",
+        "macs": 5839872,
+        "params": 91248,
+        "capas": 19
+      },
+      {
+        "resolucion": "fc",
+        "macs": 2400,
+        "params": 2500,
+        "capas": 1
+      }
+    ],
+    "epocas_pedidas": 0,
+    "device": "cuda",
+    "batch": 128,
+    "carpeta": "/content/cifar100-optimization/resultados/tanda4/20261203-222613_epocas-propias",
+    "json": "/content/cifar100-optimization/resultados/tanda4/20261203-222613_epocas-propias/bronce.json",
+    "segundos": 928.6
+  }
+]
