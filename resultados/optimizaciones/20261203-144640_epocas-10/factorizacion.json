@@ -1,0 +1,107 @@
+{
+  "nombre": "factorizacion",
+  "tecnica": "Tucker-2 de las conv 3x3, con el BatchNorm original detrás",
+  "ratio": 0.5,
+  "convs_factorizadas": 55,
+  "entrenamiento": {
+    "epocas": 10,
+    "mejor_val": 0.6728,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 1.8648793054580688,
+        "val": 0.5436
+      },
+      {
+        "epoca": 2,
+        "loss": 1.319699833340115,
+        "val": 0.5778
+      },
+      {
+        "epoca": 3,
+        "loss": 1.1852433300442167,
+        "val": 0.5924
+      },
+      {
+        "epoca": 4,
+        "loss": 1.0969382895257738,
+        "val": 0.604
+      },
+      {
+        "epoca": 5,
+        "loss": 1.0263138748592802,
+        "val": 0.619
+      },
+      {
+        "epoca": 6,
+        "loss": 0.9505885132895575,
+        "val": 0.6258
+      },
+      {
+        "epoca": 7,
+        "loss": 0.8664264532725017,
+        "val": 0.6434
+      },
+      {
+        "epoca": 8,
+        "loss": 0.7834390837139553,
+        "val": 0.6624
+      },
+      {
+        "epoca": 9,
+        "loss": 0.7108707743856642,
+        "val": 0.6704
+      },
+      {
+        "epoca": 10,
+        "loss": 0.6513182827101813,
+        "val": 0.6728
+      }
+    ],
+    "lr": 0.01
+  },
+  "parametros_pytorch": 320410,
+  "parametros_onnx": 318282,
+  "macs": 45969664,
+  "macs_pytorch": 45969664,
+  "pico_activaciones_bytes": 49152,
+  "pico_en": "Add /features/features.1/Add",
+  "ops_no_permitidos": [],
+  "accuracy_val": 0.6728,
+  "latencia_ms": 9.956812460000037,
+  "latencia_device": "cuda",
+  "pth": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10/factorizacion.pth",
+  "onnx": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10/factorizacion.onnx",
+  "pth_bytes": 1455675,
+  "onnx_bytes": 1339092,
+  "por_resolucion": [
+    {
+      "resolucion": "32x32",
+      "macs": 15751168,
+      "params": 15382,
+      "capas": 58
+    },
+    {
+      "resolucion": "16x16",
+      "macs": 15171584,
+      "params": 59264,
+      "capas": 55
+    },
+    {
+      "resolucion": "8x8",
+      "macs": 15040512,
+      "params": 235008,
+      "capas": 54
+    },
+    {
+      "resolucion": "fc",
+      "macs": 6400,
+      "params": 6500,
+      "capas": 1
+    }
+  ],
+  "epocas_pedidas": 10,
+  "device": "cuda",
+  "batch": 128,
+  "carpeta": "/content/cifar100-optimization/resultados/optimizaciones/20261203-144640_epocas-10"
+}
