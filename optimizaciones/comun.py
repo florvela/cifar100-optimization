@@ -85,8 +85,22 @@ def preparar_opciones(args: argparse.Namespace) -> dict:
     }
 
 
+def usar_corrida(carpeta: Path, epocas: int, solo: str | None = None) -> Path:
+    """Sigue en una carpeta que ya tiene modelos de las mismas épocas."""
+    global _CARPETA
+    _CARPETA = carpeta
+    _CORRIDA.clear()
+    _CORRIDA.update({
+        "epocas": epocas,
+        "solo": solo,
+        "carpeta": str(carpeta),
+        "cuando": carpeta.name.split("_epocas-")[0],
+    })
+    return carpeta
+
+
 def iniciar_corrida(epocas: int, solo: str | None = None) -> Path:
-    """Crea una carpeta nueva. Una corrida nunca reutiliza el directorio de otra."""
+    """Crea una carpeta nueva. Otra cantidad de épocas no reutiliza esta."""
     global _CARPETA
     momento = datetime.now().strftime("%Y%m%d-%H%M%S")
     nombre = f"{momento}_epocas-{epocas}"

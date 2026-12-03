@@ -7,6 +7,10 @@ Uso, desde cifar100-optimization:
 
 El orden es fijo y lineal: cuantización, poda, factorización,
 arquitectura chica y destilación. No hay nada en paralelo.
+
+Si ya hay una carpeta `_epocas-N` con un modelo medido (json, pth y onnx),
+esa prueba no se vuelve a entrenar. Las que faltan siguen en esa carpeta.
+Otra cantidad de épocas crea una carpeta nueva.
 """
 
 from __future__ import annotations
@@ -24,7 +28,15 @@ if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
 from optimizaciones import arquitectura, cuantizacion, destilacion, factorizacion, poda  # noqa: E402
-from optimizaciones.comun import anotar_indice, iniciar_corrida, parser_comun, preparar_opciones, texto  # noqa: E402
+from optimizaciones.comun import (  # noqa: E402
+    RESULTADOS,
+    anotar_indice,
+    iniciar_corrida,
+    parser_comun,
+    preparar_opciones,
+    texto,
+    usar_corrida,
+)
 
 PRUEBAS = [
     ("cuantizacion", cuantizacion.ejecutar),
@@ -34,6 +46,61 @@ PRUEBAS = [
     ("destilacion", destilacion.ejecutar),
 ]
 REMOTO = "https://github.com/florvela/cifar100-optimization.git"
+
+
+def carpetas_de_epocas(epocas: int) -> list[Path]:
+    base = RESULTADOS / "optimizaciones"
+    if not base.is_dir():
+        return []
+    marca = f"_epocas-{epocas}"
+    encontradas = []
+    for carpeta in base.iterdir():
+        if not carpeta.is_dir():
+            continue
+        indice = carpeta.name.find(marca)
+        if indice < 0:
+            continue
+        despues = carpeta.name[indice + len(marca):]
+        if despues and despues[0] not in "-_":
+            continue
+        encontradas.append(carpeta)
+    return sorted(encontradas)
+
+
+def prueba_lista(carpeta: Path, nombre: str) -> bool:
+    ruta = carpeta / f"{nombre}.json"
+    if not ruta.is_file() or not (carpeta / f"{nombre}.pth").is_file() or not (carpeta / f"{nombre}.onnx").is_file():
+        return False
+    try:
+        datos = json.loads(ruta.read_text())
+    except json.JSONDecodeError:
+        return False
+    return (
+        datos.get("nombre") == nombre
+        and not datos.get("error")
+        and isinstance(datos.get("accuracy_val"), (int, float))
+    )
+
+
+def donde_esta(epocas: int, nombre: str) -> Path | None:
+    for carpeta in reversed(carpetas_de_epocas(epocas)):
+        if prueba_lista(carpeta, nombre):
+            return carpeta
+    return None
+
+
+def carpeta_para_reanudar(epocas: int, solo: str | None, nombres: list[str]) -> Path | None:
+    candidatas = []
+    for carpeta in carpetas_de_epocas(epocas):
+        resto = carpeta.name.split(f"_epocas-{epocas}", 1)[1]
+        if solo and resto not in ("", f"_{solo}") and not resto.startswith(("-", f"_{solo}-")):
+            continue
+        if solo is None and resto and not resto.startswith("-"):
+            continue
+        candidatas.append(carpeta)
+    if not candidatas:
+        return None
+    return max(candidatas, key=lambda carpeta: (sum(prueba_lista(carpeta, nombre) for nombre in nombres), carpeta.name))
 
 
 def _relativo(ruta: Path) -> str:
@@ -83,7 +150,23 @@ def main() -> int:
     parser.add_argument("--solo", choices=[nombre for nombre, _ in PRUEBAS], help="correr una sola prueba")
     args = parser.parse_args()
     elegidas = [(n, fn) for n, fn in PRUEBAS if args.solo in (None, n)]
-    carpeta = iniciar_corrida(args.epocas, args.solo)
+    hechas = {nombre: donde_esta(args.epocas, nombre) for nombre, _ in elegidas}
+    pendientes = [(n, fn) for n, fn in elegidas if hechas[n] is None]
+    for nombre, _ in elegidas:
+        if hechas[nombre] is not None:
+            print(f"{nombre}: ya medida con {args.epocas} épocas en {hechas[nombre].name}. La salto.", flush=True)
+    if not pendientes:
+        print(f"Con {args.epocas} épocas ya están todas las pruebas pedidas.", flush=True)
+        return 0
+
+    existente = carpeta_para_reanudar(args.epocas, args.solo, [nombre for nombre, _ in elegidas])
+    if existente is not None and any(hechas.values()):
+        carpeta = usar_corrida(existente, args.epocas, args.solo)
+        print(f"Sigo en {carpeta}", flush=True)
+    else:
+        carpeta = iniciar_corrida(args.epocas, args.solo)
+        print(f"Esta corrida se guarda en {carpeta}", flush=True)
+        print("No pisa carpetas de otras cantidades de épocas.", flush=True)
     opciones = preparar_opciones(args)
     print("Pruebas en serie, sin paralelismo.", flush=True)
     print(f"Épocas: {args.epocas}   batch: {opciones['batch']}   device: {opciones['device']}", flush=True)
@@ -91,23 +174,25 @@ def main() -> int:
         print("La cuantización no entrena. El resto sí: en CPU cada época tarda.", flush=True)
     else:
         print("La cuantización no entrena. El resto entrena en la GPU, una prueba por vez.", flush=True)
-    print("Orden: " + ", ".join(nombre for nombre, _ in elegidas), flush=True)
-    print(f"Esta corrida se guarda en {carpeta}", flush=True)
-    print("No pisa carpetas de corridas anteriores.", flush=True)
+    print("Faltan: " + ", ".join(nombre for nombre, _ in pendientes), flush=True)
     anotar_indice({
-        "estado": "empezada",
+        "estado": "reanudada" if any(hechas.values()) else "empezada",
         "cuando": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "epocas": args.epocas,
         "batch": opciones["batch"],
         "device": opciones["device"],
         "solo": args.solo,
         "carpeta": str(carpeta),
+        "saltadas": [nombre for nombre, origen in hechas.items() if origen is not None],
     })
 
     ruta = carpeta / "resumen.json"
     resultados = []
     fallos = 0
     for nombre, ejecutar in elegidas:
+        if hechas[nombre] is not None:
+            resultados.append(json.loads((hechas[nombre] / f"{nombre}.json").read_text()))
+            continue
         inicio = time.perf_counter()
         try:
             resultado = ejecutar(opciones)

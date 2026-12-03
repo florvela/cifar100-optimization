@@ -17,7 +17,7 @@ python scripts/ver_salida.py
 python scripts/run_optimizations.py
 ```
 
-`run_optimizations.py` corre las pruebas en serie. Elige solo CUDA, si no Metal, y si no CPU. En CUDA usa batch 128 y float16. Por defecto son 2 épocas. Cada corrida crea su carpeta en `resultados/optimizaciones/` (`fecha_epocas-N`). Correr de nuevo con `--epocas 5` no pisa la anterior. Una sola prueba:
+`run_optimizations.py` corre las pruebas en serie. Elige solo CUDA, si no Metal, y si no CPU. En CUDA usa batch 128 y float16. Por defecto son 2 épocas. Cada cantidad de épocas tiene su carpeta en `resultados/optimizaciones/` (`fecha_epocas-N`). Si esa carpeta ya tiene un modelo medido, no lo vuelve a entrenar y sigue con el que falta. Otra cantidad de épocas crea una carpeta nueva. Una sola prueba:
 
 ```bash
 python scripts/run_optimizations.py --solo poda --epocas 5
