@@ -1,0 +1,167 @@
+{
+  "nombre": "poda_activaciones",
+  "tanda": "tanda1",
+  "tecnica": "poda estructurada por activaciones",
+  "origen": null,
+  "entrenamiento": {
+    "epocas": 28,
+    "mejor_val": 0.1256,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 10.877175705634222,
+        "val": 0.011
+      },
+      {
+        "epoca": 2,
+        "loss": 10.802839576043024,
+        "val": 0.0092
+      },
+      {
+        "epoca": 3,
+        "loss": 10.70373888481988,
+        "val": 0.017
+      },
+      {
+        "epoca": 4,
+        "loss": 10.379743565707736,
+        "val": 0.022
+      },
+      {
+        "epoca": 5,
+        "loss": 9.976956469217937,
+        "val": 0.0374
+      },
+      {
+        "epoca": 6,
+        "loss": 9.63797092352973,
+        "val": 0.0482
+      },
+      {
+        "epoca": 7,
+        "loss": 9.339903353034126,
+        "val": 0.0466
+      },
+      {
+        "epoca": 8,
+        "loss": 9.077744333733452,
+        "val": 0.0566
+      },
+      {
+        "epoca": 9,
+        "loss": 8.87060269334581,
+        "val": 0.0614
+      },
+      {
+        "epoca": 10,
+        "loss": 8.643690468004015,
+        "val": 0.0808
+      },
+      {
+        "epoca": 11,
+        "loss": 8.478056993611654,
+        "val": 0.0844
+      },
+      {
+        "epoca": 12,
+        "loss": 8.365779904005263,
+        "val": 0.0764
+      },
+      {
+        "epoca": 13,
+        "loss": 8.280569269307454,
+        "val": 0.0912
+      },
+      {
+        "epoca": 14,
+        "loss": 8.239196035257976,
+        "val": 0.108
+      },
+      {
+        "epoca": 15,
+        "loss": 8.17220125579834,
+        "val": 0.0952
+      },
+      {
+        "epoca": 16,
+        "loss": 8.131961944580079,
+        "val": 0.094
+      },
+      {
+        "epoca": 17,
+        "loss": 8.083613758680556,
+        "val": 0.0976
+      },
+      {
+        "epoca": 18,
+        "loss": 8.04015976960924,
+        "val": 0.0994
+      },
+      {
+        "epoca": 19,
+        "loss": 8.013116893174914,
+        "val": 0.1158
+      },
+      {
+        "epoca": 20,
+        "loss": 7.996137246449789,
+        "val": 0.1256
+      },
+      {
+        "epoca": 21,
+        "loss": 7.9501182655334475,
+        "val": 0.1196
+      },
+      {
+        "epoca": 22,
+        "loss": 7.927316079542372,
+        "val": 0.1238
+      },
+      {
+        "epoca": 23,
+        "loss": 7.896609917704264,
+        "val": 0.1168
+      },
+      {
+        "epoca": 24,
+        "loss": 7.890482575141059,
+        "val": 0.115
+      },
+      {
+        "epoca": 25,
+        "loss": 7.870263020748562,
+        "val": 0.1108
+      },
+      {
+        "epoca": 26,
+        "loss": 7.850474537404378,
+        "val": 0.1206
+      },
+      {
+        "epoca": 27,
+        "loss": 7.82000051489936,
+        "val": 0.118
+      },
+      {
+        "epoca": 28,
+        "loss": 7.838350848727756,
+        "val": 0.101
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/poda_activaciones.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/poda_activaciones.onnx",
+  "pendiente_evaluar": true,
+  "detalle": {
+    "anchos": [
+      12,
+      1,
+      5
+    ],
+    "canales_stem_etapa1": 12,
+    "canales_etapa2": 1,
+    "canales_etapa3": 5
+  }
+}
