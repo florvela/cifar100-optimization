@@ -49,6 +49,7 @@ tanda2 poda_magnitud                winograd                             winogra
 tanda2 svd_fc                       destilacion_features                 destilación por features  12.62%   944.3   48.0 125.75 ninguno
 tanda2 svd_fc                       destilacion_logits                   destilación por logits  12.25%   944.3   48.0 125.75 ninguno
 tanda2 svd_fc                       fft                                  fft (registro: evaluar.py no cambia el conteo)  11.97%   943.6   48.0 125.75 ninguno
+tanda2 svd_fc                       im2col                               im2col (registro: evaluar.py no cambia el conteo)  11.97%   943.6   48.0 125.75 ninguno
 tanda2 svd_fc                       poda_no_estructurada                 poda no estructurada sobre modelo achicado  12.24%   945.7   48.0 125.75 ninguno
 tanda2 svd_fc                       qat                                  QAT + proyección int8   11.88%   947.0   48.0 125.75 ninguno
 tanda2 svd_fc                       winograd                             winograd (registro: evaluar.py no cambia el conteo)  11.97%   943.6   48.0 125.75 ninguno
