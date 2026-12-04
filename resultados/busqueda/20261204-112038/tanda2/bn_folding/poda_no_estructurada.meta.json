@@ -1,0 +1,57 @@
+{
+  "nombre": "poda_no_estructurada",
+  "tanda": "tanda2",
+  "tecnica": "poda no estructurada sobre modelo achicado",
+  "origen": "bn_folding",
+  "entrenamiento": {
+    "epocas": 7,
+    "mejor_val": 0.0088,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 2,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 3,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 4,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 5,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 6,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 7,
+        "loss": NaN,
+        "val": 0.0088
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 6
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/poda_no_estructurada.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/poda_no_estructurada.onnx",
+  "pendiente_evaluar": true,
+  "detalle": {
+    "pesos_puestos_a_cero": 112,
+    "pesos_totales": 857264,
+    "fraccion_cero": 0.00013064820172082345
+  }
+}
