@@ -5151,5 +5151,80 @@
     "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/winograd.onnx",
     "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/winograd.espdl",
     "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/winograd.evaluar.json"
+  },
+  {
+    "nombre": "destilacion_logits",
+    "tanda": "tanda2",
+    "tecnica": "destilación por logits",
+    "origen": "tucker",
+    "entrenamiento": {
+      "epocas": 9,
+      "mejor_val": 0.4406,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": 5.029566932169597,
+          "val": 0.4406
+        },
+        {
+          "epoca": 2,
+          "loss": 5.033991692521837,
+          "val": 0.424
+        },
+        {
+          "epoca": 3,
+          "loss": 5.068818495517307,
+          "val": 0.415
+        },
+        {
+          "epoca": 4,
+          "loss": 5.107710983869764,
+          "val": 0.4122
+        },
+        {
+          "epoca": 5,
+          "loss": 5.155792069837782,
+          "val": 0.415
+        },
+        {
+          "epoca": 6,
+          "loss": 5.1626606335957845,
+          "val": 0.3942
+        },
+        {
+          "epoca": 7,
+          "loss": 5.19155634358724,
+          "val": 0.393
+        },
+        {
+          "epoca": 8,
+          "loss": 5.197425473022461,
+          "val": 0.386
+        },
+        {
+          "epoca": 9,
+          "loss": 5.215922137451172,
+          "val": 0.3638
+        }
+      ],
+      "lr": 0.01,
+      "paciencia": 8
+    },
+    "evaluacion": {
+      "macs": 14991936,
+      "pico_activaciones_bytes": 49152,
+      "pesos_bytes": 360384,
+      "parametros": 128723,
+      "acc_int8": 0.415,
+      "acc_float": 0.4316,
+      "niveles": [],
+      "compite": false,
+      "score": 0.24503687788105302
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/tucker/destilacion_logits.pth",
+    "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/tucker/destilacion_logits.onnx",
+    "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/tucker/destilacion_logits.espdl",
+    "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/tucker/destilacion_logits.evaluar.json"
   }
 ]

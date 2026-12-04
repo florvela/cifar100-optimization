@@ -1,0 +1,14 @@
+{
+  "modelo": "destilacion_logits.onnx",
+  "parametros": 128723,
+  "macs": 14991936,
+  "pico_activaciones_bytes": 49152,
+  "pico_en": "Add /features/features.1/Add",
+  "pesos_bytes": 360384,
+  "acc_int8": 0.415,
+  "acc_float": 0.4316,
+  "niveles": [],
+  "nivel": null,
+  "compite": false,
+  "score": 0.24503687788105302
+}
