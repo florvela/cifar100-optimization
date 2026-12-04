@@ -1,0 +1,14 @@
+{
+  "modelo": "poda_magnitud.onnx",
+  "parametros": 521344,
+  "macs": 61431232,
+  "pico_activaciones_bytes": 23808,
+  "pico_en": "Conv /features/features.10/c2/c2.0/Conv",
+  "pesos_bytes": 633632,
+  "acc_int8": 0.5965,
+  "acc_float": 0.6129,
+  "niveles": [],
+  "nivel": null,
+  "compite": false,
+  "score": 0.5702752655653186
+}

@@ -1,0 +1,275 @@
+{
+  "nombre": "poda_magnitud",
+  "tanda": "tanda1",
+  "tecnica": "poda estructurada por magnitud L1",
+  "origen": null,
+  "entrenamiento": {
+    "epocas": 47,
+    "mejor_val": 0.6124,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 7.444720697869195,
+        "val": 0.4268
+      },
+      {
+        "epoca": 2,
+        "loss": 4.422723961639404,
+        "val": 0.4662
+      },
+      {
+        "epoca": 3,
+        "loss": 3.8150406410217284,
+        "val": 0.4512
+      },
+      {
+        "epoca": 4,
+        "loss": 3.5357333103603787,
+        "val": 0.508
+      },
+      {
+        "epoca": 5,
+        "loss": 3.3895707391526964,
+        "val": 0.5138
+      },
+      {
+        "epoca": 6,
+        "loss": 3.283240399085151,
+        "val": 0.5088
+      },
+      {
+        "epoca": 7,
+        "loss": 3.166818479241265,
+        "val": 0.4956
+      },
+      {
+        "epoca": 8,
+        "loss": 3.0686935017479793,
+        "val": 0.5288
+      },
+      {
+        "epoca": 9,
+        "loss": 3.009958617316352,
+        "val": 0.5118
+      },
+      {
+        "epoca": 10,
+        "loss": 2.908187461005317,
+        "val": 0.535
+      },
+      {
+        "epoca": 11,
+        "loss": 2.829456214184231,
+        "val": 0.5164
+      },
+      {
+        "epoca": 12,
+        "loss": 2.7486760204315184,
+        "val": 0.5542
+      },
+      {
+        "epoca": 13,
+        "loss": 2.702582966274685,
+        "val": 0.5588
+      },
+      {
+        "epoca": 14,
+        "loss": 2.645850682067871,
+        "val": 0.57
+      },
+      {
+        "epoca": 15,
+        "loss": 2.603441247897678,
+        "val": 0.5742
+      },
+      {
+        "epoca": 16,
+        "loss": 2.562822137451172,
+        "val": 0.5876
+      },
+      {
+        "epoca": 17,
+        "loss": 2.5216595219930014,
+        "val": 0.565
+      },
+      {
+        "epoca": 18,
+        "loss": 2.491213762664795,
+        "val": 0.5572
+      },
+      {
+        "epoca": 19,
+        "loss": 2.4485939989725747,
+        "val": 0.553
+      },
+      {
+        "epoca": 20,
+        "loss": 2.434694774288601,
+        "val": 0.5824
+      },
+      {
+        "epoca": 21,
+        "loss": 2.3972327599419487,
+        "val": 0.5638
+      },
+      {
+        "epoca": 22,
+        "loss": 2.372122124481201,
+        "val": 0.5938
+      },
+      {
+        "epoca": 23,
+        "loss": 2.355481719080607,
+        "val": 0.581
+      },
+      {
+        "epoca": 24,
+        "loss": 2.3139202102661134,
+        "val": 0.5848
+      },
+      {
+        "epoca": 25,
+        "loss": 2.2915271299997966,
+        "val": 0.5932
+      },
+      {
+        "epoca": 26,
+        "loss": 2.2893497815450035,
+        "val": 0.5842
+      },
+      {
+        "epoca": 27,
+        "loss": 2.2547737682766384,
+        "val": 0.588
+      },
+      {
+        "epoca": 28,
+        "loss": 2.2477596605936685,
+        "val": 0.5946
+      },
+      {
+        "epoca": 29,
+        "loss": 2.2260640079922145,
+        "val": 0.5732
+      },
+      {
+        "epoca": 30,
+        "loss": 2.204318739657932,
+        "val": 0.5632
+      },
+      {
+        "epoca": 31,
+        "loss": 2.1938025040520563,
+        "val": 0.5972
+      },
+      {
+        "epoca": 32,
+        "loss": 2.1803341554853652,
+        "val": 0.6022
+      },
+      {
+        "epoca": 33,
+        "loss": 2.1636524211883543,
+        "val": 0.5938
+      },
+      {
+        "epoca": 34,
+        "loss": 2.1542715757158066,
+        "val": 0.5948
+      },
+      {
+        "epoca": 35,
+        "loss": 2.1332899865892196,
+        "val": 0.5728
+      },
+      {
+        "epoca": 36,
+        "loss": 2.1189634522332086,
+        "val": 0.5652
+      },
+      {
+        "epoca": 37,
+        "loss": 2.110646587456597,
+        "val": 0.6072
+      },
+      {
+        "epoca": 38,
+        "loss": 2.1062275198194715,
+        "val": 0.6058
+      },
+      {
+        "epoca": 39,
+        "loss": 2.0929265096876355,
+        "val": 0.6124
+      },
+      {
+        "epoca": 40,
+        "loss": 2.08879323226081,
+        "val": 0.6064
+      },
+      {
+        "epoca": 41,
+        "loss": 2.0719076294793024,
+        "val": 0.5822
+      },
+      {
+        "epoca": 42,
+        "loss": 2.0592680514017743,
+        "val": 0.6092
+      },
+      {
+        "epoca": 43,
+        "loss": 2.0424387415568033,
+        "val": 0.6016
+      },
+      {
+        "epoca": 44,
+        "loss": 2.043978429751926,
+        "val": 0.5832
+      },
+      {
+        "epoca": 45,
+        "loss": 2.0336334079318577,
+        "val": 0.6084
+      },
+      {
+        "epoca": 46,
+        "loss": 2.0115694931666055,
+        "val": 0.6106
+      },
+      {
+        "epoca": 47,
+        "loss": 2.018867920282152,
+        "val": 0.6044
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "evaluacion": {
+    "macs": 61431232,
+    "pico_activaciones_bytes": 23808,
+    "pesos_bytes": 633632,
+    "parametros": 521344,
+    "acc_int8": 0.5965,
+    "acc_float": 0.6129,
+    "niveles": [],
+    "compite": false,
+    "score": 0.5702752655653186
+  },
+  "niveles": [],
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/poda_magnitud.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/poda_magnitud.onnx",
+  "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/poda_magnitud.espdl",
+  "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/poda_magnitud.evaluar.json",
+  "detalle": {
+    "anchos": [
+      1,
+      31,
+      48
+    ],
+    "canales_stem_etapa1": 1,
+    "canales_etapa2": 31,
+    "canales_etapa3": 48
+  }
+}
