@@ -1,3 +1,4 @@
 {"nombre": "poda_magnitud", "tanda": "tanda1", "tecnica": "poda estructurada por magnitud L1", "origen": null, "niveles": [], "acc_int8": 0.5965, "pesos_bytes": 633632, "macs": 61431232, "pico_activaciones_bytes": 23808}
 {"nombre": "poda_activaciones", "tanda": "tanda1", "tecnica": "poda estructurada por activaciones", "origen": null, "niveles": [], "acc_int8": 0.1087, "pesos_bytes": 140176, "macs": 24538036, "pico_activaciones_bytes": 36864}
 {"nombre": "tucker", "tanda": "tanda1", "tecnica": "Tucker-2 por energía singular", "origen": null, "niveles": [], "acc_int8": 0.3856, "pesos_bytes": 358992, "macs": 14991936, "pico_activaciones_bytes": 49152}
+{"nombre": "svd_fc", "tanda": "tanda1", "tecnica": "SVD de la capa lineal", "origen": null, "niveles": [], "acc_int8": 0.1197, "pesos_bytes": 966288, "macs": 125747528, "pico_activaciones_bytes": 49152}

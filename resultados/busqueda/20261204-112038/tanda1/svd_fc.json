@@ -1,0 +1,188 @@
+{
+  "nombre": "svd_fc",
+  "tanda": "tanda1",
+  "tecnica": "SVD de la capa lineal",
+  "origen": null,
+  "entrenamiento": {
+    "epocas": 31,
+    "mejor_val": 0.1326,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 8.397669246927897,
+        "val": 0.081
+      },
+      {
+        "epoca": 2,
+        "loss": 8.1201124007331,
+        "val": 0.084
+      },
+      {
+        "epoca": 3,
+        "loss": 8.045709452141656,
+        "val": 0.0882
+      },
+      {
+        "epoca": 4,
+        "loss": 8.001996638827853,
+        "val": 0.097
+      },
+      {
+        "epoca": 5,
+        "loss": 7.979090171559652,
+        "val": 0.0992
+      },
+      {
+        "epoca": 6,
+        "loss": 7.951708624776204,
+        "val": 0.1028
+      },
+      {
+        "epoca": 7,
+        "loss": 7.921676862080892,
+        "val": 0.106
+      },
+      {
+        "epoca": 8,
+        "loss": 7.893234003787571,
+        "val": 0.095
+      },
+      {
+        "epoca": 9,
+        "loss": 7.900553510114881,
+        "val": 0.0904
+      },
+      {
+        "epoca": 10,
+        "loss": 7.864641825358073,
+        "val": 0.0958
+      },
+      {
+        "epoca": 11,
+        "loss": 7.84834790971544,
+        "val": 0.0968
+      },
+      {
+        "epoca": 12,
+        "loss": 7.835312435913086,
+        "val": 0.1112
+      },
+      {
+        "epoca": 13,
+        "loss": 7.821280135938856,
+        "val": 0.111
+      },
+      {
+        "epoca": 14,
+        "loss": 7.828643628777398,
+        "val": 0.1122
+      },
+      {
+        "epoca": 15,
+        "loss": 7.816903059895833,
+        "val": 0.1082
+      },
+      {
+        "epoca": 16,
+        "loss": 7.805634584299724,
+        "val": 0.115
+      },
+      {
+        "epoca": 17,
+        "loss": 7.791574299197727,
+        "val": 0.1154
+      },
+      {
+        "epoca": 18,
+        "loss": 7.7882053607516815,
+        "val": 0.13
+      },
+      {
+        "epoca": 19,
+        "loss": 7.790670913018121,
+        "val": 0.1042
+      },
+      {
+        "epoca": 20,
+        "loss": 7.78680088127984,
+        "val": 0.117
+      },
+      {
+        "epoca": 21,
+        "loss": 7.773353803931342,
+        "val": 0.122
+      },
+      {
+        "epoca": 22,
+        "loss": 7.766873088582357,
+        "val": 0.113
+      },
+      {
+        "epoca": 23,
+        "loss": 7.762189928181966,
+        "val": 0.1326
+      },
+      {
+        "epoca": 24,
+        "loss": 7.772745603179931,
+        "val": 0.1134
+      },
+      {
+        "epoca": 25,
+        "loss": 7.7595856089274085,
+        "val": 0.1202
+      },
+      {
+        "epoca": 26,
+        "loss": 7.759580935668946,
+        "val": 0.1158
+      },
+      {
+        "epoca": 27,
+        "loss": 7.749848705800375,
+        "val": 0.1236
+      },
+      {
+        "epoca": 28,
+        "loss": 7.766209127468533,
+        "val": 0.119
+      },
+      {
+        "epoca": 29,
+        "loss": 7.762315123664008,
+        "val": 0.1168
+      },
+      {
+        "epoca": 30,
+        "loss": 7.750978495364719,
+        "val": 0.117
+      },
+      {
+        "epoca": 31,
+        "loss": 7.759402743615045,
+        "val": 0.1062
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "evaluacion": {
+    "macs": 125747528,
+    "pico_activaciones_bytes": 49152,
+    "pesos_bytes": 966288,
+    "parametros": 853420,
+    "acc_int8": 0.1197,
+    "acc_float": 0.1242,
+    "niveles": [],
+    "compite": false,
+    "score": 0.9971603475475328
+  },
+  "niveles": [],
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/svd_fc.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/svd_fc.onnx",
+  "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/svd_fc.espdl",
+  "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/svd_fc.evaluar.json",
+  "detalle": {
+    "fc_factorizada": true
+  }
+}
