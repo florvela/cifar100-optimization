@@ -6,3 +6,4 @@ tanda1 -                            poda_activaciones                    poda es
 tanda1 -                            poda_magnitud                        poda estructurada por magnitud L1  59.65%   618.8   23.2  61.43 ninguno
 tanda1 -                            svd_fc                               SVD de la capa lineal   11.97%   943.6   48.0 125.75 ninguno
 tanda1 -                            tucker                               Tucker-2 por energía singular  38.56%   350.6   48.0  14.99 ninguno
+tanda2 bn_folding                   destilacion_logits                   destilación por logits   1.00%   955.0   48.0 125.75 ninguno

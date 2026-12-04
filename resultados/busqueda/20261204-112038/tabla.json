@@ -1608,5 +1608,80 @@
     "detalle": {
       "convs_factorizadas": 55
     }
+  },
+  {
+    "nombre": "destilacion_logits",
+    "tanda": "tanda2",
+    "tecnica": "destilación por logits",
+    "origen": "bn_folding",
+    "entrenamiento": {
+      "epocas": 9,
+      "mejor_val": 0.0122,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": NaN,
+          "val": 0.0122
+        },
+        {
+          "epoca": 2,
+          "loss": NaN,
+          "val": 0.0122
+        },
+        {
+          "epoca": 3,
+          "loss": NaN,
+          "val": 0.0122
+        },
+        {
+          "epoca": 4,
+          "loss": NaN,
+          "val": 0.0122
+        },
+        {
+          "epoca": 5,
+          "loss": NaN,
+          "val": 0.0122
+        },
+        {
+          "epoca": 6,
+          "loss": NaN,
+          "val": 0.0122
+        },
+        {
+          "epoca": 7,
+          "loss": NaN,
+          "val": 0.0122
+        },
+        {
+          "epoca": 8,
+          "loss": NaN,
+          "val": 0.0122
+        },
+        {
+          "epoca": 9,
+          "loss": NaN,
+          "val": 0.0122
+        }
+      ],
+      "lr": 0.01,
+      "paciencia": 8
+    },
+    "evaluacion": {
+      "macs": 125753600,
+      "pico_activaciones_bytes": 49152,
+      "pesos_bytes": 977872,
+      "parametros": 859492,
+      "acc_int8": 0.01,
+      "acc_float": 0.01,
+      "niveles": [],
+      "compite": false,
+      "score": 1.0031448094179631
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/destilacion_logits.pth",
+    "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/destilacion_logits.onnx",
+    "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/destilacion_logits.espdl",
+    "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/destilacion_logits.evaluar.json"
   }
 ]
