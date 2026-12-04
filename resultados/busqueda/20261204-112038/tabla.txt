@@ -1,2 +1,3 @@
 tanda  origen                       nombre                               técnica                int8    espdlKB  picoKB  MACsM   niveles
+tanda1 -                            poda_activaciones                    poda estructurada por activaciones  10.87%   136.9   36.0  24.54 ninguno
 tanda1 -                            poda_magnitud                        poda estructurada por magnitud L1  59.65%   618.8   23.2  61.43 ninguno
