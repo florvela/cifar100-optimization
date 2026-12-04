@@ -1,0 +1,269 @@
+{
+  "nombre": "qat",
+  "tanda": "tanda2",
+  "tecnica": "QAT + proyección int8",
+  "origen": "nas_dws",
+  "entrenamiento": {
+    "epocas": 47,
+    "mejor_val": 0.5182,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 4.8826715362548825,
+        "val": 0.4454
+      },
+      {
+        "epoca": 2,
+        "loss": 4.662888554297553,
+        "val": 0.4566
+      },
+      {
+        "epoca": 3,
+        "loss": 4.531697968885633,
+        "val": 0.4688
+      },
+      {
+        "epoca": 4,
+        "loss": 4.43012603149414,
+        "val": 0.4766
+      },
+      {
+        "epoca": 5,
+        "loss": 4.373897785017226,
+        "val": 0.4798
+      },
+      {
+        "epoca": 6,
+        "loss": 4.316416805352105,
+        "val": 0.484
+      },
+      {
+        "epoca": 7,
+        "loss": 4.285085795974731,
+        "val": 0.4822
+      },
+      {
+        "epoca": 8,
+        "loss": 4.239676386769613,
+        "val": 0.487
+      },
+      {
+        "epoca": 9,
+        "loss": 4.228544183858236,
+        "val": 0.486
+      },
+      {
+        "epoca": 10,
+        "loss": 4.199411177910699,
+        "val": 0.4918
+      },
+      {
+        "epoca": 11,
+        "loss": 4.174760848490397,
+        "val": 0.4872
+      },
+      {
+        "epoca": 12,
+        "loss": 4.155421136983236,
+        "val": 0.4934
+      },
+      {
+        "epoca": 13,
+        "loss": 4.149375334845649,
+        "val": 0.4952
+      },
+      {
+        "epoca": 14,
+        "loss": 4.128731934950086,
+        "val": 0.4942
+      },
+      {
+        "epoca": 15,
+        "loss": 4.117590849982368,
+        "val": 0.4962
+      },
+      {
+        "epoca": 16,
+        "loss": 4.1040494807773165,
+        "val": 0.4966
+      },
+      {
+        "epoca": 17,
+        "loss": 4.090676403299968,
+        "val": 0.5
+      },
+      {
+        "epoca": 18,
+        "loss": 4.077145706134372,
+        "val": 0.4996
+      },
+      {
+        "epoca": 19,
+        "loss": 4.07516780090332,
+        "val": 0.4978
+      },
+      {
+        "epoca": 20,
+        "loss": 4.060797666337755,
+        "val": 0.5002
+      },
+      {
+        "epoca": 21,
+        "loss": 4.042914581553141,
+        "val": 0.5058
+      },
+      {
+        "epoca": 22,
+        "loss": 4.053821583557129,
+        "val": 0.5046
+      },
+      {
+        "epoca": 23,
+        "loss": 4.028998388926188,
+        "val": 0.5016
+      },
+      {
+        "epoca": 24,
+        "loss": 4.031796320682102,
+        "val": 0.5074
+      },
+      {
+        "epoca": 25,
+        "loss": 4.0105603677537704,
+        "val": 0.5044
+      },
+      {
+        "epoca": 26,
+        "loss": 4.008586763636271,
+        "val": 0.5044
+      },
+      {
+        "epoca": 27,
+        "loss": 3.982232282808092,
+        "val": 0.5078
+      },
+      {
+        "epoca": 28,
+        "loss": 3.9899727332221135,
+        "val": 0.5076
+      },
+      {
+        "epoca": 29,
+        "loss": 3.9644622082180447,
+        "val": 0.5098
+      },
+      {
+        "epoca": 30,
+        "loss": 3.905528544362386,
+        "val": 0.5084
+      },
+      {
+        "epoca": 31,
+        "loss": 3.9802633844163684,
+        "val": 0.5092
+      },
+      {
+        "epoca": 32,
+        "loss": 3.9719987451765273,
+        "val": 0.5082
+      },
+      {
+        "epoca": 33,
+        "loss": 3.95945399623447,
+        "val": 0.5108
+      },
+      {
+        "epoca": 34,
+        "loss": 3.9568336449517143,
+        "val": 0.511
+      },
+      {
+        "epoca": 35,
+        "loss": 3.9401259002685545,
+        "val": 0.5128
+      },
+      {
+        "epoca": 36,
+        "loss": 3.9263307525634765,
+        "val": 0.5138
+      },
+      {
+        "epoca": 37,
+        "loss": 3.937587698703342,
+        "val": 0.5156
+      },
+      {
+        "epoca": 38,
+        "loss": 3.940267529847887,
+        "val": 0.5148
+      },
+      {
+        "epoca": 39,
+        "loss": 3.9214512077755397,
+        "val": 0.5148
+      },
+      {
+        "epoca": 40,
+        "loss": 3.92476998846266,
+        "val": 0.5144
+      },
+      {
+        "epoca": 41,
+        "loss": 3.922965178765191,
+        "val": 0.5182
+      },
+      {
+        "epoca": 42,
+        "loss": 3.913125991143121,
+        "val": 0.5178
+      },
+      {
+        "epoca": 43,
+        "loss": 3.9078427325778535,
+        "val": 0.517
+      },
+      {
+        "epoca": 44,
+        "loss": 3.9093806504567463,
+        "val": 0.516
+      },
+      {
+        "epoca": 45,
+        "loss": 3.9020013647291396,
+        "val": 0.5166
+      },
+      {
+        "epoca": 46,
+        "loss": 3.881207430352105,
+        "val": 0.5162
+      },
+      {
+        "epoca": 47,
+        "loss": 3.8972107583787707,
+        "val": 0.518
+      }
+    ],
+    "lr": 0.001,
+    "paciencia": 6
+  },
+  "evaluacion": {
+    "macs": 9531648,
+    "pico_activaciones_bytes": 32768,
+    "pesos_bytes": 133776,
+    "parametros": 63380,
+    "acc_int8": 0.1629,
+    "acc_float": 0.5195,
+    "niveles": [],
+    "compite": false,
+    "score": 0.10672992218673583
+  },
+  "niveles": [],
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/qat.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/qat.onnx",
+  "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/qat.espdl",
+  "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/qat.evaluar.json",
+  "detalle": {
+    "convs_qat": 55,
+    "bits": 8
+  }
+}

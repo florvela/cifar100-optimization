@@ -16,3 +16,4 @@ tanda2 bn_folding                   simd                                 simd (r
 tanda2 bn_folding                   winograd                             winograd (registro: evaluar.py no cambia el conteo)  71.83%   950.3   48.0 125.75 ninguno
 tanda2 nas_dws                      destilacion_features                 destilación por features   6.77%   130.6   32.0   9.53 ninguno
 tanda2 nas_dws                      destilacion_logits                   destilación por logits   3.84%   130.6   32.0   9.53 ninguno
+tanda2 nas_dws                      qat                                  QAT + proyección int8   16.29%   130.6   32.0   9.53 ninguno
