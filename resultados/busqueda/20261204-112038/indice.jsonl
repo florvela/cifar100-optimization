@@ -14,3 +14,4 @@
 {"nombre": "im2col", "tanda": "tanda2", "tecnica": "im2col (registro: evaluar.py no cambia el conteo)", "origen": "bn_folding", "niveles": [], "acc_int8": 0.7183, "pesos_bytes": 973072, "macs": 125753600, "pico_activaciones_bytes": 49152}
 {"nombre": "simd", "tanda": "tanda2", "tecnica": "simd (registro: evaluar.py no cambia el conteo)", "origen": "bn_folding", "niveles": [], "acc_int8": 0.7183, "pesos_bytes": 973072, "macs": 125753600, "pico_activaciones_bytes": 49152}
 {"nombre": "destilacion_logits", "tanda": "tanda2", "tecnica": "destilación por logits", "origen": "nas_dws", "niveles": [], "acc_int8": 0.0384, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}
+{"nombre": "destilacion_features", "tanda": "tanda2", "tecnica": "destilación por features", "origen": "nas_dws", "niveles": [], "acc_int8": 0.0677, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}
