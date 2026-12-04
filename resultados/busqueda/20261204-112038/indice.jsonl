@@ -28,3 +28,4 @@
 {"nombre": "winograd", "tanda": "tanda2", "tecnica": "winograd (registro: evaluar.py no cambia el conteo)", "origen": "nas_ir", "niveles": [], "acc_int8": 0.6125, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}
 {"nombre": "fft", "tanda": "tanda2", "tecnica": "fft (registro: evaluar.py no cambia el conteo)", "origen": "nas_ir", "niveles": [], "acc_int8": 0.6125, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}
 {"nombre": "im2col", "tanda": "tanda2", "tecnica": "im2col (registro: evaluar.py no cambia el conteo)", "origen": "nas_ir", "niveles": [], "acc_int8": 0.6125, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}
+{"nombre": "simd", "tanda": "tanda2", "tecnica": "simd (registro: evaluar.py no cambia el conteo)", "origen": "nas_ir", "niveles": [], "acc_int8": 0.6125, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}

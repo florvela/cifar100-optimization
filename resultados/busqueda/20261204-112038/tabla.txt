@@ -28,4 +28,5 @@ tanda2 nas_ir                       fft                                  fft (re
 tanda2 nas_ir                       im2col                               im2col (registro: evaluar.py no cambia el conteo)  61.25%   533.5  144.0  65.09 ninguno
 tanda2 nas_ir                       poda_no_estructurada                 poda no estructurada sobre modelo achicado  70.78%   533.5  144.0  65.09 ninguno
 tanda2 nas_ir                       qat                                  QAT + proyección int8   70.75%   534.9  144.0  65.09 ninguno
+tanda2 nas_ir                       simd                                 simd (registro: evaluar.py no cambia el conteo)  61.25%   533.5  144.0  65.09 ninguno
 tanda2 nas_ir                       winograd                             winograd (registro: evaluar.py no cambia el conteo)  61.25%   533.5  144.0  65.09 ninguno
