@@ -20,4 +20,5 @@ tanda2 nas_dws                      fft                                  fft (re
 tanda2 nas_dws                      im2col                               im2col (registro: evaluar.py no cambia el conteo)  16.92%   130.6   32.0   9.53 ninguno
 tanda2 nas_dws                      poda_no_estructurada                 poda no estructurada sobre modelo achicado  12.63%   130.6   32.0   9.53 ninguno
 tanda2 nas_dws                      qat                                  QAT + proyección int8   16.29%   130.6   32.0   9.53 ninguno
+tanda2 nas_dws                      simd                                 simd (registro: evaluar.py no cambia el conteo)  16.92%   130.6   32.0   9.53 ninguno
 tanda2 nas_dws                      winograd                             winograd (registro: evaluar.py no cambia el conteo)  16.92%   130.6   32.0   9.53 ninguno
