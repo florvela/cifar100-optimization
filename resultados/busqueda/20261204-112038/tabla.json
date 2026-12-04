@@ -4677,6 +4677,106 @@
     "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/winograd.evaluar.json"
   },
   {
+    "nombre": "destilacion_features",
+    "tanda": "tanda2",
+    "tecnica": "destilación por features",
+    "origen": "svd_fc",
+    "entrenamiento": {
+      "epocas": 14,
+      "mejor_val": 0.1312,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": 8.076834278445773,
+          "val": 0.1214
+        },
+        {
+          "epoca": 2,
+          "loss": 7.943927747853597,
+          "val": 0.1092
+        },
+        {
+          "epoca": 3,
+          "loss": 7.919981482696533,
+          "val": 0.1178
+        },
+        {
+          "epoca": 4,
+          "loss": 7.903191626654731,
+          "val": 0.1214
+        },
+        {
+          "epoca": 5,
+          "loss": 7.896222732628717,
+          "val": 0.1238
+        },
+        {
+          "epoca": 6,
+          "loss": 7.887237680053711,
+          "val": 0.1312
+        },
+        {
+          "epoca": 7,
+          "loss": 7.8716000424702965,
+          "val": 0.1236
+        },
+        {
+          "epoca": 8,
+          "loss": 7.858917540486654,
+          "val": 0.1088
+        },
+        {
+          "epoca": 9,
+          "loss": 7.880266948021783,
+          "val": 0.1076
+        },
+        {
+          "epoca": 10,
+          "loss": 7.854117016601562,
+          "val": 0.1122
+        },
+        {
+          "epoca": 11,
+          "loss": 7.846737765418158,
+          "val": 0.1126
+        },
+        {
+          "epoca": 12,
+          "loss": 7.84361335635715,
+          "val": 0.1248
+        },
+        {
+          "epoca": 13,
+          "loss": 7.833095016733806,
+          "val": 0.1132
+        },
+        {
+          "epoca": 14,
+          "loss": 7.8486299368964305,
+          "val": 0.115
+        }
+      ],
+      "lr": 0.01,
+      "paciencia": 8
+    },
+    "evaluacion": {
+      "macs": 125747528,
+      "pico_activaciones_bytes": 49152,
+      "pesos_bytes": 966976,
+      "parametros": 853420,
+      "acc_int8": 0.1262,
+      "acc_float": 0.1316,
+      "niveles": [],
+      "compite": false,
+      "score": 0.9975143444191883
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/destilacion_features.pth",
+    "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/destilacion_features.onnx",
+    "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/destilacion_features.espdl",
+    "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/destilacion_features.evaluar.json"
+  },
+  {
     "nombre": "destilacion_logits",
     "tanda": "tanda2",
     "tecnica": "destilación por logits",
