@@ -3299,5 +3299,300 @@
     "carpeta": "/content/cifar100-optimization/resultados/tanda5/20261203-230502_barrido",
     "json": "/content/cifar100-optimization/resultados/tanda5/20261203-230502_barrido/b_6-12-24_e40.json",
     "segundos": 744.9
+  },
+  {
+    "nombre": "b_10-12-24_a90_e40",
+    "tecnica": "poda de canales de la ResNet-56, con poda interna y Tucker si la receta los pide",
+    "anchos": [
+      10,
+      12,
+      24
+    ],
+    "fraccion_interna": 0.0,
+    "tucker": null,
+    "alpha": 0.9,
+    "qat": false,
+    "canales_internos_quitados": 0,
+    "convs_factorizadas": 0,
+    "poda": {
+      "anchos": [
+        10,
+        12,
+        24
+      ],
+      "anchos_base": [
+        16,
+        32,
+        64
+      ],
+      "bloques_por_etapa": 9,
+      "canales_etapa1": 10,
+      "canales_etapa2": 12,
+      "canales_etapa3": 24
+    },
+    "presupuesto_antes_de_entrenar": {
+      "macs": 28639584,
+      "pico_activaciones_bytes": 30720,
+      "parametros": 134084,
+      "tamano_estimado_bytes": 158660,
+      "niveles_por_recursos": [
+        "Bronce"
+      ]
+    },
+    "arranque": "filtros de la ResNet-56 baseline",
+    "entrenamiento": {
+      "epocas": 40,
+      "mejor_val": 0.6128,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": 13.667783203464085,
+          "val": 0.1398
+        },
+        {
+          "epoca": 2,
+          "loss": 9.919455680677626,
+          "val": 0.1924
+        },
+        {
+          "epoca": 3,
+          "loss": 8.423790878126356,
+          "val": 0.2468
+        },
+        {
+          "epoca": 4,
+          "loss": 7.599761998664008,
+          "val": 0.3506
+        },
+        {
+          "epoca": 5,
+          "loss": 7.143136395517985,
+          "val": 0.368
+        },
+        {
+          "epoca": 6,
+          "loss": 6.765318532223172,
+          "val": 0.392
+        },
+        {
+          "epoca": 7,
+          "loss": 6.504025182003445,
+          "val": 0.4258
+        },
+        {
+          "epoca": 8,
+          "loss": 6.246946332804362,
+          "val": 0.4196
+        },
+        {
+          "epoca": 9,
+          "loss": 6.121913833872477,
+          "val": 0.4372
+        },
+        {
+          "epoca": 10,
+          "loss": 5.940571117485894,
+          "val": 0.3958
+        },
+        {
+          "epoca": 11,
+          "loss": 5.793652913411458,
+          "val": 0.4358
+        },
+        {
+          "epoca": 12,
+          "loss": 5.6950174372355145,
+          "val": 0.4682
+        },
+        {
+          "epoca": 13,
+          "loss": 5.582545571306016,
+          "val": 0.465
+        },
+        {
+          "epoca": 14,
+          "loss": 5.505000049760606,
+          "val": 0.4754
+        },
+        {
+          "epoca": 15,
+          "loss": 5.4067686098734535,
+          "val": 0.5054
+        },
+        {
+          "epoca": 16,
+          "loss": 5.338258593834771,
+          "val": 0.5116
+        },
+        {
+          "epoca": 17,
+          "loss": 5.239796379004584,
+          "val": 0.4978
+        },
+        {
+          "epoca": 18,
+          "loss": 5.192109933217367,
+          "val": 0.5106
+        },
+        {
+          "epoca": 19,
+          "loss": 5.132760277642144,
+          "val": 0.5092
+        },
+        {
+          "epoca": 20,
+          "loss": 5.075724605051676,
+          "val": 0.5286
+        },
+        {
+          "epoca": 21,
+          "loss": 5.011635361395942,
+          "val": 0.5364
+        },
+        {
+          "epoca": 22,
+          "loss": 4.963944291093615,
+          "val": 0.5188
+        },
+        {
+          "epoca": 23,
+          "loss": 4.897578433820937,
+          "val": 0.5466
+        },
+        {
+          "epoca": 24,
+          "loss": 4.834554037729899,
+          "val": 0.5422
+        },
+        {
+          "epoca": 25,
+          "loss": 4.773556234317356,
+          "val": 0.5514
+        },
+        {
+          "epoca": 26,
+          "loss": 4.742167349582248,
+          "val": 0.5556
+        },
+        {
+          "epoca": 27,
+          "loss": 4.669068094635009,
+          "val": 0.5614
+        },
+        {
+          "epoca": 28,
+          "loss": 4.625411659155952,
+          "val": 0.5648
+        },
+        {
+          "epoca": 29,
+          "loss": 4.568444722663032,
+          "val": 0.58
+        },
+        {
+          "epoca": 30,
+          "loss": 4.514383359612359,
+          "val": 0.5746
+        },
+        {
+          "epoca": 31,
+          "loss": 4.46902540757921,
+          "val": 0.5812
+        },
+        {
+          "epoca": 32,
+          "loss": 4.40605859459771,
+          "val": 0.5912
+        },
+        {
+          "epoca": 33,
+          "loss": 4.3511252741495765,
+          "val": 0.5964
+        },
+        {
+          "epoca": 34,
+          "loss": 4.301381754133437,
+          "val": 0.5958
+        },
+        {
+          "epoca": 35,
+          "loss": 4.254202507442899,
+          "val": 0.5998
+        },
+        {
+          "epoca": 36,
+          "loss": 4.209171068403456,
+          "val": 0.6066
+        },
+        {
+          "epoca": 37,
+          "loss": 4.169825925869412,
+          "val": 0.6128
+        },
+        {
+          "epoca": 38,
+          "loss": 4.1483345037672255,
+          "val": 0.6106
+        },
+        {
+          "epoca": 39,
+          "loss": 4.129250697538588,
+          "val": 0.6114
+        },
+        {
+          "epoca": 40,
+          "loss": 4.119099142286513,
+          "val": 0.6116
+        }
+      ],
+      "lr": 0.01
+    },
+    "ajuste_qat": null,
+    "parametros_pytorch": 134958,
+    "parametros_onnx": 134084,
+    "macs": 28639584,
+    "macs_pytorch": 28639584,
+    "pico_activaciones_bytes": 30720,
+    "pico_en": "Conv /features/features.1/c2/c2.0/Conv",
+    "ops_no_permitidos": [],
+    "accuracy_val": 0.6128,
+    "latencia_ms": 7.5225319400124135,
+    "latencia_device": "cuda",
+    "pth": "/content/cifar100-optimization/resultados/tanda5/20261203-230502_barrido/b_10-12-24_a90_e40.pth",
+    "onnx": "/content/cifar100-optimization/resultados/tanda5/20261203-230502_barrido/b_10-12-24_a90_e40.onnx",
+    "pth_bytes": 654297,
+    "onnx_bytes": 565967,
+    "por_resolucion": [
+      {
+        "resolucion": "32x32",
+        "macs": 16865280,
+        "params": 16470,
+        "capas": 19
+      },
+      {
+        "resolucion": "16x16",
+        "macs": 5947392,
+        "params": 23232,
+        "capas": 19
+      },
+      {
+        "resolucion": "8x8",
+        "macs": 5824512,
+        "params": 91008,
+        "capas": 19
+      },
+      {
+        "resolucion": "fc",
+        "macs": 2400,
+        "params": 2500,
+        "capas": 1
+      }
+    ],
+    "epocas_pedidas": 0,
+    "device": "cuda",
+    "batch": 128,
+    "carpeta": "/content/cifar100-optimization/resultados/tanda5/20261203-230502_barrido",
+    "json": "/content/cifar100-optimization/resultados/tanda5/20261203-230502_barrido/b_10-12-24_a90_e40.json",
+    "segundos": 779.5
   }
 ]
