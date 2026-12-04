@@ -1,0 +1,117 @@
+{
+  "nombre": "poda_no_estructurada",
+  "tanda": "tanda2",
+  "tecnica": "poda no estructurada sobre modelo achicado",
+  "origen": "nas_ir",
+  "entrenamiento": {
+    "epocas": 19,
+    "mejor_val": 0.7448,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 2.3323109479268394,
+        "val": 0.6922
+      },
+      {
+        "epoca": 2,
+        "loss": 1.9218602682325574,
+        "val": 0.7084
+      },
+      {
+        "epoca": 3,
+        "loss": 1.8024404797871907,
+        "val": 0.7178
+      },
+      {
+        "epoca": 4,
+        "loss": 1.710617569647895,
+        "val": 0.7238
+      },
+      {
+        "epoca": 5,
+        "loss": 1.6537619401084052,
+        "val": 0.7296
+      },
+      {
+        "epoca": 6,
+        "loss": 1.6023179752985637,
+        "val": 0.7262
+      },
+      {
+        "epoca": 7,
+        "loss": 1.5605938691880967,
+        "val": 0.729
+      },
+      {
+        "epoca": 8,
+        "loss": 1.513958032713996,
+        "val": 0.7368
+      },
+      {
+        "epoca": 9,
+        "loss": 1.4907855294545491,
+        "val": 0.7304
+      },
+      {
+        "epoca": 10,
+        "loss": 1.4595746118121677,
+        "val": 0.7386
+      },
+      {
+        "epoca": 11,
+        "loss": 1.4365858848995632,
+        "val": 0.7374
+      },
+      {
+        "epoca": 12,
+        "loss": 1.3962252370198567,
+        "val": 0.7404
+      },
+      {
+        "epoca": 13,
+        "loss": 1.3755525531133015,
+        "val": 0.7448
+      },
+      {
+        "epoca": 14,
+        "loss": 1.3525384724087186,
+        "val": 0.7422
+      },
+      {
+        "epoca": 15,
+        "loss": 1.3294843297322592,
+        "val": 0.7412
+      },
+      {
+        "epoca": 16,
+        "loss": 1.3124907275941637,
+        "val": 0.7422
+      },
+      {
+        "epoca": 17,
+        "loss": 1.2765829283820258,
+        "val": 0.7418
+      },
+      {
+        "epoca": 18,
+        "loss": 1.2536793096966214,
+        "val": 0.7426
+      },
+      {
+        "epoca": 19,
+        "loss": 1.2146985476599799,
+        "val": 0.738
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 6
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_ir/poda_no_estructurada.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_ir/poda_no_estructurada.onnx",
+  "pendiente_evaluar": true,
+  "detalle": {
+    "pesos_puestos_a_cero": 2493,
+    "pesos_totales": 402864,
+    "fraccion_cero": 0.006188192541403551
+  }
+}
