@@ -11,3 +11,4 @@
 {"nombre": "poda_no_estructurada", "tanda": "tanda2", "tecnica": "poda no estructurada sobre modelo achicado", "origen": "bn_folding", "niveles": [], "acc_int8": null, "pesos_bytes": null, "macs": null, "pico_activaciones_bytes": null}
 {"nombre": "winograd", "tanda": "tanda2", "tecnica": "winograd (registro: evaluar.py no cambia el conteo)", "origen": "bn_folding", "niveles": [], "acc_int8": 0.7183, "pesos_bytes": 973072, "macs": 125753600, "pico_activaciones_bytes": 49152}
 {"nombre": "fft", "tanda": "tanda2", "tecnica": "fft (registro: evaluar.py no cambia el conteo)", "origen": "bn_folding", "niveles": [], "acc_int8": 0.7183, "pesos_bytes": 973072, "macs": 125753600, "pico_activaciones_bytes": 49152}
+{"nombre": "im2col", "tanda": "tanda2", "tecnica": "im2col (registro: evaluar.py no cambia el conteo)", "origen": "bn_folding", "niveles": [], "acc_int8": 0.7183, "pesos_bytes": 973072, "macs": 125753600, "pico_activaciones_bytes": 49152}
