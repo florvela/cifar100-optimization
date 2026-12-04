@@ -24,3 +24,4 @@
 {"nombre": "destilacion_logits", "tanda": "tanda2", "tecnica": "destilación por logits", "origen": "nas_ir", "niveles": [], "acc_int8": 0.7138, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}
 {"nombre": "destilacion_features", "tanda": "tanda2", "tecnica": "destilación por features", "origen": "nas_ir", "niveles": [], "acc_int8": 0.72, "pesos_bytes": 547040, "macs": 65091840, "pico_activaciones_bytes": 147456}
 {"nombre": "qat", "tanda": "tanda2", "tecnica": "QAT + proyección int8", "origen": "nas_ir", "niveles": [], "acc_int8": 0.7075, "pesos_bytes": 547712, "macs": 65091840, "pico_activaciones_bytes": 147456}
+{"nombre": "poda_no_estructurada", "tanda": "tanda2", "tecnica": "poda no estructurada sobre modelo achicado", "origen": "nas_ir", "niveles": [], "acc_int8": 0.7078, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}
