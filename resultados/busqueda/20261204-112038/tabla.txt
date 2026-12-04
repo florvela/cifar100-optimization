@@ -14,3 +14,4 @@ tanda2 bn_folding                   poda_no_estructurada                 poda no
 tanda2 bn_folding                   qat                                  QAT + proyección int8   71.27%   952.3   48.0 125.75 ninguno
 tanda2 bn_folding                   simd                                 simd (registro: evaluar.py no cambia el conteo)  71.83%   950.3   48.0 125.75 ninguno
 tanda2 bn_folding                   winograd                             winograd (registro: evaluar.py no cambia el conteo)  71.83%   950.3   48.0 125.75 ninguno
+tanda2 nas_dws                      destilacion_logits                   destilación por logits   3.84%   130.6   32.0   9.53 ninguno
