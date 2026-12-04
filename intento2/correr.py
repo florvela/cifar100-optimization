@@ -1,0 +1,119 @@
+"""Corre el intento 2: entrena cada candidato con KD y lo mide con el evaluador
+oficial. Escribe en `resultados/intento2/<timestamp>/` (carpeta separada de la
+búsqueda original). Reutiliza toda la plomería de `busqueda/` en modo lectura.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from datetime import datetime
+from pathlib import Path
+
+from busqueda.destilacion import canales_finales, hint_student_fn, hint_teacher_fn, proyector
+from busqueda.entrenar import entrenar
+from busqueda.guardar import guardar_experimento, ya_medido
+from cifar100_opt.modelo import cargar_baseline
+from cifar100_opt.rutas import RESULTADOS, asegurar_tp_en_path
+
+from intento2.arquitecturas import CANDIDATOS
+
+TANDA = "modelos"
+
+
+def _resumen_cfg(cfg: dict) -> str:
+    stem = cfg["stem"]
+    etapas = " ".join(f"{t}{c}x{n}/s{s}/e{e}" for t, c, n, s, e in cfg["stages"])
+    return f"stem{stem[0]}/s{stem[1]} | {etapas}"
+
+
+def iniciar_corrida(nombre: str | None = None) -> Path:
+    momento = datetime.now().strftime("%Y%m%d-%H%M%S")
+    base = RESULTADOS / "intento2"
+    carpeta = base / (nombre or momento)
+    repetida = 2
+    while carpeta.exists():
+        carpeta = base / f"{(nombre or momento)}-{repetida}"
+        repetida += 1
+    (carpeta / TANDA).mkdir(parents=True)
+    for nivel in ("bronce", "plata", "oro"):
+        (carpeta / nivel).mkdir()
+    return carpeta
+
+
+def ultima_corrida() -> Path | None:
+    base = RESULTADOS / "intento2"
+    if not base.is_dir():
+        return None
+    candidatas = sorted(p for p in base.iterdir() if p.is_dir() and (p / TANDA).is_dir())
+    return candidatas[-1] if candidatas else None
+
+
+def _construir(cfg: dict):
+    asegurar_tp_en_path()
+    from modelos import construir
+
+    return construir(cfg)
+
+
+def correr(
+    carpeta: Path,
+    device: str,
+    batch: int,
+    device_eval: str = "cpu",
+    solo_nivel: str | None = None,
+    al_pesos: Callable[[dict], None] | None = None,
+    al_medido: Callable[[dict], None] | None = None,
+) -> list[dict]:
+    resultados = []
+    teacher, _ = cargar_baseline()
+    c_teacher = canales_finales(teacher)
+
+    for cand in CANDIDATOS:
+        if solo_nivel and cand["nivel"] != solo_nivel:
+            continue
+        nombre = cand["nombre"]
+        if ya_medido(carpeta, TANDA, nombre):
+            print(f"  ya medido {nombre}, lo salto", flush=True)
+            continue
+
+        receta = cand["receta"]
+        tecnica = f"[{cand['nivel']}/camino {cand['camino']}] {_resumen_cfg(cand['cfg'])}"
+        print(f"\n=== intento2: {nombre}  ({tecnica}) ===", flush=True)
+
+        modelo = _construir(cand["cfg"])
+        for p in modelo.parameters():
+            p.requires_grad_(True)
+
+        hint_s = hint_t = None
+        if receta.get("use_features"):
+            modelo.hint_proj = proyector(canales_finales(modelo), c_teacher)
+            hint_s = hint_student_fn(modelo.hint_proj)
+            hint_t = hint_teacher_fn()
+
+        ent = entrenar(
+            modelo,
+            device=device,
+            batch=batch,
+            lr=receta["lr"],
+            teacher=teacher,
+            alpha=receta["alpha"],
+            temperatura=receta.get("temperatura", 4.0),
+            paciencia=receta["paciencia"],
+            max_epocas=receta["max_epocas"],
+            hint_student=hint_s,
+            hint_teacher=hint_t,
+            beta_hint=receta.get("beta_hint", 0.0) if receta.get("use_features") else 0.0,
+        )
+
+        if hasattr(modelo, "hint_proj"):
+            del modelo.hint_proj
+
+        reg = guardar_experimento(
+            carpeta, TANDA, nombre, modelo, tecnica,
+            origen=None, entrenamiento=ent, device_eval=device_eval,
+            extras={"detalle": {"cfg": cand["cfg"]}, "nivel_objetivo": cand["nivel"], "camino": cand["camino"]},
+            al_pesos=al_pesos, al_medido=al_medido,
+        )
+        resultados.append(reg)
+
+    return resultados
