@@ -1,0 +1,80 @@
+{
+  "nombre": "destilacion_logits",
+  "tanda": "tanda2",
+  "tecnica": "destilación por logits",
+  "origen": "poda_magnitud",
+  "entrenamiento": {
+    "epocas": 10,
+    "mejor_val": 0.651,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 1.7851822529898749,
+        "val": 0.6456
+      },
+      {
+        "epoca": 2,
+        "loss": 1.7378170347425672,
+        "val": 0.651
+      },
+      {
+        "epoca": 3,
+        "loss": 1.7680565604951646,
+        "val": 0.6354
+      },
+      {
+        "epoca": 4,
+        "loss": 1.8258329907311333,
+        "val": 0.6084
+      },
+      {
+        "epoca": 5,
+        "loss": 1.895874922688802,
+        "val": 0.623
+      },
+      {
+        "epoca": 6,
+        "loss": 1.9322576615015665,
+        "val": 0.6252
+      },
+      {
+        "epoca": 7,
+        "loss": 1.9907525747934978,
+        "val": 0.5964
+      },
+      {
+        "epoca": 8,
+        "loss": 2.014856221050686,
+        "val": 0.6
+      },
+      {
+        "epoca": 9,
+        "loss": 2.0374429665883382,
+        "val": 0.5862
+      },
+      {
+        "epoca": 10,
+        "loss": 2.0262749084472658,
+        "val": 0.6064
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "evaluacion": {
+    "macs": 61431232,
+    "pico_activaciones_bytes": 23808,
+    "pesos_bytes": 634336,
+    "parametros": 521344,
+    "acc_int8": 0.6275,
+    "acc_float": 0.6455,
+    "niveles": [],
+    "compite": false,
+    "score": 0.5706374949223615
+  },
+  "niveles": [],
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_logits.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_logits.onnx",
+  "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_logits.espdl",
+  "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_logits.evaluar.json"
+}
