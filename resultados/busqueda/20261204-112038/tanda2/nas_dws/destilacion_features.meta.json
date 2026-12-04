@@ -1,0 +1,157 @@
+{
+  "nombre": "destilacion_features",
+  "tanda": "tanda2",
+  "tecnica": "destilación por features",
+  "origen": "nas_dws",
+  "entrenamiento": {
+    "epocas": 28,
+    "mejor_val": 0.5278,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 4.946901717376709,
+        "val": 0.4804
+      },
+      {
+        "epoca": 2,
+        "loss": 4.558427400716146,
+        "val": 0.4896
+      },
+      {
+        "epoca": 3,
+        "loss": 4.42914990556505,
+        "val": 0.5004
+      },
+      {
+        "epoca": 4,
+        "loss": 4.3369981931898325,
+        "val": 0.4998
+      },
+      {
+        "epoca": 5,
+        "loss": 4.278694537353515,
+        "val": 0.4986
+      },
+      {
+        "epoca": 6,
+        "loss": 4.220202954610189,
+        "val": 0.5042
+      },
+      {
+        "epoca": 7,
+        "loss": 4.177136246066623,
+        "val": 0.5042
+      },
+      {
+        "epoca": 8,
+        "loss": 4.125531482950846,
+        "val": 0.5092
+      },
+      {
+        "epoca": 9,
+        "loss": 4.107132869550917,
+        "val": 0.4894
+      },
+      {
+        "epoca": 10,
+        "loss": 4.074802978685167,
+        "val": 0.5018
+      },
+      {
+        "epoca": 11,
+        "loss": 4.041091439988878,
+        "val": 0.5194
+      },
+      {
+        "epoca": 12,
+        "loss": 4.0083549715677895,
+        "val": 0.5154
+      },
+      {
+        "epoca": 13,
+        "loss": 3.99403046713935,
+        "val": 0.5008
+      },
+      {
+        "epoca": 14,
+        "loss": 3.967399218665229,
+        "val": 0.5058
+      },
+      {
+        "epoca": 15,
+        "loss": 3.9523357226053872,
+        "val": 0.481
+      },
+      {
+        "epoca": 16,
+        "loss": 3.9374549243927004,
+        "val": 0.5076
+      },
+      {
+        "epoca": 17,
+        "loss": 3.907021188481649,
+        "val": 0.5188
+      },
+      {
+        "epoca": 18,
+        "loss": 3.8819434482574464,
+        "val": 0.5236
+      },
+      {
+        "epoca": 19,
+        "loss": 3.8835117566426596,
+        "val": 0.524
+      },
+      {
+        "epoca": 20,
+        "loss": 3.8624624421013727,
+        "val": 0.5278
+      },
+      {
+        "epoca": 21,
+        "loss": 3.8409431565178767,
+        "val": 0.5218
+      },
+      {
+        "epoca": 22,
+        "loss": 3.835704270002577,
+        "val": 0.5124
+      },
+      {
+        "epoca": 23,
+        "loss": 3.8177795368618437,
+        "val": 0.5232
+      },
+      {
+        "epoca": 24,
+        "loss": 3.807725467427572,
+        "val": 0.503
+      },
+      {
+        "epoca": 25,
+        "loss": 3.7778563892788357,
+        "val": 0.5104
+      },
+      {
+        "epoca": 26,
+        "loss": 3.782777195103963,
+        "val": 0.512
+      },
+      {
+        "epoca": 27,
+        "loss": 3.746489584604899,
+        "val": 0.5096
+      },
+      {
+        "epoca": 28,
+        "loss": 3.7520397133721244,
+        "val": 0.4978
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/destilacion_features.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/destilacion_features.onnx",
+  "pendiente_evaluar": true
+}
