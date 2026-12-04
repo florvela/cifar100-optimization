@@ -1,0 +1,67 @@
+{
+  "nombre": "destilacion_features",
+  "tanda": "tanda2",
+  "tecnica": "destilación por features",
+  "origen": "poda_activaciones",
+  "entrenamiento": {
+    "epocas": 10,
+    "mejor_val": 0.1378,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 8.482243748643663,
+        "val": 0.1328
+      },
+      {
+        "epoca": 2,
+        "loss": 8.154488505130344,
+        "val": 0.1378
+      },
+      {
+        "epoca": 3,
+        "loss": 8.11168404252794,
+        "val": 0.126
+      },
+      {
+        "epoca": 4,
+        "loss": 8.077345383792453,
+        "val": 0.1318
+      },
+      {
+        "epoca": 5,
+        "loss": 8.074629197353786,
+        "val": 0.1216
+      },
+      {
+        "epoca": 6,
+        "loss": 8.074637765672472,
+        "val": 0.113
+      },
+      {
+        "epoca": 7,
+        "loss": 8.065740414089626,
+        "val": 0.1184
+      },
+      {
+        "epoca": 8,
+        "loss": 8.036253304884168,
+        "val": 0.115
+      },
+      {
+        "epoca": 9,
+        "loss": 8.046804737006294,
+        "val": 0.1284
+      },
+      {
+        "epoca": 10,
+        "loss": 8.021445050726996,
+        "val": 0.0948
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/destilacion_features.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/destilacion_features.onnx",
+  "pendiente_evaluar": true
+}
