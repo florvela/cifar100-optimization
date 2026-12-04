@@ -4394,5 +4394,104 @@
     "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_logits.onnx",
     "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_logits.espdl",
     "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_logits.evaluar.json"
+  },
+  {
+    "nombre": "qat",
+    "tanda": "tanda2",
+    "tecnica": "QAT + proyección int8",
+    "origen": "poda_magnitud",
+    "entrenamiento": {
+      "epocas": 13,
+      "mejor_val": 0.6636,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": 1.835206580289205,
+          "val": 0.6564
+        },
+        {
+          "epoca": 2,
+          "loss": 1.7240581214057074,
+          "val": 0.6592
+        },
+        {
+          "epoca": 3,
+          "loss": 1.6738645712746514,
+          "val": 0.6574
+        },
+        {
+          "epoca": 4,
+          "loss": 1.6438250434875488,
+          "val": 0.658
+        },
+        {
+          "epoca": 5,
+          "loss": 1.6304255291197034,
+          "val": 0.6582
+        },
+        {
+          "epoca": 6,
+          "loss": 1.6018009118821885,
+          "val": 0.6592
+        },
+        {
+          "epoca": 7,
+          "loss": 1.5951779244740805,
+          "val": 0.6636
+        },
+        {
+          "epoca": 8,
+          "loss": 1.5829170172161526,
+          "val": 0.659
+        },
+        {
+          "epoca": 9,
+          "loss": 1.571060421541002,
+          "val": 0.6606
+        },
+        {
+          "epoca": 10,
+          "loss": 1.564097566625807,
+          "val": 0.6606
+        },
+        {
+          "epoca": 11,
+          "loss": 1.548438231362237,
+          "val": 0.6634
+        },
+        {
+          "epoca": 12,
+          "loss": 1.5395374882592094,
+          "val": 0.657
+        },
+        {
+          "epoca": 13,
+          "loss": 1.5282963794496325,
+          "val": 0.6588
+        }
+      ],
+      "lr": 0.001,
+      "paciencia": 6
+    },
+    "evaluacion": {
+      "macs": 61431232,
+      "pico_activaciones_bytes": 23808,
+      "pesos_bytes": 631584,
+      "parametros": 521344,
+      "acc_int8": 0.6471,
+      "acc_float": 0.6587,
+      "niveles": [],
+      "compite": false,
+      "score": 0.5692215074357393
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/qat.pth",
+    "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/qat.onnx",
+    "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/qat.espdl",
+    "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/qat.evaluar.json",
+    "detalle": {
+      "convs_qat": 57,
+      "bits": 8
+    }
   }
 ]
