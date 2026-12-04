@@ -40,4 +40,5 @@ tanda2 poda_activaciones            simd                                 simd (r
 tanda2 poda_activaciones            winograd                             winograd (registro: evaluar.py no cambia el conteo)  10.87%   136.9   36.0  24.54 ninguno
 tanda2 poda_magnitud                destilacion_features                 destilación por features  62.70%   618.8   23.2  61.43 ninguno
 tanda2 poda_magnitud                destilacion_logits                   destilación por logits  62.75%   619.5   23.2  61.43 ninguno
+tanda2 poda_magnitud                poda_no_estructurada                 poda no estructurada sobre modelo achicado  61.93%   616.8   23.2  61.43 ninguno
 tanda2 poda_magnitud                qat                                  QAT + proyección int8   64.71%   616.8   23.2  61.43 ninguno
