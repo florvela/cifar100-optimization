@@ -23,3 +23,4 @@
 {"nombre": "simd", "tanda": "tanda2", "tecnica": "simd (registro: evaluar.py no cambia el conteo)", "origen": "nas_dws", "niveles": [], "acc_int8": 0.1692, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}
 {"nombre": "destilacion_logits", "tanda": "tanda2", "tecnica": "destilación por logits", "origen": "nas_ir", "niveles": [], "acc_int8": 0.7138, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}
 {"nombre": "destilacion_features", "tanda": "tanda2", "tecnica": "destilación por features", "origen": "nas_ir", "niveles": [], "acc_int8": 0.72, "pesos_bytes": 547040, "macs": 65091840, "pico_activaciones_bytes": 147456}
+{"nombre": "qat", "tanda": "tanda2", "tecnica": "QAT + proyección int8", "origen": "nas_ir", "niveles": [], "acc_int8": 0.7075, "pesos_bytes": 547712, "macs": 65091840, "pico_activaciones_bytes": 147456}
