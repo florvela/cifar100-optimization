@@ -1,0 +1,28 @@
+{
+  "nombre": "winograd",
+  "tanda": "tanda2",
+  "tecnica": "winograd (registro: evaluar.py no cambia el conteo)",
+  "origen": "poda_activaciones",
+  "entrenamiento": {
+    "epocas": 0,
+    "mejor_val": null,
+    "historia": [],
+    "nota": "sin reentrenar"
+  },
+  "evaluacion": {
+    "macs": 24538036,
+    "pico_activaciones_bytes": 36864,
+    "pesos_bytes": 140176,
+    "parametros": 28742,
+    "acc_int8": 0.1087,
+    "acc_float": 0.121,
+    "niveles": [],
+    "compite": false,
+    "score": 0.16968875493396596
+  },
+  "niveles": [],
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/winograd.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/winograd.onnx",
+  "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/winograd.espdl",
+  "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/winograd.evaluar.json"
+}

@@ -33,3 +33,4 @@
 {"nombre": "destilacion_features", "tanda": "tanda2", "tecnica": "destilación por features", "origen": "poda_activaciones", "niveles": [], "acc_int8": 0.115, "pesos_bytes": 137440, "macs": 24538036, "pico_activaciones_bytes": 36864}
 {"nombre": "qat", "tanda": "tanda2", "tecnica": "QAT + proyección int8", "origen": "poda_activaciones", "niveles": [], "acc_int8": 0.1343, "pesos_bytes": 136752, "macs": 24538036, "pico_activaciones_bytes": 36864}
 {"nombre": "poda_no_estructurada", "tanda": "tanda2", "tecnica": "poda no estructurada sobre modelo achicado", "origen": "poda_activaciones", "niveles": [], "acc_int8": 0.1218, "pesos_bytes": 138816, "macs": 24538036, "pico_activaciones_bytes": 36864}
+{"nombre": "winograd", "tanda": "tanda2", "tecnica": "winograd (registro: evaluar.py no cambia el conteo)", "origen": "poda_activaciones", "niveles": [], "acc_int8": 0.1087, "pesos_bytes": 140176, "macs": 24538036, "pico_activaciones_bytes": 36864}
