@@ -1,0 +1,67 @@
+{
+  "nombre": "destilacion_logits",
+  "tanda": "tanda2",
+  "tecnica": "destilación por logits",
+  "origen": "poda_activaciones",
+  "entrenamiento": {
+    "epocas": 10,
+    "mejor_val": 0.1358,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 7.823295992109511,
+        "val": 0.134
+      },
+      {
+        "epoca": 2,
+        "loss": 7.805185396067301,
+        "val": 0.1358
+      },
+      {
+        "epoca": 3,
+        "loss": 7.831927618916829,
+        "val": 0.1338
+      },
+      {
+        "epoca": 4,
+        "loss": 7.837771653917101,
+        "val": 0.1292
+      },
+      {
+        "epoca": 5,
+        "loss": 7.8591204074435765,
+        "val": 0.1086
+      },
+      {
+        "epoca": 6,
+        "loss": 7.864447037082249,
+        "val": 0.1156
+      },
+      {
+        "epoca": 7,
+        "loss": 7.86776304804484,
+        "val": 0.1172
+      },
+      {
+        "epoca": 8,
+        "loss": 7.84073760732015,
+        "val": 0.1262
+      },
+      {
+        "epoca": 9,
+        "loss": 7.853546452162001,
+        "val": 0.1196
+      },
+      {
+        "epoca": 10,
+        "loss": 7.828146948750814,
+        "val": 0.1146
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/destilacion_logits.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/destilacion_logits.onnx",
+  "pendiente_evaluar": true
+}
