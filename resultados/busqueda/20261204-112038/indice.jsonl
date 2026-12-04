@@ -18,3 +18,4 @@
 {"nombre": "qat", "tanda": "tanda2", "tecnica": "QAT + proyección int8", "origen": "nas_dws", "niveles": [], "acc_int8": 0.1629, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}
 {"nombre": "poda_no_estructurada", "tanda": "tanda2", "tecnica": "poda no estructurada sobre modelo achicado", "origen": "nas_dws", "niveles": [], "acc_int8": 0.1263, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}
 {"nombre": "winograd", "tanda": "tanda2", "tecnica": "winograd (registro: evaluar.py no cambia el conteo)", "origen": "nas_dws", "niveles": [], "acc_int8": 0.1692, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}
+{"nombre": "fft", "tanda": "tanda2", "tecnica": "fft (registro: evaluar.py no cambia el conteo)", "origen": "nas_dws", "niveles": [], "acc_int8": 0.1692, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}

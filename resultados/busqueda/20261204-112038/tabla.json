@@ -2368,6 +2368,34 @@
     "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/destilacion_logits.evaluar.json"
   },
   {
+    "nombre": "fft",
+    "tanda": "tanda2",
+    "tecnica": "fft (registro: evaluar.py no cambia el conteo)",
+    "origen": "nas_dws",
+    "entrenamiento": {
+      "epocas": 0,
+      "mejor_val": null,
+      "historia": [],
+      "nota": "sin reentrenar"
+    },
+    "evaluacion": {
+      "macs": 9531648,
+      "pico_activaciones_bytes": 32768,
+      "pesos_bytes": 133776,
+      "parametros": 63380,
+      "acc_int8": 0.1692,
+      "acc_float": 0.3394,
+      "niveles": [],
+      "compite": false,
+      "score": 0.10672992218673583
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/fft.pth",
+    "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/fft.onnx",
+    "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/fft.espdl",
+    "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/fft.evaluar.json"
+  },
+  {
     "nombre": "poda_no_estructurada",
     "tanda": "tanda2",
     "tecnica": "poda no estructurada sobre modelo achicado",
