@@ -1,0 +1,14 @@
+{
+  "modelo": "destilacion_features.onnx",
+  "parametros": 128723,
+  "macs": 14991936,
+  "pico_activaciones_bytes": 49152,
+  "pico_en": "Add /features/features.1/Add",
+  "pesos_bytes": 356240,
+  "acc_int8": 0.4141,
+  "acc_float": 0.4313,
+  "niveles": [],
+  "nivel": null,
+  "compite": false,
+  "score": 0.24290466416573236
+}
