@@ -1,0 +1,72 @@
+{
+  "nombre": "poda_no_estructurada",
+  "tanda": "tanda2",
+  "tecnica": "poda no estructurada sobre modelo achicado",
+  "origen": "poda_activaciones",
+  "entrenamiento": {
+    "epocas": 10,
+    "mejor_val": 0.1326,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 8.08256341840956,
+        "val": 0.1264
+      },
+      {
+        "epoca": 2,
+        "loss": 7.893970598602295,
+        "val": 0.1262
+      },
+      {
+        "epoca": 3,
+        "loss": 7.900277429538303,
+        "val": 0.1314
+      },
+      {
+        "epoca": 4,
+        "loss": 7.891885572475857,
+        "val": 0.1326
+      },
+      {
+        "epoca": 5,
+        "loss": 7.906692496744792,
+        "val": 0.1198
+      },
+      {
+        "epoca": 6,
+        "loss": 7.908377081298828,
+        "val": 0.112
+      },
+      {
+        "epoca": 7,
+        "loss": 7.893431276024712,
+        "val": 0.1236
+      },
+      {
+        "epoca": 8,
+        "loss": 7.864100764804416,
+        "val": 0.1104
+      },
+      {
+        "epoca": 9,
+        "loss": 7.873175152926975,
+        "val": 0.1196
+      },
+      {
+        "epoca": 10,
+        "loss": 7.852352972073025,
+        "val": 0.1182
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 6
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/poda_no_estructurada.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/poda_no_estructurada.onnx",
+  "pendiente_evaluar": true,
+  "detalle": {
+    "pesos_puestos_a_cero": 2110,
+    "pesos_totales": 28300,
+    "fraccion_cero": 0.07455830388692579
+  }
+}
