@@ -1,0 +1,92 @@
+{
+  "nombre": "poda_no_estructurada",
+  "tanda": "tanda2",
+  "tecnica": "poda no estructurada sobre modelo achicado",
+  "origen": "nas_dws",
+  "entrenamiento": {
+    "epocas": 14,
+    "mejor_val": 0.5094,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 4.842240842946371,
+        "val": 0.468
+      },
+      {
+        "epoca": 2,
+        "loss": 4.386141175333659,
+        "val": 0.48
+      },
+      {
+        "epoca": 3,
+        "loss": 4.270348046875,
+        "val": 0.4944
+      },
+      {
+        "epoca": 4,
+        "loss": 4.190390496359931,
+        "val": 0.4952
+      },
+      {
+        "epoca": 5,
+        "loss": 4.143613799964057,
+        "val": 0.495
+      },
+      {
+        "epoca": 6,
+        "loss": 4.087593768056234,
+        "val": 0.4906
+      },
+      {
+        "epoca": 7,
+        "loss": 4.04870225253635,
+        "val": 0.504
+      },
+      {
+        "epoca": 8,
+        "loss": 4.0025354908413355,
+        "val": 0.5094
+      },
+      {
+        "epoca": 9,
+        "loss": 3.9907968460083008,
+        "val": 0.5006
+      },
+      {
+        "epoca": 10,
+        "loss": 3.9565222074720596,
+        "val": 0.4548
+      },
+      {
+        "epoca": 11,
+        "loss": 3.926961828782823,
+        "val": 0.508
+      },
+      {
+        "epoca": 12,
+        "loss": 3.8974536135355633,
+        "val": 0.5032
+      },
+      {
+        "epoca": 13,
+        "loss": 3.8846177417331273,
+        "val": 0.4904
+      },
+      {
+        "epoca": 14,
+        "loss": 3.856400173187256,
+        "val": 0.5044
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 6
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/poda_no_estructurada.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/nas_dws/poda_no_estructurada.onnx",
+  "pendiente_evaluar": true,
+  "detalle": {
+    "pesos_puestos_a_cero": 562,
+    "pesos_totales": 61296,
+    "fraccion_cero": 0.009168624380057427
+  }
+}
