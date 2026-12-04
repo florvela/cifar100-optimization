@@ -1,0 +1,17 @@
+{
+  "nombre": "bn_folding",
+  "tanda": "tanda1",
+  "tecnica": "BatchNorm folding",
+  "origen": null,
+  "entrenamiento": {
+    "epocas": 0,
+    "mejor_val": null,
+    "historia": []
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/bn_folding.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/bn_folding.onnx",
+  "pendiente_evaluar": true,
+  "detalle": {
+    "bn_plegados": 57
+  }
+}
