@@ -24,6 +24,7 @@ tanda2 nas_dws                      simd                                 simd (r
 tanda2 nas_dws                      winograd                             winograd (registro: evaluar.py no cambia el conteo)  16.92%   130.6   32.0   9.53 ninguno
 tanda2 nas_ir                       destilacion_features                 destilación por features  72.00%   534.2  144.0  65.09 ninguno
 tanda2 nas_ir                       destilacion_logits                   destilación por logits  71.38%   533.5  144.0  65.09 ninguno
+tanda2 nas_ir                       fft                                  fft (registro: evaluar.py no cambia el conteo)  61.25%   533.5  144.0  65.09 ninguno
 tanda2 nas_ir                       poda_no_estructurada                 poda no estructurada sobre modelo achicado  70.78%   533.5  144.0  65.09 ninguno
 tanda2 nas_ir                       qat                                  QAT + proyección int8   70.75%   534.9  144.0  65.09 ninguno
 tanda2 nas_ir                       winograd                             winograd (registro: evaluar.py no cambia el conteo)  61.25%   533.5  144.0  65.09 ninguno
