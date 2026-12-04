@@ -1,0 +1,28 @@
+{
+  "nombre": "winograd",
+  "tanda": "tanda2",
+  "tecnica": "winograd (registro: evaluar.py no cambia el conteo)",
+  "origen": "bn_folding",
+  "entrenamiento": {
+    "epocas": 0,
+    "mejor_val": null,
+    "historia": [],
+    "nota": "sin reentrenar"
+  },
+  "evaluacion": {
+    "macs": 125753600,
+    "pico_activaciones_bytes": 49152,
+    "pesos_bytes": 973072,
+    "parametros": 859492,
+    "acc_int8": 0.7183,
+    "acc_float": 0.7206,
+    "niveles": [],
+    "compite": false,
+    "score": 1.0006750638017619
+  },
+  "niveles": [],
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/winograd.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/winograd.onnx",
+  "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/winograd.espdl",
+  "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/winograd.evaluar.json"
+}
