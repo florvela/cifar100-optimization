@@ -1,0 +1,15 @@
+{
+  "nombre": "simd",
+  "tanda": "tanda2",
+  "tecnica": "simd (registro: evaluar.py no cambia el conteo)",
+  "origen": "poda_magnitud",
+  "entrenamiento": {
+    "epocas": 0,
+    "mejor_val": null,
+    "historia": [],
+    "nota": "sin reentrenar"
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/simd.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/simd.onnx",
+  "pendiente_evaluar": true
+}
