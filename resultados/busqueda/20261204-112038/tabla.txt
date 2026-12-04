@@ -8,4 +8,5 @@ tanda1 -                            svd_fc                               SVD de 
 tanda1 -                            tucker                               Tucker-2 por energía singular  38.56%   350.6   48.0  14.99 ninguno
 tanda2 bn_folding                   destilacion_features                 destilación por features    nan%     nan    nan    nan ninguno
 tanda2 bn_folding                   destilacion_logits                   destilación por logits   1.00%   955.0   48.0 125.75 ninguno
+tanda2 bn_folding                   poda_no_estructurada                 poda no estructurada sobre modelo achicado    nan%     nan    nan    nan ninguno
 tanda2 bn_folding                   qat                                  QAT + proyección int8   71.27%   952.3   48.0 125.75 ninguno

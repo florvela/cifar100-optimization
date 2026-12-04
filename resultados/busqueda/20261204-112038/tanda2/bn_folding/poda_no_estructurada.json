@@ -1,0 +1,71 @@
+{
+  "nombre": "poda_no_estructurada",
+  "tanda": "tanda2",
+  "tecnica": "poda no estructurada sobre modelo achicado",
+  "origen": "bn_folding",
+  "entrenamiento": {
+    "epocas": 7,
+    "mejor_val": 0.0088,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 2,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 3,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 4,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 5,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 6,
+        "loss": NaN,
+        "val": 0.0088
+      },
+      {
+        "epoca": 7,
+        "loss": NaN,
+        "val": 0.0088
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 6
+  },
+  "evaluacion": {
+    "macs": null,
+    "pico_activaciones_bytes": null,
+    "pesos_bytes": null,
+    "parametros": null,
+    "acc_int8": null,
+    "acc_float": null,
+    "niveles": [],
+    "compite": false,
+    "score": null,
+    "error": "evaluar.py falló (1)\nstdout:\n\n=== poda_no_estructurada.onnx ===\nParámetros:            859,492  (~839.3 KB en int8)\nMACs:                  125.75 M\nPico de activaciones:  48.0 KB  (en Conv /features/features.1/c2/c2.0/Conv)\nCuantizando a int8 con esp-ppq y midiendo accuracy en 10000 imágenes de test...\n\nstderr:\n 258, in espdl_quantize_onnx\n    ppq_graph = quantize_onnx_model(\n                ^^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/core/defs.py\", line 60, in _wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/api/interface.py\", line 275, in quantize_onnx_model\n    quantizer.quantize(\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/core/defs.py\", line 60, in _wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/quantization/quantizer/base.py\", line 70, in quantize\n    quant_pipeline.optimize(\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/quantization/optim/base.py\", line 88, in optimize\n    optim_pass.optimize(graph=graph, **kwargs)\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/core/defs.py\", line 60, in _wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/quantization/optim/calibration.py\", line 238, in optimize\n    self.calibrate(\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/quantization/optim/calibration.py\", line 133, in calibrate\n    executor.forward(inputs=data, hooks=hooks, output_names=output_names)\n  File \"/content/venv311/lib/python3.11/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/executor/torch.py\", line 405, in forward\n    return self.__forward(\n           ^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/executor/torch.py\", line 602, in __forward\n    raise RuntimeError(f'Op Execution Error: {str(operation)}') from _\nRuntimeError: Op Execution Error: /features/features.17/c1/c1.1/Relu(Type: Relu, Num of Input: 1, Num of Output: 1)\n"
+  },
+  "niveles": [],
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/poda_no_estructurada.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/poda_no_estructurada.onnx",
+  "espdl": null,
+  "evaluar_json": null,
+  "detalle": {
+    "pesos_puestos_a_cero": 112,
+    "pesos_totales": 857264,
+    "fraccion_cero": 0.00013064820172082345
+  }
+}
