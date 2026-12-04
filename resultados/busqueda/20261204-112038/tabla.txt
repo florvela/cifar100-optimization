@@ -12,4 +12,5 @@ tanda2 bn_folding                   fft                                  fft (re
 tanda2 bn_folding                   im2col                               im2col (registro: evaluar.py no cambia el conteo)  71.83%   950.3   48.0 125.75 ninguno
 tanda2 bn_folding                   poda_no_estructurada                 poda no estructurada sobre modelo achicado    nan%     nan    nan    nan ninguno
 tanda2 bn_folding                   qat                                  QAT + proyección int8   71.27%   952.3   48.0 125.75 ninguno
+tanda2 bn_folding                   simd                                 simd (registro: evaluar.py no cambia el conteo)  71.83%   950.3   48.0 125.75 ninguno
 tanda2 bn_folding                   winograd                             winograd (registro: evaluar.py no cambia el conteo)  71.83%   950.3   48.0 125.75 ninguno
