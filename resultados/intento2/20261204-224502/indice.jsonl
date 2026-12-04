@@ -1,1 +1,2 @@
 {"nombre": "bronce_ir", "tanda": "modelos", "tecnica": "[bronce/camino A] stem20/s2 | ir28x2/s2/e3 ir56x2/s2/e3 ir88x2/s2/e3", "origen": null, "niveles": [], "acc_int8": 0.6132, "pesos_bytes": 155712, "macs": 1919968, "pico_activaciones_bytes": 20480}
+{"nombre": "bronce_resnet", "tanda": "modelos", "tecnica": "[bronce/camino B] stem16/s2 | basic16x3/s1/e1 basic24x3/s2/e1 basic32x3/s2/e1", "origen": null, "niveles": [], "acc_int8": 0.5856, "pesos_bytes": 143248, "macs": 6417536, "pico_activaciones_bytes": 12288}

@@ -1,0 +1,14 @@
+{
+  "modelo": "bronce_resnet.onnx",
+  "parametros": 101580,
+  "macs": 6417536,
+  "pico_activaciones_bytes": 12288,
+  "pico_en": "Conv /features/features.1/c2/c2.0/Conv",
+  "pesos_bytes": 143248,
+  "acc_int8": 0.5856,
+  "acc_float": 0.5911,
+  "niveles": [],
+  "nivel": null,
+  "compite": false,
+  "score": 0.0992217529355007
+}
