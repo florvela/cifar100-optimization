@@ -87,12 +87,27 @@ def main() -> int:
     if npz.is_file() and not destino.exists():
         destino.symlink_to(npz)
 
+    def _etiqueta(reg: dict) -> str:
+        origen = reg.get("origen") or ""
+        return f"{reg['tanda']}/{origen + '/' if origen else ''}{reg['nombre']}"
+
+    def al_pesos(reg: dict) -> None:
+        # Push inmediato post-entrenamiento: el cómputo no depende de evaluar.py.
+        subir(carpeta, f"Pesos: {_etiqueta(reg)}.")
+
+    def al_medido(reg: dict) -> None:
+        subir(carpeta, f"Medido: {_etiqueta(reg)}.")
+
     if args.solo_tanda in (0, 1):
-        correr_tanda1(carpeta, device, batch, device_eval=args.eval_device)
-        subir(carpeta, "Búsqueda, tanda 1.")
+        correr_tanda1(
+            carpeta, device, batch, device_eval=args.eval_device,
+            al_pesos=al_pesos, al_medido=al_medido,
+        )
     if args.solo_tanda in (0, 2):
-        correr_tanda2(carpeta, device, batch, device_eval=args.eval_device)
-        subir(carpeta, "Búsqueda, tanda 2.")
+        correr_tanda2(
+            carpeta, device, batch, device_eval=args.eval_device,
+            al_pesos=al_pesos, al_medido=al_medido,
+        )
 
     print("\nTabla", flush=True)
     imprimir_tabla(carpeta)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from collections.abc import Callable
 from pathlib import Path
 
 import torch
@@ -11,7 +12,7 @@ import torch.nn as nn
 from busqueda.cuantizacion import desempaquetar_qat, envolver_qat, proyectar_int8
 from busqueda.destilacion import canales_finales, hint_student_fn, hint_teacher_fn, proyector
 from busqueda.entrenar import entrenar
-from busqueda.guardar import guardar_experimento, listar_tanda1
+from busqueda.guardar import guardar_experimento, listar_tanda1, medir_experimento, tiene_pesos, ya_medido
 from busqueda.optimizacion import ALGORITMOS_SIN_CAMBIO_DE_GRAFO
 from busqueda.poda import poda_no_estructurada
 from cifar100_opt.modelo import cargar_baseline
@@ -29,12 +30,9 @@ def _cargar_modelo_tanda1(registro: dict) -> nn.Module:
     elif "anchos" in detalle:
         modelo = construir(resnet_cifar(9, tuple(detalle["anchos"])))
     else:
-        # tucker / svd / bn_folding: misma topología base, puede haber Sequential en lugar de Conv
-        # cargamos baseline y state_dict; si falla por forma, reconstruimos desde onnx no aplica
         modelo, _ = cargar_baseline()
         for p in modelo.parameters():
             p.requires_grad_(True)
-        # para tucker el grafo cambió: intentamos load estricto=False tras reconstruir con tucker
         try:
             modelo.load_state_dict(ckpt["state_dict"], strict=True)
             return modelo.eval()
@@ -53,12 +51,38 @@ def _cargar_modelo_tanda1(registro: dict) -> nn.Module:
     return modelo.eval()
 
 
-def correr(carpeta: Path, device: str, batch: int, device_eval: str = "cpu") -> list[dict]:
+def correr(
+    carpeta: Path,
+    device: str,
+    batch: int,
+    device_eval: str = "cpu",
+    al_pesos: Callable[[dict], None] | None = None,
+    al_medido: Callable[[dict], None] | None = None,
+) -> list[dict]:
     resultados = []
     padres = listar_tanda1(carpeta)
     if not padres:
         print("No hay modelos de tanda1 para apilar.", flush=True)
         return resultados
+
+    def _cerrar_si_faltaba(nombre: str, origen: str, armar_y_entrenar) -> None:
+        if ya_medido(carpeta, "tanda2", nombre, origen):
+            print(f"  ya medido {nombre}/{origen}, lo salto", flush=True)
+            return
+        if tiene_pesos(carpeta, "tanda2", nombre, origen):
+            print(f"  pesos de {nombre}/{origen} ya estaban; mido", flush=True)
+            reg = medir_experimento(carpeta, "tanda2", nombre, origen, device_eval=device_eval)
+            if al_medido is not None:
+                al_medido(reg)
+            resultados.append(reg)
+            return
+        modelo, tecnica, ent, extras, saltar, heredado = armar_y_entrenar()
+        reg = guardar_experimento(
+            carpeta, "tanda2", nombre, modelo, tecnica, origen, ent, device_eval,
+            extras=extras, saltar_evaluar=saltar, heredado=heredado,
+            al_pesos=al_pesos, al_medido=al_medido,
+        )
+        resultados.append(reg)
 
     for padre in padres:
         origen = padre["nombre"]
@@ -73,25 +97,23 @@ def correr(carpeta: Path, device: str, batch: int, device_eval: str = "cpu") -> 
             "espdl_copiado": padre.get("espdl"),
         }
 
-        # Destilación por logits
-        print(f"  destilacion_logits sobre {origen}", flush=True)
-        alumno = copy.deepcopy(base)
-        for p in alumno.parameters():
-            p.requires_grad_(True)
-        teacher, _ = cargar_baseline()
-        ent = entrenar(alumno, device=device, batch=batch, lr=1e-2, teacher=teacher, alpha=0.5)
-        resultados.append(guardar_experimento(
-            carpeta, "tanda2", "destilacion_logits", alumno,
-            "destilación por logits", origen, ent, device_eval,
-        ))
+        def _logits():
+            print(f"  destilacion_logits sobre {origen}", flush=True)
+            alumno = copy.deepcopy(base)
+            for p in alumno.parameters():
+                p.requires_grad_(True)
+            teacher, _ = cargar_baseline()
+            ent = entrenar(alumno, device=device, batch=batch, lr=1e-2, teacher=teacher, alpha=0.5)
+            return alumno, "destilación por logits", ent, None, False, None
 
-        # Destilación por features
-        print(f"  destilacion_features sobre {origen}", flush=True)
-        alumno = copy.deepcopy(base)
-        for p in alumno.parameters():
-            p.requires_grad_(True)
-        teacher, _ = cargar_baseline()
-        try:
+        _cerrar_si_faltaba("destilacion_logits", origen, _logits)
+
+        def _features():
+            print(f"  destilacion_features sobre {origen}", flush=True)
+            alumno = copy.deepcopy(base)
+            for p in alumno.parameters():
+                p.requires_grad_(True)
+            teacher, _ = cargar_baseline()
             c_s = canales_finales(alumno)
             c_t = canales_finales(teacher)
             alumno.hint_proj = proyector(c_s, c_t)
@@ -100,51 +122,51 @@ def correr(carpeta: Path, device: str, batch: int, device_eval: str = "cpu") -> 
                 hint_student=hint_student_fn(alumno.hint_proj),
                 hint_teacher=hint_teacher_fn(), beta_hint=0.1,
             )
-            # el proyector no va al onnx de clasificación
             del alumno.hint_proj
-            resultados.append(guardar_experimento(
-                carpeta, "tanda2", "destilacion_features", alumno,
-                "destilación por features", origen, ent, device_eval,
-            ))
+            return alumno, "destilación por features", ent, None, False, None
+
+        try:
+            _cerrar_si_faltaba("destilacion_features", origen, _features)
         except Exception as exc:  # noqa: BLE001
             print(f"  destilacion_features falló: {exc}", flush=True)
 
-        # QAT
-        print(f"  qat sobre {origen}", flush=True)
-        alumno, info = envolver_qat(base)
-        for p in alumno.parameters():
-            p.requires_grad_(True)
-        teacher, _ = cargar_baseline()
-        ent = entrenar(alumno, device=device, batch=batch, lr=1e-3, teacher=teacher, alpha=0.5, paciencia=6)
-        alumno = desempaquetar_qat(alumno)
-        proyectar_int8(alumno)
-        resultados.append(guardar_experimento(
-            carpeta, "tanda2", "qat", alumno, "QAT + proyección int8", origen, ent, device_eval,
-            extras={"detalle": info},
-        ))
+        def _qat():
+            print(f"  qat sobre {origen}", flush=True)
+            alumno, info = envolver_qat(base)
+            for p in alumno.parameters():
+                p.requires_grad_(True)
+            teacher, _ = cargar_baseline()
+            ent = entrenar(alumno, device=device, batch=batch, lr=1e-3, teacher=teacher, alpha=0.5, paciencia=6)
+            alumno = desempaquetar_qat(alumno)
+            proyectar_int8(alumno)
+            return alumno, "QAT + proyección int8", ent, {"detalle": info}, False, None
 
-        # Poda no estructurada encima del modelo ya achicado
-        print(f"  poda_no_estructurada sobre {origen}", flush=True)
-        alumno, info = poda_no_estructurada(base)
-        for p in alumno.parameters():
-            p.requires_grad_(True)
-        teacher, _ = cargar_baseline()
-        ent = entrenar(alumno, device=device, batch=batch, lr=1e-2, teacher=teacher, alpha=0.5, paciencia=6)
-        resultados.append(guardar_experimento(
-            carpeta, "tanda2", "poda_no_estructurada", alumno,
-            "poda no estructurada sobre modelo achicado", origen, ent, device_eval,
-            extras={"detalle": info},
-        ))
+        _cerrar_si_faltaba("qat", origen, _qat)
 
-        # Algoritmos que no cambian el grafo: se registran encima del padre
+        def _poda():
+            print(f"  poda_no_estructurada sobre {origen}", flush=True)
+            alumno, info = poda_no_estructurada(base)
+            for p in alumno.parameters():
+                p.requires_grad_(True)
+            teacher, _ = cargar_baseline()
+            ent = entrenar(alumno, device=device, batch=batch, lr=1e-2, teacher=teacher, alpha=0.5, paciencia=6)
+            return alumno, "poda no estructurada sobre modelo achicado", ent, {"detalle": info}, False, None
+
+        _cerrar_si_faltaba("poda_no_estructurada", origen, _poda)
+
         for algo in ALGORITMOS_SIN_CAMBIO_DE_GRAFO:
-            print(f"  {algo} sobre {origen} (sin cambio de grafo)", flush=True)
-            alumno = copy.deepcopy(base)
-            resultados.append(guardar_experimento(
-                carpeta, "tanda2", algo, alumno,
-                f"{algo} (registro: evaluar.py no cambia el conteo)",
-                origen, {"epocas": 0, "mejor_val": None, "historia": [], "nota": "sin reentrenar"},
-                device_eval, saltar_evaluar=True, heredado=heredado,
-            ))
+            def _algo(a=algo):
+                print(f"  {a} sobre {origen} (sin cambio de grafo)", flush=True)
+                alumno = copy.deepcopy(base)
+                return (
+                    alumno,
+                    f"{a} (registro: evaluar.py no cambia el conteo)",
+                    {"epocas": 0, "mejor_val": None, "historia": [], "nota": "sin reentrenar"},
+                    None,
+                    True,
+                    heredado,
+                )
+
+            _cerrar_si_faltaba(algo, origen, _algo)
 
     return resultados
