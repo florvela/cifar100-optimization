@@ -26,6 +26,8 @@ Colab (T4):
 
 [Correr el experimento](https://colab.research.google.com/github/florvela/cifar100-optimization/blob/main/notebooks/experimento.ipynb)
 
+`esp-ppq` pide Python `<3.13`. Colab hoy usa 3.13, así que el notebook crea un venv con Python 3.11 (`uv`) e instala torch/CUDA y `esp-ppq` ahí. La búsqueda corre con ese intérprete.
+
 Si existe el secret `GITHUB_TOKEN`, sube la carpeta de la corrida al terminar cada tanda. Si Colab se corta, `--reanudar` sigue desde la última.
 
 ## Resultados
