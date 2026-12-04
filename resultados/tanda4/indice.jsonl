@@ -1,2 +1,0 @@
-{"estado": "empezada", "cuando": "2026-12-03T22:26:13", "epocas": 0, "batch": 128, "device": "cuda", "solo": null, "carpeta": "/content/cifar100-optimization/resultados/tanda4/20261203-222613_epocas-propias", "saltadas": []}
-{"estado": "modelo_listo", "cuando": "2026-12-03T22:41:42", "nombre": "bronce", "epocas": 0, "carpeta": "/content/cifar100-optimization/resultados/tanda4/20261203-222613_epocas-propias", "accuracy_val": 0.6142, "segundos": 928.6, "error": null}

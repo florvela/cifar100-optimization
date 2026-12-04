@@ -3,7 +3,10 @@ torch>=2.2
 numpy>=1.26
 pillow>=10
 pyarrow>=15
-onnx>=1.16
-onnxsim>=0.4.36
+onnx>=1.14,<1.18
+onnxsim==0.4.36
 onnxruntime>=1.16
 matplotlib>=3.8
+tqdm>=4.65
+# Evaluador oficial:
+# pip install "esp-ppq @ git+https://github.com/espressif/esp-ppq.git@41687222823d42e43d0dadd67011c75d361b0c2c"
