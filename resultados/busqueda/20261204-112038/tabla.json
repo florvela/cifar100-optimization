@@ -1610,6 +1610,82 @@
     }
   },
   {
+    "nombre": "destilacion_features",
+    "tanda": "tanda2",
+    "tecnica": "destilación por features",
+    "origen": "bn_folding",
+    "entrenamiento": {
+      "epocas": 9,
+      "mejor_val": 0.0098,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": NaN,
+          "val": 0.0098
+        },
+        {
+          "epoca": 2,
+          "loss": NaN,
+          "val": 0.0098
+        },
+        {
+          "epoca": 3,
+          "loss": NaN,
+          "val": 0.0098
+        },
+        {
+          "epoca": 4,
+          "loss": NaN,
+          "val": 0.0098
+        },
+        {
+          "epoca": 5,
+          "loss": NaN,
+          "val": 0.0098
+        },
+        {
+          "epoca": 6,
+          "loss": NaN,
+          "val": 0.0098
+        },
+        {
+          "epoca": 7,
+          "loss": NaN,
+          "val": 0.0098
+        },
+        {
+          "epoca": 8,
+          "loss": NaN,
+          "val": 0.0098
+        },
+        {
+          "epoca": 9,
+          "loss": NaN,
+          "val": 0.0098
+        }
+      ],
+      "lr": 0.01,
+      "paciencia": 8
+    },
+    "evaluacion": {
+      "macs": null,
+      "pico_activaciones_bytes": null,
+      "pesos_bytes": null,
+      "parametros": null,
+      "acc_int8": null,
+      "acc_float": null,
+      "niveles": [],
+      "compite": false,
+      "score": null,
+      "error": "evaluar.py falló (1)\nstdout:\n\n=== destilacion_features.onnx ===\nParámetros:            859,492  (~839.3 KB en int8)\nMACs:                  125.75 M\nPico de activaciones:  48.0 KB  (en Conv /features/features.1/c2/c2.0/Conv)\nCuantizando a int8 con esp-ppq y midiendo accuracy en 10000 imágenes de test...\n\nstderr:\n[mskip not QuantableOperation\n\n\u001b[38;5;2m[INFO][ESPDL][2026-12-04 13:28:56]:  \u001b[mskip not QuantableOperation\n\n\u001b[38;5;2m[INFO][ESPDL][2026-12-04 13:28:56]:  \u001b[mskip not QuantableOperation\n\n\u001b[38;5;2m[INFO][ESPDL][2026-12-04 13:28:56]:  \u001b[mskip not QuantableOperation\n\n\u001b[38;5;2m[INFO][ESPDL][2026-12-04 13:28:56]:  \u001b[mskip not QuantableOperation\nTraceback (most recent call last):\n  File \"/content/cifar100-optimization/curso/evaluar.py\", line 416, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/content/cifar100-optimization/curso/evaluar.py\", line 387, in main\n    graph = cuantizar(ruta_simpl, ruta_espdl, calib, device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/cifar100-optimization/curso/evaluar.py\", line 243, in cuantizar\n    graph = espdl_quantize_onnx(\n            ^^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/core/defs.py\", line 60, in _wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/api/espdl_interface.py\", line 309, in espdl_quantize_onnx\n    PFL.Exporter(platform=target_platform).export(\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/parser/espdl_exporter.py\", line 149, in export\n    graph = self.prepare_graph(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/parser/espdl_exporter.py\", line 277, in prepare_graph\n    exporter.export(op=op, graph=graph)\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/parser/espdl/export_patterns.py\", line 696, in export\n    lut = self.calculate_lut(op, info, 127, -128, 1)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/venv311/lib/python3.11/site-packages/esp_ppq/parser/espdl/export_patterns.py\", line 650, in calculate_lut\n    input = input * self.get_scale(op.inputs[0], info)\n            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nOverflowError: int too big to convert\n"
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/destilacion_features.pth",
+    "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/bn_folding/destilacion_features.onnx",
+    "espdl": null,
+    "evaluar_json": null
+  },
+  {
     "nombre": "destilacion_logits",
     "tanda": "tanda2",
     "tecnica": "destilación por logits",

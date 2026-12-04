@@ -6,3 +6,4 @@
 {"nombre": "nas_dws", "tanda": "tanda1", "tecnica": "NAS: bloques depthwise separable", "origen": null, "niveles": [], "acc_int8": 0.1692, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}
 {"nombre": "nas_ir", "tanda": "tanda1", "tecnica": "NAS: bloques inverted residual", "origen": null, "niveles": [], "acc_int8": 0.6125, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}
 {"nombre": "destilacion_logits", "tanda": "tanda2", "tecnica": "destilación por logits", "origen": "bn_folding", "niveles": [], "acc_int8": 0.01, "pesos_bytes": 977872, "macs": 125753600, "pico_activaciones_bytes": 49152}
+{"nombre": "destilacion_features", "tanda": "tanda2", "tecnica": "destilación por features", "origen": "bn_folding", "niveles": [], "acc_int8": null, "pesos_bytes": null, "macs": null, "pico_activaciones_bytes": null}
