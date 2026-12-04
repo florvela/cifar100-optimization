@@ -13,6 +13,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Colab inyecta matplotlib_inline; el venv 3.11 no lo acepta.
+os.environ["MPLBACKEND"] = "Agg"
+
 RAIZ = Path(__file__).resolve().parents[1]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
