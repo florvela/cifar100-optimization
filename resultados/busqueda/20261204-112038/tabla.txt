@@ -44,4 +44,5 @@ tanda2 poda_magnitud                fft                                  fft (re
 tanda2 poda_magnitud                im2col                               im2col (registro: evaluar.py no cambia el conteo)  59.65%   618.8   23.2  61.43 ninguno
 tanda2 poda_magnitud                poda_no_estructurada                 poda no estructurada sobre modelo achicado  61.93%   616.8   23.2  61.43 ninguno
 tanda2 poda_magnitud                qat                                  QAT + proyección int8   64.71%   616.8   23.2  61.43 ninguno
+tanda2 poda_magnitud                simd                                 simd (registro: evaluar.py no cambia el conteo)  59.65%   618.8   23.2  61.43 ninguno
 tanda2 poda_magnitud                winograd                             winograd (registro: evaluar.py no cambia el conteo)  59.65%   618.8   23.2  61.43 ninguno
