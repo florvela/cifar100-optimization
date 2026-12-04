@@ -3,3 +3,4 @@
 {"nombre": "tucker", "tanda": "tanda1", "tecnica": "Tucker-2 por energía singular", "origen": null, "niveles": [], "acc_int8": 0.3856, "pesos_bytes": 358992, "macs": 14991936, "pico_activaciones_bytes": 49152}
 {"nombre": "svd_fc", "tanda": "tanda1", "tecnica": "SVD de la capa lineal", "origen": null, "niveles": [], "acc_int8": 0.1197, "pesos_bytes": 966288, "macs": 125747528, "pico_activaciones_bytes": 49152}
 {"nombre": "bn_folding", "tanda": "tanda1", "tecnica": "BatchNorm folding", "origen": null, "niveles": [], "acc_int8": 0.7183, "pesos_bytes": 973072, "macs": 125753600, "pico_activaciones_bytes": 49152}
+{"nombre": "nas_dws", "tanda": "tanda1", "tecnica": "NAS: bloques depthwise separable", "origen": null, "niveles": [], "acc_int8": 0.1692, "pesos_bytes": 133776, "macs": 9531648, "pico_activaciones_bytes": 32768}

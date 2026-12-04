@@ -1,0 +1,14 @@
+{
+  "modelo": "nas_dws.onnx",
+  "parametros": 63380,
+  "macs": 9531648,
+  "pico_activaciones_bytes": 32768,
+  "pico_en": "Conv /features/features.1/f/f.0/f.0.0/Conv",
+  "pesos_bytes": 133776,
+  "acc_int8": 0.1692,
+  "acc_float": 0.3394,
+  "niveles": [],
+  "nivel": null,
+  "compite": false,
+  "score": 0.10672992218673583
+}
