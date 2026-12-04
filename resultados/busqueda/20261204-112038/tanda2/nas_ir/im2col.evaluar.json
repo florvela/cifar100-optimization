@@ -1,0 +1,13 @@
+{
+  "macs": 65091840,
+  "pico_activaciones_bytes": 147456,
+  "pesos_bytes": 546352,
+  "parametros": 411668,
+  "acc_int8": 0.6125,
+  "acc_float": 0.6271,
+  "niveles": [],
+  "compite": false,
+  "score": 0.5399217424941669,
+  "espdl_copiado": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda1/nas_ir.espdl",
+  "nota": "Misma medición que el modelo de origen: esta técnica no cambia el grafo que ve evaluar.py."
+}
