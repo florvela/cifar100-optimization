@@ -1,0 +1,87 @@
+{
+  "nombre": "destilacion_logits",
+  "tanda": "tanda2",
+  "tecnica": "destilación por logits",
+  "origen": "svd_fc",
+  "entrenamiento": {
+    "epocas": 14,
+    "mejor_val": 0.1334,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 7.733889449225532,
+        "val": 0.1212
+      },
+      {
+        "epoca": 2,
+        "loss": 7.719594832950168,
+        "val": 0.1106
+      },
+      {
+        "epoca": 3,
+        "loss": 7.723549445851644,
+        "val": 0.1204
+      },
+      {
+        "epoca": 4,
+        "loss": 7.726765905761718,
+        "val": 0.1222
+      },
+      {
+        "epoca": 5,
+        "loss": 7.736521346706814,
+        "val": 0.1236
+      },
+      {
+        "epoca": 6,
+        "loss": 7.741845700581869,
+        "val": 0.1334
+      },
+      {
+        "epoca": 7,
+        "loss": 7.738159731631809,
+        "val": 0.1234
+      },
+      {
+        "epoca": 8,
+        "loss": 7.735367441982693,
+        "val": 0.1132
+      },
+      {
+        "epoca": 9,
+        "loss": 7.7632164375305175,
+        "val": 0.1074
+      },
+      {
+        "epoca": 10,
+        "loss": 7.745544075351291,
+        "val": 0.1104
+      },
+      {
+        "epoca": 11,
+        "loss": 7.7444430640326605,
+        "val": 0.1166
+      },
+      {
+        "epoca": 12,
+        "loss": 7.746481857299805,
+        "val": 0.1298
+      },
+      {
+        "epoca": 13,
+        "loss": 7.742686932203505,
+        "val": 0.1162
+      },
+      {
+        "epoca": 14,
+        "loss": 7.758377084520128,
+        "val": 0.118
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/destilacion_logits.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/destilacion_logits.onnx",
+  "pendiente_evaluar": true
+}
