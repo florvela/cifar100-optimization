@@ -1,0 +1,62 @@
+{
+  "nombre": "destilacion_features",
+  "tanda": "tanda2",
+  "tecnica": "destilación por features",
+  "origen": "tucker",
+  "entrenamiento": {
+    "epocas": 9,
+    "mejor_val": 0.44,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 5.333966937849257,
+        "val": 0.44
+      },
+      {
+        "epoca": 2,
+        "loss": 5.268688811238607,
+        "val": 0.4284
+      },
+      {
+        "epoca": 3,
+        "loss": 5.286747890896267,
+        "val": 0.4138
+      },
+      {
+        "epoca": 4,
+        "loss": 5.313245981852214,
+        "val": 0.4128
+      },
+      {
+        "epoca": 5,
+        "loss": 5.35280843717787,
+        "val": 0.4188
+      },
+      {
+        "epoca": 6,
+        "loss": 5.353409245469835,
+        "val": 0.3998
+      },
+      {
+        "epoca": 7,
+        "loss": 5.377228050316704,
+        "val": 0.3826
+      },
+      {
+        "epoca": 8,
+        "loss": 5.379414090813531,
+        "val": 0.389
+      },
+      {
+        "epoca": 9,
+        "loss": 5.396361258443196,
+        "val": 0.3614
+      }
+    ],
+    "lr": 0.01,
+    "paciencia": 8
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/tucker/destilacion_features.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/tucker/destilacion_features.onnx",
+  "pendiente_evaluar": true
+}
