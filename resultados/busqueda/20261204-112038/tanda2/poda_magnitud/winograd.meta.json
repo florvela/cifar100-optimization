@@ -1,0 +1,15 @@
+{
+  "nombre": "winograd",
+  "tanda": "tanda2",
+  "tecnica": "winograd (registro: evaluar.py no cambia el conteo)",
+  "origen": "poda_magnitud",
+  "entrenamiento": {
+    "epocas": 0,
+    "mejor_val": null,
+    "historia": [],
+    "nota": "sin reentrenar"
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/winograd.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/winograd.onnx",
+  "pendiente_evaluar": true
+}
