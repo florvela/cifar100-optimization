@@ -7,3 +7,4 @@
 {"nombre": "nas_ir", "tanda": "tanda1", "tecnica": "NAS: bloques inverted residual", "origen": null, "niveles": [], "acc_int8": 0.6125, "pesos_bytes": 546352, "macs": 65091840, "pico_activaciones_bytes": 147456}
 {"nombre": "destilacion_logits", "tanda": "tanda2", "tecnica": "destilación por logits", "origen": "bn_folding", "niveles": [], "acc_int8": 0.01, "pesos_bytes": 977872, "macs": 125753600, "pico_activaciones_bytes": 49152}
 {"nombre": "destilacion_features", "tanda": "tanda2", "tecnica": "destilación por features", "origen": "bn_folding", "niveles": [], "acc_int8": null, "pesos_bytes": null, "macs": null, "pico_activaciones_bytes": null}
+{"nombre": "qat", "tanda": "tanda2", "tecnica": "QAT + proyección int8", "origen": "bn_folding", "niveles": [], "acc_int8": 0.7127, "pesos_bytes": 975136, "macs": 125753600, "pico_activaciones_bytes": 49152}
