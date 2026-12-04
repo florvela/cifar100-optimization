@@ -42,3 +42,4 @@ tanda2 poda_magnitud                destilacion_features                 destila
 tanda2 poda_magnitud                destilacion_logits                   destilación por logits  62.75%   619.5   23.2  61.43 ninguno
 tanda2 poda_magnitud                poda_no_estructurada                 poda no estructurada sobre modelo achicado  61.93%   616.8   23.2  61.43 ninguno
 tanda2 poda_magnitud                qat                                  QAT + proyección int8   64.71%   616.8   23.2  61.43 ninguno
+tanda2 poda_magnitud                winograd                             winograd (registro: evaluar.py no cambia el conteo)  59.65%   618.8   23.2  61.43 ninguno
