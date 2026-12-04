@@ -1,0 +1,69 @@
+{
+  "nombre": "qat",
+  "tanda": "tanda2",
+  "tecnica": "QAT + proyección int8",
+  "origen": "svd_fc",
+  "entrenamiento": {
+    "epocas": 7,
+    "mejor_val": 0.1362,
+    "historia": [
+      {
+        "epoca": 1,
+        "loss": 7.740548074510363,
+        "val": 0.1362
+      },
+      {
+        "epoca": 2,
+        "loss": 7.719647079298231,
+        "val": 0.1354
+      },
+      {
+        "epoca": 3,
+        "loss": 7.715293843841553,
+        "val": 0.1246
+      },
+      {
+        "epoca": 4,
+        "loss": 7.71081459113227,
+        "val": 0.1232
+      },
+      {
+        "epoca": 5,
+        "loss": 7.711759005906846,
+        "val": 0.1236
+      },
+      {
+        "epoca": 6,
+        "loss": 7.71203310953776,
+        "val": 0.124
+      },
+      {
+        "epoca": 7,
+        "loss": 7.701474725935194,
+        "val": 0.13
+      }
+    ],
+    "lr": 0.001,
+    "paciencia": 6
+  },
+  "evaluacion": {
+    "macs": 125747528,
+    "pico_activaciones_bytes": 49152,
+    "pesos_bytes": 969712,
+    "parametros": 853420,
+    "acc_int8": 0.1188,
+    "acc_float": 0.1336,
+    "niveles": [],
+    "compite": false,
+    "score": 0.9989220994204233
+  },
+  "niveles": [],
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/qat.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/qat.onnx",
+  "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/qat.espdl",
+  "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/qat.evaluar.json",
+  "detalle": {
+    "convs_qat": 57,
+    "bits": 8
+  }
+}
