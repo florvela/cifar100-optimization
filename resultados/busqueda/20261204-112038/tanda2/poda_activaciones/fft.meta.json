@@ -1,0 +1,15 @@
+{
+  "nombre": "fft",
+  "tanda": "tanda2",
+  "tecnica": "fft (registro: evaluar.py no cambia el conteo)",
+  "origen": "poda_activaciones",
+  "entrenamiento": {
+    "epocas": 0,
+    "mejor_val": null,
+    "historia": [],
+    "nota": "sin reentrenar"
+  },
+  "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/fft.pth",
+  "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/fft.onnx",
+  "pendiente_evaluar": true
+}
