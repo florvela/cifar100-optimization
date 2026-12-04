@@ -4236,6 +4236,86 @@
     "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_activaciones/winograd.evaluar.json"
   },
   {
+    "nombre": "destilacion_features",
+    "tanda": "tanda2",
+    "tecnica": "destilación por features",
+    "origen": "poda_magnitud",
+    "entrenamiento": {
+      "epocas": 10,
+      "mejor_val": 0.651,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": 2.13893632007175,
+          "val": 0.6478
+        },
+        {
+          "epoca": 2,
+          "loss": 1.9905786208046807,
+          "val": 0.651
+        },
+        {
+          "epoca": 3,
+          "loss": 1.9817535070207384,
+          "val": 0.6338
+        },
+        {
+          "epoca": 4,
+          "loss": 2.007842941262987,
+          "val": 0.6146
+        },
+        {
+          "epoca": 5,
+          "loss": 2.051667763519287,
+          "val": 0.6138
+        },
+        {
+          "epoca": 6,
+          "loss": 2.0729080975638494,
+          "val": 0.6072
+        },
+        {
+          "epoca": 7,
+          "loss": 2.1194563698450724,
+          "val": 0.5954
+        },
+        {
+          "epoca": 8,
+          "loss": 2.133479750230577,
+          "val": 0.6062
+        },
+        {
+          "epoca": 9,
+          "loss": 2.1571616034613714,
+          "val": 0.576
+        },
+        {
+          "epoca": 10,
+          "loss": 2.138847709443834,
+          "val": 0.607
+        }
+      ],
+      "lr": 0.01,
+      "paciencia": 8
+    },
+    "evaluacion": {
+      "macs": 61431232,
+      "pico_activaciones_bytes": 23808,
+      "pesos_bytes": 633632,
+      "parametros": 521344,
+      "acc_int8": 0.627,
+      "acc_float": 0.6458,
+      "niveles": [],
+      "compite": false,
+      "score": 0.5702752655653186
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_features.pth",
+    "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_features.onnx",
+    "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_features.espdl",
+    "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/poda_magnitud/destilacion_features.evaluar.json"
+  },
+  {
     "nombre": "destilacion_logits",
     "tanda": "tanda2",
     "tecnica": "destilación por logits",

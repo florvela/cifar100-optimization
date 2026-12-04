@@ -38,3 +38,4 @@
 {"nombre": "im2col", "tanda": "tanda2", "tecnica": "im2col (registro: evaluar.py no cambia el conteo)", "origen": "poda_activaciones", "niveles": [], "acc_int8": 0.1087, "pesos_bytes": 140176, "macs": 24538036, "pico_activaciones_bytes": 36864}
 {"nombre": "simd", "tanda": "tanda2", "tecnica": "simd (registro: evaluar.py no cambia el conteo)", "origen": "poda_activaciones", "niveles": [], "acc_int8": 0.1087, "pesos_bytes": 140176, "macs": 24538036, "pico_activaciones_bytes": 36864}
 {"nombre": "destilacion_logits", "tanda": "tanda2", "tecnica": "destilación por logits", "origen": "poda_magnitud", "niveles": [], "acc_int8": 0.6275, "pesos_bytes": 634336, "macs": 61431232, "pico_activaciones_bytes": 23808}
+{"nombre": "destilacion_features", "tanda": "tanda2", "tecnica": "destilación por features", "origen": "poda_magnitud", "niveles": [], "acc_int8": 0.627, "pesos_bytes": 633632, "macs": 61431232, "pico_activaciones_bytes": 23808}
