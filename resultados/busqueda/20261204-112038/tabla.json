@@ -4877,6 +4877,101 @@
     "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/destilacion_logits.evaluar.json"
   },
   {
+    "nombre": "poda_no_estructurada",
+    "tanda": "tanda2",
+    "tecnica": "poda no estructurada sobre modelo achicado",
+    "origen": "svd_fc",
+    "entrenamiento": {
+      "epocas": 12,
+      "mejor_val": 0.1328,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": 7.7338743481953935,
+          "val": 0.1212
+        },
+        {
+          "epoca": 2,
+          "loss": 7.719617880249023,
+          "val": 0.1102
+        },
+        {
+          "epoca": 3,
+          "loss": 7.723566767544217,
+          "val": 0.1198
+        },
+        {
+          "epoca": 4,
+          "loss": 7.726759451124403,
+          "val": 0.123
+        },
+        {
+          "epoca": 5,
+          "loss": 7.73671508585612,
+          "val": 0.1248
+        },
+        {
+          "epoca": 6,
+          "loss": 7.741873386298286,
+          "val": 0.1328
+        },
+        {
+          "epoca": 7,
+          "loss": 7.738080088467068,
+          "val": 0.1222
+        },
+        {
+          "epoca": 8,
+          "loss": 7.735729503801134,
+          "val": 0.113
+        },
+        {
+          "epoca": 9,
+          "loss": 7.763878382619222,
+          "val": 0.1072
+        },
+        {
+          "epoca": 10,
+          "loss": 7.746005745273166,
+          "val": 0.1136
+        },
+        {
+          "epoca": 11,
+          "loss": 7.743575917985704,
+          "val": 0.1154
+        },
+        {
+          "epoca": 12,
+          "loss": 7.746444704352485,
+          "val": 0.122
+        }
+      ],
+      "lr": 0.01,
+      "paciencia": 6
+    },
+    "evaluacion": {
+      "macs": 125747528,
+      "pico_activaciones_bytes": 49152,
+      "pesos_bytes": 968352,
+      "parametros": 853420,
+      "acc_int8": 0.1224,
+      "acc_float": 0.1299,
+      "niveles": [],
+      "compite": false,
+      "score": 0.9982223381624995
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/poda_no_estructurada.pth",
+    "onnx": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/poda_no_estructurada.onnx",
+    "espdl": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/poda_no_estructurada.espdl",
+    "evaluar_json": "/content/cifar100-optimization/resultados/busqueda/20261204-112038/tanda2/svd_fc/poda_no_estructurada.evaluar.json",
+    "detalle": {
+      "pesos_puestos_a_cero": 128,
+      "pesos_totales": 851192,
+      "fraccion_cero": 0.0001503773531706125
+    }
+  },
+  {
     "nombre": "qat",
     "tanda": "tanda2",
     "tecnica": "QAT + proyección int8",
