@@ -1326,6 +1326,259 @@
     "camino": "B"
   },
   {
+    "nombre": "oro_dws",
+    "tanda": "modelos",
+    "tecnica": "[oro/camino A] stem16/s2 | dws32x2/s2/e1 dws64x2/s2/e1 dws96x2/s2/e1",
+    "origen": null,
+    "entrenamiento": {
+      "epocas": 38,
+      "mejor_val": 0.3468,
+      "historia": [
+        {
+          "epoca": 1,
+          "loss": 8.016125475650364,
+          "val": 0.0912
+        },
+        {
+          "epoca": 2,
+          "loss": 6.93370360115899,
+          "val": 0.1486
+        },
+        {
+          "epoca": 3,
+          "loss": 6.4019209630330405,
+          "val": 0.1836
+        },
+        {
+          "epoca": 4,
+          "loss": 6.025286896938748,
+          "val": 0.227
+        },
+        {
+          "epoca": 5,
+          "loss": 5.811387036810981,
+          "val": 0.25
+        },
+        {
+          "epoca": 6,
+          "loss": 5.644763354831272,
+          "val": 0.2216
+        },
+        {
+          "epoca": 7,
+          "loss": 5.495959187232123,
+          "val": 0.2402
+        },
+        {
+          "epoca": 8,
+          "loss": 5.37146427959866,
+          "val": 0.2634
+        },
+        {
+          "epoca": 9,
+          "loss": 5.289531276957194,
+          "val": 0.2676
+        },
+        {
+          "epoca": 10,
+          "loss": 5.202168614112006,
+          "val": 0.2918
+        },
+        {
+          "epoca": 11,
+          "loss": 5.125001918114556,
+          "val": 0.3054
+        },
+        {
+          "epoca": 12,
+          "loss": 5.05679112294515,
+          "val": 0.2964
+        },
+        {
+          "epoca": 13,
+          "loss": 5.007742561425103,
+          "val": 0.2922
+        },
+        {
+          "epoca": 14,
+          "loss": 4.934708164045546,
+          "val": 0.3288
+        },
+        {
+          "epoca": 15,
+          "loss": 4.886744132486979,
+          "val": 0.2824
+        },
+        {
+          "epoca": 16,
+          "loss": 4.8736555330912275,
+          "val": 0.3356
+        },
+        {
+          "epoca": 17,
+          "loss": 4.818149440765381,
+          "val": 0.2858
+        },
+        {
+          "epoca": 18,
+          "loss": 4.795707070075141,
+          "val": 0.3128
+        },
+        {
+          "epoca": 19,
+          "loss": 4.7692836124844025,
+          "val": 0.3372
+        },
+        {
+          "epoca": 20,
+          "loss": 4.747698660024007,
+          "val": 0.303
+        },
+        {
+          "epoca": 21,
+          "loss": 4.714189335038927,
+          "val": 0.3258
+        },
+        {
+          "epoca": 22,
+          "loss": 4.688630136277941,
+          "val": 0.3324
+        },
+        {
+          "epoca": 23,
+          "loss": 4.678779432847764,
+          "val": 0.3468
+        },
+        {
+          "epoca": 24,
+          "loss": 4.669131979709201,
+          "val": 0.3228
+        },
+        {
+          "epoca": 25,
+          "loss": 4.637025206502279,
+          "val": 0.3046
+        },
+        {
+          "epoca": 26,
+          "loss": 4.632492096371121,
+          "val": 0.3216
+        },
+        {
+          "epoca": 27,
+          "loss": 4.600683192867703,
+          "val": 0.3324
+        },
+        {
+          "epoca": 28,
+          "loss": 4.606827988772922,
+          "val": 0.3038
+        },
+        {
+          "epoca": 29,
+          "loss": 4.5859655216640896,
+          "val": 0.3166
+        },
+        {
+          "epoca": 30,
+          "loss": 4.575346493784586,
+          "val": 0.3188
+        },
+        {
+          "epoca": 31,
+          "loss": 4.573376490868463,
+          "val": 0.3446
+        },
+        {
+          "epoca": 32,
+          "loss": 4.555985485670302,
+          "val": 0.3034
+        },
+        {
+          "epoca": 33,
+          "loss": 4.5464798821343315,
+          "val": 0.323
+        },
+        {
+          "epoca": 34,
+          "loss": 4.5441794310675725,
+          "val": 0.3454
+        },
+        {
+          "epoca": 35,
+          "loss": 4.5360845683627655,
+          "val": 0.3238
+        },
+        {
+          "epoca": 36,
+          "loss": 4.516316788058811,
+          "val": 0.344
+        },
+        {
+          "epoca": 37,
+          "loss": 4.5040826696607805,
+          "val": 0.3248
+        },
+        {
+          "epoca": 38,
+          "loss": 4.493159085506863,
+          "val": 0.3394
+        }
+      ],
+      "lr": 0.1,
+      "paciencia": 15
+    },
+    "evaluacion": {
+      "macs": 425472,
+      "pico_activaciones_bytes": 7168,
+      "pesos_bytes": 56080,
+      "parametros": 36612,
+      "acc_int8": 0.3459,
+      "acc_float": 0.3475,
+      "niveles": [],
+      "compite": false,
+      "score": 0.03054655042710695
+    },
+    "niveles": [],
+    "pth": "/content/cifar100-optimization/resultados/intento2/20261204-224502/modelos/oro_dws.pth",
+    "onnx": "/content/cifar100-optimization/resultados/intento2/20261204-224502/modelos/oro_dws.onnx",
+    "espdl": "/content/cifar100-optimization/resultados/intento2/20261204-224502/modelos/oro_dws.espdl",
+    "evaluar_json": "/content/cifar100-optimization/resultados/intento2/20261204-224502/modelos/oro_dws.evaluar.json",
+    "detalle": {
+      "cfg": {
+        "stem": [
+          16,
+          2
+        ],
+        "stages": [
+          [
+            "dws",
+            32,
+            2,
+            2,
+            1
+          ],
+          [
+            "dws",
+            64,
+            2,
+            2,
+            1
+          ],
+          [
+            "dws",
+            96,
+            2,
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    "nivel_objetivo": "oro",
+    "camino": "A"
+  },
+  {
     "nombre": "plata_ir",
     "tanda": "modelos",
     "tecnica": "[plata/camino A] stem16/s2 | ir24x2/s2/e3 ir48x2/s2/e3 ir72x2/s2/e3",

@@ -1,4 +1,5 @@
 tanda  origen                       nombre                               técnica                int8    espdlKB  picoKB  MACsM   niveles
 modelos -                            bronce_ir                            [bronce/camino A] stem20/s2 | ir28x2/s2/e3 ir56x2/s2/e3 ir88x2/s2/e3  61.32%   152.1   20.0   1.92 ninguno
 modelos -                            bronce_resnet                        [bronce/camino B] stem16/s2 | basic16x3/s1/e1 basic24x3/s2/e1 basic32x3/s2/e1  58.56%   139.9   12.0   6.42 ninguno
+modelos -                            oro_dws                              [oro/camino A] stem16/s2 | dws32x2/s2/e1 dws64x2/s2/e1 dws96x2/s2/e1  34.59%    54.8    7.0   0.43 ninguno
 modelos -                            plata_ir                             [plata/camino A] stem16/s2 | ir24x2/s2/e3 ir48x2/s2/e3 ir72x2/s2/e3  59.52%   117.2   16.0   1.39 ninguno
