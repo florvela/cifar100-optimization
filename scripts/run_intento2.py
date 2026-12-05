@@ -73,6 +73,8 @@ def main() -> int:
                         help="override de épocas (estira el OneCycle; la paciencia igual frena solo)")
     parser.add_argument("--paciencia", type=int, default=None,
                         help="override de paciencia del early-stop (épocas sin mejorar la val)")
+    parser.add_argument("--checkpoint-cada", type=int, default=0,
+                        help="guardar checkpoint resumible cada N épocas y subirlo (0 = off)")
     args = parser.parse_args()
 
     device = resolver(args.device)
@@ -105,12 +107,16 @@ def main() -> int:
     def al_medido(reg: dict) -> None:
         subir(carpeta, f"intento2 medido: {reg['nombre']}.")
 
+    def al_checkpoint(info: dict) -> None:
+        subir(carpeta, f"intento2 checkpoint: {info['nombre']} ep{info['epoca']}.")
+
     correr(
         carpeta, device, batch,
         device_eval=args.eval_device,
         solo_nivel=args.solo_nivel,
         al_pesos=al_pesos, al_medido=al_medido,
         max_epocas=args.max_epocas, paciencia=args.paciencia,
+        checkpoint_cada=args.checkpoint_cada, al_checkpoint=al_checkpoint,
     )
 
     print("\nTabla", flush=True)

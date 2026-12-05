@@ -11,7 +11,7 @@ from pathlib import Path
 
 from busqueda.destilacion import canales_finales, hint_student_fn, hint_teacher_fn, proyector
 from busqueda.entrenar import entrenar
-from busqueda.guardar import guardar_experimento, ya_medido
+from busqueda.guardar import guardar_experimento, rutas_experimento, ya_medido
 from cifar100_opt.modelo import cargar_baseline
 from cifar100_opt.rutas import RESULTADOS, asegurar_tp_en_path
 
@@ -65,10 +65,16 @@ def correr(
     al_medido: Callable[[dict], None] | None = None,
     max_epocas: int | None = None,
     paciencia: int | None = None,
+    checkpoint_cada: int = 0,
+    al_checkpoint: Callable[[dict], None] | None = None,
 ) -> list[dict]:
     """`max_epocas`/`paciencia` son overrides opcionales de la receta de cada
     candidato (default None = usar lo que dice la receta). Sirven para el
-    experimento 3 (entrenar más tiempo) sin cambiar `arquitecturas.py`."""
+    experimento 3 (entrenar más tiempo) sin cambiar `arquitecturas.py`.
+
+    `checkpoint_cada` > 0 (experimento 4): entrena con `entrenar_largo`, que
+    guarda un checkpoint resumible cada N épocas y lo sube con `al_checkpoint`.
+    Si Colab se corta, al reanudar la corrida el candidato sigue desde ahí."""
     resultados = []
     teacher, _ = cargar_baseline()
     c_teacher = canales_finales(teacher)
@@ -95,8 +101,7 @@ def correr(
             hint_s = hint_student_fn(modelo.hint_proj)
             hint_t = hint_teacher_fn()
 
-        ent = entrenar(
-            modelo,
+        comunes = dict(
             device=device,
             batch=batch,
             lr=receta["lr"],
@@ -109,6 +114,17 @@ def correr(
             hint_teacher=hint_t,
             beta_hint=receta.get("beta_hint", 0.0) if receta.get("use_features") else 0.0,
         )
+        if checkpoint_cada and checkpoint_cada > 0:
+            from intento2.entrenar_largo import entrenar_largo
+
+            destino = rutas_experimento(carpeta, TANDA, nombre)["destino"]
+            ckpt = destino / f"{nombre}.ckpt.pth"
+            ent = entrenar_largo(
+                modelo, cada=checkpoint_cada, ckpt_path=ckpt,
+                al_checkpoint=al_checkpoint, **comunes,
+            )
+        else:
+            ent = entrenar(modelo, **comunes)
 
         if hasattr(modelo, "hint_proj"):
             del modelo.hint_proj
