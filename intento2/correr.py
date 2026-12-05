@@ -9,6 +9,8 @@ from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 
+import torch
+
 from busqueda.destilacion import canales_finales, hint_student_fn, hint_teacher_fn, proyector
 from busqueda.entrenar import entrenar
 from busqueda.guardar import guardar_experimento, rutas_experimento, ya_medido
@@ -67,6 +69,12 @@ def correr(
     paciencia: int | None = None,
     checkpoint_cada: int = 0,
     al_checkpoint: Callable[[dict], None] | None = None,
+    solo_nombre: str | None = None,
+    lr: float | None = None,
+    init_desde: str | None = None,
+    alpha: float | None = None,
+    beta_hint: float | None = None,
+    temperatura: float | None = None,
 ) -> list[dict]:
     """`max_epocas`/`paciencia` son overrides opcionales de la receta de cada
     candidato (default None = usar lo que dice la receta). Sirven para el
@@ -74,15 +82,27 @@ def correr(
 
     `checkpoint_cada` > 0 (experimento 4): entrena con `entrenar_largo`, que
     guarda un checkpoint resumible cada N épocas y lo sube con `al_checkpoint`.
-    Si Colab se corta, al reanudar la corrida el candidato sigue desde ahí."""
+    Si Colab se corta, al reanudar la corrida el candidato sigue desde ahí.
+
+    Experimento 5 (fine-tune / warm-start): `solo_nombre` filtra a un candidato;
+    `init_desde` carga los pesos de un `.pth` previo ANTES de entrenar (p. ej. el
+    modelo de 62.31% de exp3); `lr` override baja el LR para pulir sin desarmarlo."""
     resultados = []
     teacher, _ = cargar_baseline()
     c_teacher = canales_finales(teacher)
+
+    pesos_init = None
+    if init_desde is not None:
+        ck = torch.load(init_desde, map_location="cpu", weights_only=False)
+        pesos_init = ck["state_dict"] if isinstance(ck, dict) and "state_dict" in ck else ck
+        print(f"  warm-start: cargo pesos de {init_desde}", flush=True)
 
     for cand in CANDIDATOS:
         if solo_nivel and cand["nivel"] != solo_nivel:
             continue
         nombre = cand["nombre"]
+        if solo_nombre and nombre != solo_nombre:
+            continue
         if ya_medido(carpeta, TANDA, nombre):
             print(f"  ya medido {nombre}, lo salto", flush=True)
             continue
@@ -92,6 +112,8 @@ def correr(
         print(f"\n=== intento2: {nombre}  ({tecnica}) ===", flush=True)
 
         modelo = _construir(cand["cfg"])
+        if pesos_init is not None:
+            modelo.load_state_dict(pesos_init)  # warm-start desde el .pth previo
         for p in modelo.parameters():
             p.requires_grad_(True)
 
@@ -101,18 +123,19 @@ def correr(
             hint_s = hint_student_fn(modelo.hint_proj)
             hint_t = hint_teacher_fn()
 
+        beta_base = receta.get("beta_hint", 0.0) if receta.get("use_features") else 0.0
         comunes = dict(
             device=device,
             batch=batch,
-            lr=receta["lr"],
+            lr=lr if lr is not None else receta["lr"],
             teacher=teacher,
-            alpha=receta["alpha"],
-            temperatura=receta.get("temperatura", 4.0),
+            alpha=alpha if alpha is not None else receta["alpha"],
+            temperatura=temperatura if temperatura is not None else receta.get("temperatura", 4.0),
             paciencia=paciencia if paciencia is not None else receta["paciencia"],
             max_epocas=max_epocas if max_epocas is not None else receta["max_epocas"],
             hint_student=hint_s,
             hint_teacher=hint_t,
-            beta_hint=receta.get("beta_hint", 0.0) if receta.get("use_features") else 0.0,
+            beta_hint=(beta_hint if beta_hint is not None else beta_base) if receta.get("use_features") else 0.0,
         )
         if checkpoint_cada and checkpoint_cada > 0:
             from intento2.entrenar_largo import entrenar_largo

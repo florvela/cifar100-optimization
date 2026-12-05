@@ -75,6 +75,15 @@ def main() -> int:
                         help="override de paciencia del early-stop (épocas sin mejorar la val)")
     parser.add_argument("--checkpoint-cada", type=int, default=0,
                         help="guardar checkpoint resumible cada N épocas y subirlo (0 = off)")
+    parser.add_argument("--solo-nombre", default=None, help="entrenar solo el candidato con este nombre")
+    parser.add_argument("--lr", type=float, default=None, help="override del LR (fine-tune: usar bajo, ej. 0.01)")
+    parser.add_argument("--desde", default=None,
+                        help="ruta a un .pth para warm-start (cargar esos pesos antes de entrenar)")
+    parser.add_argument("--alpha", type=float, default=None,
+                        help="override del peso de la KD por logits (más alto = más destilación)")
+    parser.add_argument("--beta-hint", type=float, default=None,
+                        help="override del peso de la KD por features (FitNets)")
+    parser.add_argument("--temperatura", type=float, default=None, help="override de la temperatura de la KD")
     args = parser.parse_args()
 
     device = resolver(args.device)
@@ -117,6 +126,8 @@ def main() -> int:
         al_pesos=al_pesos, al_medido=al_medido,
         max_epocas=args.max_epocas, paciencia=args.paciencia,
         checkpoint_cada=args.checkpoint_cada, al_checkpoint=al_checkpoint,
+        solo_nombre=args.solo_nombre, lr=args.lr, init_desde=args.desde,
+        alpha=args.alpha, beta_hint=args.beta_hint, temperatura=args.temperatura,
     )
 
     print("\nTabla", flush=True)
