@@ -25,7 +25,7 @@ if str(RAIZ) not in sys.path:
 
 from busqueda.dispositivo import batch_para, resolver  # noqa: E402
 from busqueda.tabla import imprimir_tabla  # noqa: E402
-from cifar100_opt.rutas import CACHE, CURSO  # noqa: E402
+from cifar100_opt.rutas import CACHE, CURSO, RESULTADOS  # noqa: E402
 from intento2.correr import correr, iniciar_corrida, ultima_corrida  # noqa: E402
 
 REMOTO = "https://github.com/florvela/cifar100-optimization.git"
@@ -65,19 +65,30 @@ def main() -> int:
     parser.add_argument("--device", default="auto")
     parser.add_argument("--batch", type=int, default=0)
     parser.add_argument("--reanudar", action="store_true", help="seguir la última corrida")
+    parser.add_argument("--nombre", default=None,
+                        help="nombre fijo de la corrida (p. ej. exp3); evita retomar otra por error")
     parser.add_argument("--solo-nivel", choices=["bronce", "plata", "oro"], default=None)
     parser.add_argument("--eval-device", default="cpu", help="device de evaluar.py (oficial: cpu)")
+    parser.add_argument("--max-epocas", type=int, default=None,
+                        help="override de épocas (estira el OneCycle; la paciencia igual frena solo)")
+    parser.add_argument("--paciencia", type=int, default=None,
+                        help="override de paciencia del early-stop (épocas sin mejorar la val)")
     args = parser.parse_args()
 
     device = resolver(args.device)
     batch = args.batch or batch_para(device)
     print(f"device={device}  batch={batch}  eval={args.eval_device}", flush=True)
 
-    if args.reanudar and ultima_corrida() is not None:
+    nombrada = (RESULTADOS / "intento2" / args.nombre) if args.nombre else None
+    if nombrada is not None and (nombrada / "modelos").is_dir():
+        # Corrida con nombre fijo ya existente: la retomo (idempotente/resumible).
+        carpeta = nombrada
+        print(f"Retomo corrida nombrada {carpeta}", flush=True)
+    elif args.reanudar and args.nombre is None and ultima_corrida() is not None:
         carpeta = ultima_corrida()
         print(f"Reanudo {carpeta}", flush=True)
     else:
-        carpeta = iniciar_corrida()
+        carpeta = iniciar_corrida(args.nombre)
         print(f"Corrida nueva en {carpeta}", flush=True)
 
     # Enlace al dataset para evaluar.py (igual que la búsqueda original).
@@ -99,6 +110,7 @@ def main() -> int:
         device_eval=args.eval_device,
         solo_nivel=args.solo_nivel,
         al_pesos=al_pesos, al_medido=al_medido,
+        max_epocas=args.max_epocas, paciencia=args.paciencia,
     )
 
     print("\nTabla", flush=True)

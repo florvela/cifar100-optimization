@@ -63,7 +63,12 @@ def correr(
     solo_nivel: str | None = None,
     al_pesos: Callable[[dict], None] | None = None,
     al_medido: Callable[[dict], None] | None = None,
+    max_epocas: int | None = None,
+    paciencia: int | None = None,
 ) -> list[dict]:
+    """`max_epocas`/`paciencia` son overrides opcionales de la receta de cada
+    candidato (default None = usar lo que dice la receta). Sirven para el
+    experimento 3 (entrenar más tiempo) sin cambiar `arquitecturas.py`."""
     resultados = []
     teacher, _ = cargar_baseline()
     c_teacher = canales_finales(teacher)
@@ -98,8 +103,8 @@ def correr(
             teacher=teacher,
             alpha=receta["alpha"],
             temperatura=receta.get("temperatura", 4.0),
-            paciencia=receta["paciencia"],
-            max_epocas=receta["max_epocas"],
+            paciencia=paciencia if paciencia is not None else receta["paciencia"],
+            max_epocas=max_epocas if max_epocas is not None else receta["max_epocas"],
             hint_student=hint_s,
             hint_teacher=hint_t,
             beta_hint=receta.get("beta_hint", 0.0) if receta.get("use_features") else 0.0,
