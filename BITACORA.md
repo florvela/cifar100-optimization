@@ -264,3 +264,168 @@ En Colab: abrir `notebooks/experimento_intento_3.ipynb` (T4 GPU) y ejecutar.
 - Reasignar capacidad dentro del presupuesto de peso (más bloques a baja
   resolución, donde el pico no sube).
 - `plata_ir` también cabe en Bronce: entrenarlo largo y ver si llega a 63 %.
+
+### Resultado del experimento 3
+
+Corrida `resultados/intento2/exp3/` (`--solo-nivel bronce --max-epocas 250
+--paciencia 30`). `bronce_ir` subió a **62.31 % int8** (vs 61.32 % del
+experimento 2): **+0.99 pt** por entrenar más y dejar que el OneCycle anneale
+completo. Sigue cabiendo en presupuesto. Quedó a **0.69 pt** de Bronce. **Este
+es el mejor modelo hasta ese punto** y el punto de partida de todo lo que sigue.
+
+---
+
+## Experimento 4 — 500 épocas con checkpoints cada 100 — *descartado*
+
+**Idea.** Si 250 épocas sumaron casi 1 pt, probar **500** y guardar checkpoints
+resumibles cada 100 (por si Colab se corta). Flags
+`--max-epocas 500 --paciencia 50 --checkpoint-cada 100 --nombre exp4`.
+
+**Resultado — salió PEOR:** `bronce_ir` cayó a **51.38 % int8**.
+
+**Diagnóstico (clave, mecánica del OneCycle).** El OneCycle reparte el LR sobre
+`total_steps = max_epocas × pasos`. Estirar `max_epocas` a 500 **estira la curva
+de LR**: el modelo pasa mucho más tiempo con LR **alto** y el early-stop lo cortó
+en la época 208, **antes** de que el LR terminara de bajar a ~0. La ganancia de
+accuracy viene justamente del **annealing final** (LR→0), que en 250 épocas sí se
+completaba y en 500 (cortado en 208) no. **Más épocas ≠ mejor**: lo que importa
+es que el annealing **termine**.
+
+> **No se cambió el LR pico ni ningún otro hiperparámetro** — solo épocas y
+> paciencia. El `lr=0.1` es el mismo en el `meta.json` de exp3 y exp4; lo que
+> cambió fue la **trayectoria** del LR como efecto colateral de estirar las
+> épocas. (Confirmado por git: `arquitecturas.py` sin tocar.)
+
+**Conclusión:** 250 épocas (exp3) es el punto justo. Se vuelve a exp3 como base.
+
+### Archivos del experimento 4 (checkpointing resumible)
+
+| archivo | cambio |
+|---|---|
+| `intento2/entrenar_largo.py` (nuevo) | copia fiel del loop de `busqueda/entrenar.py` + checkpoint resumible cada N épocas (guarda model/opt/sched/rng/historia; al reanudar sigue desde la época guardada) |
+| `intento2/correr.py` | si `checkpoint_cada>0`, entrena con `entrenar_largo` y sube cada checkpoint con `al_checkpoint` |
+| `scripts/run_intento2.py` | flags `--checkpoint-cada`, `--nombre`, y lógica de retomar una corrida nombrada |
+
+---
+
+## Experimento 5 — fine-tune a LR bajo desde exp3 — *descartado sin correr*
+
+**Idea.** Partir del mejor modelo (exp3, 62.31 %) y hacer pocas épocas a **LR
+bajo** (0.01) para "pulir" el último punto (warm-start). Se dejó el andamiaje
+(`--desde <pth> --lr 0.01`) pero **se descartó el enfoque**: cambiar el LR
+arrancaba a discutir hiperparámetros en vez de ir a lo que la teoría dice que
+ayuda a este tamaño de red (destilación). Se pivoteó directo a la destilación.
+
+El soporte de warm-start (`init_desde`) y override de `lr`/`alpha`/`beta_hint`/
+`temperatura` en `correr.py`/`run_intento2.py` quedó igual (es aditivo, no rompe
+nada), pero el notebook de exp5 se borró.
+
+---
+
+## Experimento 6 — destilación más fuerte — *corrido*
+
+**Idea.** El enunciado dice que la KD ayuda a modelos medianos (~+1.4 pt).
+Subir la fuerza de la destilación sobre la misma receta de exp3 (desde cero, 250
+épocas, LR 0.1, misma arquitectura):
+
+- `alpha` **0.5 → 0.7** (más peso a los logits blandos del teacher)
+- `beta_hint` **0.1 → 0.2** (más peso al matcheo de features / FitNets)
+
+Flags: `--solo-nombre bronce_ir --max-epocas 250 --paciencia 30 --alpha 0.7
+--beta-hint 0.2 --checkpoint-cada 50 --nombre exp6`.
+
+**Resultado (`resultados/intento2/exp6/`):**
+
+| corrida          | int8   | float | pesos   | pico | MACs  |
+|------------------|--------|-------|---------|------|-------|
+| exp3 (KD normal) | 62.31% | —     | —       | —    | —     |
+| exp6 (KD fuerte) | 62.76% | 63.2% | 152.7KB | 20KB | 1.92M |
+
+La destilación más fuerte **funcionó: +0.45 pt**. Confirma que la rama de
+destilación era la correcta (no "menos destilación"). Faltan **0.24 pt** en int8.
+
+**Dato clave:** el **float ya da 63.2 %** (cruza el umbral), pero el **int8 cae a
+62.76 %** → ahora lo que falta se lo come la **cuantización** (−0.44 pt), no la
+capacidad del modelo. Presupuesto: MACs 1.92 M de 30 M y pico 20 KB de 32 KB (mucho
+margen), pero **pesos 156 KB de 160 KB** → el peso quedó al límite, así que ya no
+conviene sumar canales.
+
+### Archivos del experimento 6
+
+| archivo | cambio |
+|---|---|
+| `intento2/correr.py` / `scripts/run_intento2.py` | overrides `--alpha` / `--beta-hint` / `--temperatura` (aditivos; default = receta) |
+| `notebooks/experimento_intento_6.ipynb` (nuevo) | corrida de destilación fuerte, foco `bronce_ir` |
+
+---
+
+## Experimento 7 — destilación aún más fuerte (alpha 0.8) — *descartado*
+
+**Idea.** exp6 (alpha 0.7) había sumado +0.45 pt sobre exp3. Seguir la tendencia:
+subir `alpha` a **0.8**. Se corrió desde el notebook de exp6 cambiando el alpha.
+
+**Resultado — salió PEOR, y de forma reveladora:**
+
+| corrida | alpha | int8   | float  | caída int8 |
+|---------|-------|--------|--------|------------|
+| exp3    | 0.5   | 62.31% | —      | —          |
+| exp6    | 0.7   | 62.76% | 63.2%  | −0.44 pt   |
+| exp7    | 0.8   | 59.59% | 62.59% | **−3.0 pt**|
+
+**Diagnóstico.** Subir alpha de 0.7 a 0.8 hizo dos cosas malas:
+1. El **float bajó** poco (63.2 → 62.59, −0.61): demasiado peso a los logits
+   blandos del teacher y poco a las etiquetas reales.
+2. El **int8 se desplomó** (62.76 → 59.59, **−3.0 pt**): la caída por cuantización
+   pasó de 0.44 a 3.0 pt. Destilar tan fuerte deja una distribución de salidas
+   "demasiado blanda" que **int8 representa mal**.
+
+**Conclusión: alpha 0.7 (exp6) es un óptimo.** Es mejor que 0.5 (exp3) *y* que
+0.8 (exp7); pasarse es contraproducente. **La palanca de destilación está
+agotada** → el mejor modelo sigue siendo exp6 (62.76 % int8, a 0.24 pt de Bronce).
+
+Y confirma el cuello de botella real: el **float ya cruza/roza el 63 %** pero el
+**int8 no**. El problema ya no es la capacidad del modelo, es la **pérdida al
+cuantizar a int8**. Más destilación no lo arregla (lo empeora).
+
+---
+
+## Experimento 8 — atacar la cuantización: exp6 + QAT — *próximo*
+
+**Hallazgo que lo motiva.** Desde exp6/exp7 está claro que lo único que nos
+separa de Bronce es la **caída int8** (float 63.2 % vs int8 62.76 %). La KD ya no
+suma. La palanca correcta es hacer el modelo **amigable a la cuantización**.
+
+**Idea.** Corrida **idéntica a exp6** (misma arquitectura, alpha 0.7, beta_hint
+0.2, 250 épocas, **LR 0.1 sin cambiar**) con **QAT** activado. Es el mismo patrón
+que la QAT de `busqueda/tanda2.py`: envolver cada Conv2d con `ConvQAT` (fake-quant
+por STE sobre los pesos) → entrenar normal (los gradientes pasan por el
+straight-through) → desempaquetar los wrappers → `proyectar_int8` (deja los pesos
+en la grilla int8, siguen float). Así el PTQ del evaluador tiene mucho menos que
+perder. Es la técnica que en el experimento 1 dejó a `poda_magnitud` cayendo solo
+1.6 pt al cuantizar.
+
+**Único cambio vs exp6 = `--qat`** (una sola variable, sin tocar el LR ni la
+arquitectura). Alternativa de reserva si no alcanza: acotar activaciones
+(ReLU6 / clip) para achicar el rango que int8 debe representar (pista del enunciado).
+
+### Archivos del experimento 8 (QAT enganchado sin tocar `busqueda/`)
+
+| archivo | cambio | por qué no rompe nada |
+|---|---|---|
+| `intento2/correr.py` | `correr(..., qat=False)`: si `qat=True`, `envolver_qat` antes de entrenar y `desempaquetar_qat` + `proyectar_int8` después; **importa** `busqueda/cuantizacion.py` en modo lectura | default `qat=False` = comportamiento idéntico a exp6; no modifica `busqueda/` |
+| `scripts/run_intento2.py` | flag `--qat` (store_true) que se pasa al driver | aditivo; sin él, igual que antes |
+| `notebooks/experimento_intento_8.ipynb` (nuevo) | corrida exp6 + `--qat`, foco `bronce_ir`, checkpoint cada 50 | corrida nueva con su propio nombre; no pisa exp6 |
+
+### Cómo se corre
+
+```bash
+.venv/bin/python scripts/run_intento2.py --solo-nombre bronce_ir \
+    --max-epocas 250 --paciencia 30 --alpha 0.7 --beta-hint 0.2 --qat \
+    --checkpoint-cada 50 --nombre exp8
+```
+
+En Colab: abrir `notebooks/experimento_intento_8.ipynb` (T4 GPU) y ejecutar.
+
+**Expectativa:** el float de exp6 ya era 63.2 %. Si la QAT recupera buena parte
+de los 0.44 pt que hoy se pierden al cuantizar, el int8 cruza el **63 %** y
+`bronce_ir` **entra en Bronce**.

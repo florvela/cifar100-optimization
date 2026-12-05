@@ -84,6 +84,8 @@ def main() -> int:
     parser.add_argument("--beta-hint", type=float, default=None,
                         help="override del peso de la KD por features (FitNets)")
     parser.add_argument("--temperatura", type=float, default=None, help="override de la temperatura de la KD")
+    parser.add_argument("--qat", action="store_true",
+                        help="entrenar quantization-aware (envuelve convs con fake-quant int8)")
     args = parser.parse_args()
 
     device = resolver(args.device)
@@ -128,6 +130,7 @@ def main() -> int:
         checkpoint_cada=args.checkpoint_cada, al_checkpoint=al_checkpoint,
         solo_nombre=args.solo_nombre, lr=args.lr, init_desde=args.desde,
         alpha=args.alpha, beta_hint=args.beta_hint, temperatura=args.temperatura,
+        qat=args.qat,
     )
 
     print("\nTabla", flush=True)

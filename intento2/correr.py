@@ -75,6 +75,7 @@ def correr(
     alpha: float | None = None,
     beta_hint: float | None = None,
     temperatura: float | None = None,
+    qat: bool = False,
 ) -> list[dict]:
     """`max_epocas`/`paciencia` son overrides opcionales de la receta de cada
     candidato (default None = usar lo que dice la receta). Sirven para el
@@ -86,7 +87,13 @@ def correr(
 
     Experimento 5 (fine-tune / warm-start): `solo_nombre` filtra a un candidato;
     `init_desde` carga los pesos de un `.pth` previo ANTES de entrenar (p. ej. el
-    modelo de 62.31% de exp3); `lr` override baja el LR para pulir sin desarmarlo."""
+    modelo de 62.31% de exp3); `lr` override baja el LR para pulir sin desarmarlo.
+
+    Experimento 8 (QAT): `qat=True` envuelve las Conv2d con `ConvQAT` (fake-quant
+    por STE sobre los pesos, `busqueda/cuantizacion.py`) ANTES de entrenar, así el
+    modelo aprende pesos amigables a int8; al terminar se desempaquetan los
+    wrappers y se proyectan los pesos a la grilla int8. Mismo patrón que la QAT de
+    `busqueda/tanda2.py`. Ataca la caída de accuracy al cuantizar."""
     resultados = []
     teacher, _ = cargar_baseline()
     c_teacher = canales_finales(teacher)
@@ -114,6 +121,12 @@ def correr(
         modelo = _construir(cand["cfg"])
         if pesos_init is not None:
             modelo.load_state_dict(pesos_init)  # warm-start desde el .pth previo
+        info_qat = None
+        if qat:
+            from busqueda.cuantizacion import envolver_qat
+
+            modelo, info_qat = envolver_qat(modelo)  # fake-quant STE sobre las convs
+            print(f"  qat: {info_qat}", flush=True)
         for p in modelo.parameters():
             p.requires_grad_(True)
 
@@ -152,10 +165,19 @@ def correr(
         if hasattr(modelo, "hint_proj"):
             del modelo.hint_proj
 
+        if qat:
+            from busqueda.cuantizacion import desempaquetar_qat, proyectar_int8
+
+            modelo = desempaquetar_qat(modelo)  # saca wrappers, convs normales
+            proyectar_int8(modelo)  # pesos a la grilla int8 (siguen float)
+
+        detalle = {"cfg": cand["cfg"]}
+        if info_qat is not None:
+            detalle["qat"] = info_qat
         reg = guardar_experimento(
             carpeta, TANDA, nombre, modelo, tecnica,
             origen=None, entrenamiento=ent, device_eval=device_eval,
-            extras={"detalle": {"cfg": cand["cfg"]}, "nivel_objetivo": cand["nivel"], "camino": cand["camino"]},
+            extras={"detalle": detalle, "nivel_objetivo": cand["nivel"], "camino": cand["camino"]},
             al_pesos=al_pesos, al_medido=al_medido,
         )
         resultados.append(reg)
