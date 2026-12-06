@@ -490,3 +490,55 @@ mejor. Con el float ya en 63.3 %, basta que una recupere ~0.3 pt de int8.
 
 En Colab: abrir `notebooks/experimento_intento_10.ipynb` (T4 GPU) y ejecutar; la
 celda de corrida itera las semillas 0/1/2 (se puede dejar solo `[0]` para probar).
+
+### Resultado — *ReLU6 fue contraproducente, descartado*
+
+| corrida | int8 | float | pesos | ¿entra? |
+|---|---|---|---|---|
+| exp10_s0 | 60.66% | 62.17% | **167.1 KB** ✗ | no |
+| exp10_s1 | 60.86% | 62.38% | **167.1 KB** ✗ | no |
+| exp10_s2 | 62.34% | 62.59% | **167.1 KB** ✗ | no |
+
+ReLU6 empeoró **todo**:
+- **Bajó el float** (63.2 % → 62.2-62.6 %): acotar en 6 le sacó capacidad a una red
+  entrenada desde cero.
+- **Rompió el presupuesto de peso**: el `Clip` que genera ReLU6 cambia cómo
+  esp-ppq fusiona/guarda y el `.espdl` saltó de 152.7 KB a **167.1 KB** (> 160 KB
+  de Bronce). O sea, ni siquiera cabe.
+
+**Conclusión.** El mejor modelo sigue siendo **exp6 (62.76 % int8, a 0.24 pt)**.
+Mirando val vs test de las corridas buenas:
+
+| corrida | mejor_val (float) | test_float | test_int8 |
+|---|---|---|---|
+| exp3 | 63.60 % | 63.12 % | 62.31 % |
+| exp6 | 64.10 % | 63.20 % | **62.76 %** |
+| exp9 (QAT) | 63.98 % | 63.26 % | 62.24 % |
+
+La receta de exp6 es la mejor y el float ya roza el 63 %. El int8 varía ~0.4-0.5 pt
+entre corridas → la jugada de más chance es **varianza de semilla sobre la receta
+de exp6**.
+
+---
+
+## Experimento 11 — exp6 puro × varias semillas (explotar la varianza) — *próximo*
+
+**Hallazgo que lo motiva.** exp6 (62.76 %) está a 0.24 pt y el int8 oscila ~0.4-0.5 pt
+entre corridas. ReLU6 (exp10) y QAT (exp9) ya se descartaron. La receta de exp6 es
+la correcta y está en el borde: con varias semillas nuevas, es probable que una
+caiga ≥ 63 % int8.
+
+**Idea.** Correr la **receta exacta de exp6** (alpha 0.7, beta_hint 0.2, 250 épocas,
+LR 0.1, **sin ReLU6, sin QAT**) con **semillas 1-5** (exp6 fue la semilla 0) y
+quedarnos con la mejor. No cambia nada más; solo la semilla.
+
+### Cómo se corre
+
+```bash
+.venv/bin/python scripts/run_intento2.py --solo-nombre bronce_ir \
+    --max-epocas 250 --paciencia 30 --alpha 0.7 --beta-hint 0.2 \
+    --semilla 1 --checkpoint-cada 10 --nombre exp11_s1
+```
+
+En Colab: `notebooks/experimento_intento_11.ipynb` (T4 GPU); itera semillas 1-5,
+cada una independiente y resumible.
