@@ -94,6 +94,43 @@ CANDIDATOS: list[dict] = [
         },
         "receta": _receta(),
     },
+    # Bronce V4: MISMA capacidad que bronce_ir (125k params, 155KB) pero menos
+    # downsampling → stage2 a 8x8 y termina en 4x4 (vs 2x2). Usa el margen de MACs
+    # (1.92M→4.39M de 30M) y pico (20→24.5KB de 32KB) para ganar resolución sin
+    # subir los pesos (el stride no cambia los parámetros). Strict-improvement
+    # sobre exp6. Medido con --rapido: 155KB / 24.5KB / 4.39M → cabe en Bronce.
+    {
+        "nombre": "bronce_r4",
+        "nivel": "bronce",
+        "camino": "A",
+        "cfg": {
+            "stem": (20, 2),                    # 32 -> 16
+            "stages": [
+                ("ir", 28, 2, 2, 3),            # 16 -> 8
+                ("ir", 56, 2, 1, 3),            # 8x8  (sin downsample: más cómputo/resolución)
+                ("ir", 88, 2, 2, 3),            # 8 -> 4
+            ],
+        },
+        "receta": _receta(),
+    },
+    # Bronce V7: termina en 8x8 (topología clásica de CIFAR, donde está la
+    # accuracy), con expansión 2 para que el ensanche a 8x8 no pase el pico.
+    # 106k params / 136KB / 30KB / 6.30M → cabe en Bronce. Más resolución que V4
+    # a costa de ~15% menos params. Respaldo si V4 no cruza 63%.
+    {
+        "nombre": "bronce_r8",
+        "nivel": "bronce",
+        "camino": "A",
+        "cfg": {
+            "stem": (24, 2),                    # 32 -> 16
+            "stages": [
+                ("ir", 32, 2, 2, 2),            # 16 -> 8
+                ("ir", 64, 2, 1, 2),            # 8x8
+                ("ir", 96, 2, 1, 2),            # 8x8  (termina en 8x8)
+            ],
+        },
+        "receta": _receta(),
+    },
     # ---------------- Plata (stretch) — también intenta Bronce ----------------
     # 116KB / 16KB / 1.39M → cabe en Plata Y Bronce. Si llega a 63% entra en los dos.
     {

@@ -1,0 +1,2 @@
+tanda  origen                       nombre                               técnica                int8    espdlKB  picoKB  MACsM   niveles
+modelos -                            bronce_ir                            [bronce/camino A] stem20/s2 | ir28x2/s2/e3 ir56x2/s2/e3 ir88x2/s2/e3  61.79%   152.7   20.0   1.92 ninguno

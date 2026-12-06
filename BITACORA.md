@@ -542,3 +542,67 @@ quedarnos con la mejor. No cambia nada más; solo la semilla.
 
 En Colab: `notebooks/experimento_intento_11.ipynb` (T4 GPU); itera semillas 1-5,
 cada una independiente y resumible.
+
+**Local (M2, GPU Metal/MPS) con auto-stop:** `scripts/run_exp11.py` corre las
+semillas **en secuencia** (nunca en paralelo) y **frena apenas una entra en algún
+nivel** (lee el `evaluar.json` después de cada una; si `niveles` no está vacío,
+para y no corre las demás). Es idempotente/resumible (checkpoint cada 50).
+
+```bash
+.venv/bin/python scripts/run_exp11.py                  # semillas 1..5, para al primer nivel
+.venv/bin/python scripts/run_exp11.py --semillas 1 2 3 # subconjunto
+```
+
+---
+
+## exp12 — reproducir exp6 local (M2/MPS): descubrimos el bug del batch
+
+Al correr semillas locales (exp11) dieron **int8 35% y 10%** (vs 62.76% de exp6 en
+Colab). No era la receta ni la varianza: **`busqueda/dispositivo.py:batch_para()`
+devuelve 128 en CUDA y 64 en MPS/CPU**. exp6 entrenó en Colab con batch 128; local
+usaba 64 con el mismo `lr=0.1` (que es el `max_lr` del OneCycle, `entrenar.py:83`)
+→ LR efectivo al doble → el loss se clavaba en ~6.6 y el early-stop (paciencia 30)
+mataba la corrida en la época ~78, antes del annealing.
+
+**Arreglo:** forzar `--batch 128` (igual que Colab) y apagar el early-stop
+(`--paciencia` = `--max-epocas`) para que el OneCycle complete SIEMPRE el annealing.
+exp12_s1 (batch 128, 250 ép) reprodujo la curva de exp6 y dio **int8 61.79%** — ~1pt
+por debajo de Colab (MPS fp32 vs CUDA fp16-AMP), pero ya sano. Confirmó que el techo
+local del arquetipo de exp6 es ~61.8%, por debajo del 63% de Bronce.
+
+## exp13 (bronce_r4) — 🥉 BRONCE. El modelo que entra.
+
+**Diagnóstico clave:** exp6 estaba **sobre-reducido**: stride 2 en todas las etapas,
+terminaba en un mapa **2×2** usando solo **1.92M de 30M MACs** y **20KB de 32KB de
+pico**. Estaba tirando resolución espacial (= accuracy) teniendo presupuesto de sobra.
+Como **el stride NO cambia los parámetros** (`curso/modelos.py:85`), se puede agregar
+resolución (MACs/pico) sin subir los pesos.
+
+**Candidato V4 (`bronce_r4`):** misma capacidad que exp6 (123k params, 152KB) pero
+con la etapa 2 a **8×8** (stride 1) y terminando en **4×4**. Verificado con
+`evaluar.py --rapido` ANTES de entrenar (ver `scripts/chequeo_arqui.py`): cabe en
+Bronce. Entrenado con la receta corregida (batch 128, alpha 0.7, beta_hint 0.2, 250
+épocas, anneal completo).
+
+**Resultado oficial (`evaluar.py`):**
+
+| métrica          | Bronce   | bronce_r4 |
+|------------------|----------|-----------|
+| acc int8         | ≥63%     | **65.67%** ✅ |
+| acc float        | —        | 66.98%    |
+| pesos (.espdl)   | ≤160KB   | 152.1KB ✅ |
+| pico activaciones| ≤32KB    | 24.5KB ✅  |
+| MACs             | ≤30M     | 4.39M ✅   |
+
+`nivel=Bronce`, `compite=true`. 2.67pt de margen sobre el umbral → robusto.
+Entrega: `resultados/intento2/exp13_r4/modelos/bronce_r4.onnx`.
+
+Receta:
+```bash
+.venv/bin/python scripts/run_intento2.py --solo-nombre bronce_r4 \
+    --batch 128 --max-epocas 250 --paciencia 250 --alpha 0.7 --beta-hint 0.2 \
+    --checkpoint-cada 50 --nombre exp13_r4
+```
+
+(Candidato de respaldo `bronce_r8` — termina en 8×8 — quedó en `arquitecturas.py`
+sin entrenar: no hizo falta, V4 ya aprobó con margen.)

@@ -1,0 +1,16 @@
+{
+  "modelo": "bronce_r4.onnx",
+  "parametros": 123024,
+  "macs": 4391008,
+  "pico_activaciones_bytes": 25088,
+  "pico_en": "Conv /features/features.4/f/f.1/f.1.0/Conv",
+  "pesos_bytes": 155712,
+  "acc_int8": 0.6567,
+  "acc_float": 0.6698,
+  "niveles": [
+    "Bronce"
+  ],
+  "nivel": "Bronce",
+  "compite": true,
+  "score": 0.09757732431764526
+}
