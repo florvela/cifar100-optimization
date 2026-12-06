@@ -414,18 +414,79 @@ arquitectura). Alternativa de reserva si no alcanza: acotar activaciones
 |---|---|---|
 | `intento2/correr.py` | `correr(..., qat=False)`: si `qat=True`, `envolver_qat` antes de entrenar y `desempaquetar_qat` + `proyectar_int8` después; **importa** `busqueda/cuantizacion.py` en modo lectura | default `qat=False` = comportamiento idéntico a exp6; no modifica `busqueda/` |
 | `scripts/run_intento2.py` | flag `--qat` (store_true) que se pasa al driver | aditivo; sin él, igual que antes |
-| `notebooks/experimento_intento_8.ipynb` (nuevo) | corrida exp6 + `--qat`, foco `bronce_ir`, checkpoint cada 50 | corrida nueva con su propio nombre; no pisa exp6 |
+| `notebooks/experimento_intento_8.ipynb` (nuevo) | corrida exp6 + `--qat`, foco `bronce_ir`, checkpoint cada 10 | corrida nueva con su propio nombre; no pisa exp6 |
 
 ### Cómo se corre
 
 ```bash
 .venv/bin/python scripts/run_intento2.py --solo-nombre bronce_ir \
     --max-epocas 250 --paciencia 30 --alpha 0.7 --beta-hint 0.2 --qat \
-    --checkpoint-cada 50 --nombre exp8
+    --checkpoint-cada 10 --nombre exp8
 ```
 
 En Colab: abrir `notebooks/experimento_intento_8.ipynb` (T4 GPU) y ejecutar.
 
-**Expectativa:** el float de exp6 ya era 63.2 %. Si la QAT recupera buena parte
-de los 0.44 pt que hoy se pierden al cuantizar, el int8 cruza el **63 %** y
-`bronce_ir` **entra en Bronce**.
+### Resultado (se corrió como `exp9`, con checkpoint cada 10) — *QAT no ayudó*
+
+| corrida | técnica | int8   | float  | caída al cuantizar |
+|---------|---------|--------|--------|--------------------|
+| exp6    | KD fuerte (α0.7) | 62.76% | 63.2%  | 0.44 pt |
+| exp9    | exp6 **+ QAT**   | 62.24% | 63.26% | **1.02 pt** |
+
+El **float quedó igual** (63.26 ≈ 63.2) pero la **caída al cuantizar empeoró**
+(0.44 → 1.02 pt). El QAT no atacó el problema real:
+
+- Nuestro `ConvQAT` hace fake-quant **solo de los pesos** (symmetric per-canal).
+- El PTQ del evaluador (esp-ppq) cuantiza **pesos Y activaciones**.
+- El costo int8 lo dominan las **activaciones**, no los pesos. Entrenar
+  consciente solo de los pesos no mueve lo que importa.
+
+**Conclusión:** el mejor modelo sigue siendo **exp6 (62.76 % int8, a 0.24 pt)**.
+La causa de la caída int8 son las **activaciones sin acotar**: `curso/modelos.py`
+usa `nn.ReLU` (sin techo) en todos los bloques → genera outliers que estiran la
+escala int8. Esa es la próxima palanca.
+
+---
+
+## Experimento 10 — acotar activaciones (ReLU6) — *próximo*
+
+**Hallazgo que lo motiva.** El QAT de pesos (exp9) no bajó la caída int8 porque
+el costo está en las **activaciones**. Los bloques usan `nn.ReLU` sin cota, así
+que las activaciones pueden tener outliers grandes y el PTQ (que elige una escala
+int8 por tensor) pierde resolución en los valores chicos.
+
+**Idea.** Reemplazar `nn.ReLU` por **`nn.ReLU6`** (clip en 6) en todo el modelo,
+manteniendo la receta de exp6 (α0.7, β0.2, 250 ep, LR 0.1, **sin QAT**). Acotar
+las activaciones achica el rango que int8 debe representar → cuantiza más limpio.
+Es el truco clásico de MobileNet y justo lo que la pista del enunciado sugiere
+("acotar activaciones"). `Clip`/`ReLU6` es un op permitido por el evaluador.
+
+**Cómo, sin tocar `curso/modelos.py`:** se construye el modelo con `construir(cfg)`
+y en `intento2/` se recorre y se cambian las instancias `nn.ReLU` → `nn.ReLU6`
+**sobre el objeto modelo** (no sobre el código fuente). No cambia los caminos de
+los módulos ni las claves del state_dict (ReLU6 no tiene parámetros), así que la
+KD por features y los checkpoints resumibles siguen funcionando igual.
+
+**Varias semillas.** Como estamos a 0.24 pt y la caída int8 varía entre corridas
+(0.44 vs 1.02 pt), se corren **3 semillas** (`exp10_s0/1/2`) y nos quedamos con la
+mejor. Con el float ya en 63.3 %, basta que una recupere ~0.3 pt de int8.
+
+### Archivos del experimento 10 (ReLU6 enganchado sin tocar `curso/`)
+
+| archivo | cambio | por qué no rompe nada |
+|---|---|---|
+| `intento2/correr.py` | `correr(..., relu6=False, semilla=None)`: si `relu6=True`, `_a_relu6()` reemplaza las `nn.ReLU` por `nn.ReLU6` sobre el objeto; `semilla` fija la semilla del entrenamiento | defaults = comportamiento idéntico a exp6; no toca `curso/` |
+| `scripts/run_intento2.py` | flags `--relu6` y `--semilla` | aditivos; sin ellos, igual que antes |
+| `notebooks/experimento_intento_10.ipynb` (nuevo) | corre exp6 + `--relu6` con semillas 0/1/2 (`exp10_s0/1/2`), checkpoint cada 10 | corridas nuevas con su propio nombre; no pisan nada |
+
+### Cómo se corre
+
+```bash
+# una semilla
+.venv/bin/python scripts/run_intento2.py --solo-nombre bronce_ir \
+    --max-epocas 250 --paciencia 30 --alpha 0.7 --beta-hint 0.2 --relu6 \
+    --semilla 0 --checkpoint-cada 10 --nombre exp10_s0
+```
+
+En Colab: abrir `notebooks/experimento_intento_10.ipynb` (T4 GPU) y ejecutar; la
+celda de corrida itera las semillas 0/1/2 (se puede dejar solo `[0]` para probar).

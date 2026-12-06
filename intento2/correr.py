@@ -57,6 +57,27 @@ def _construir(cfg: dict):
     return construir(cfg)
 
 
+def _a_relu6(modelo: torch.nn.Module) -> int:
+    """Reemplaza cada `nn.ReLU` por `nn.ReLU6` (clip en 6) sobre el objeto modelo,
+    sin tocar `curso/modelos.py`. ReLU6 no tiene parámetros → no cambia las claves
+    del state_dict ni los caminos de los módulos (la KD por features sigue igual).
+    Devuelve cuántas activaciones se acotaron."""
+    nn = torch.nn
+    cambiadas = 0
+
+    def recorrer(modulo: torch.nn.Module) -> None:
+        nonlocal cambiadas
+        for nombre, hijo in list(modulo.named_children()):
+            if isinstance(hijo, nn.ReLU):
+                setattr(modulo, nombre, nn.ReLU6(inplace=getattr(hijo, "inplace", False)))
+                cambiadas += 1
+            else:
+                recorrer(hijo)
+
+    recorrer(modelo)
+    return cambiadas
+
+
 def correr(
     carpeta: Path,
     device: str,
@@ -76,6 +97,8 @@ def correr(
     beta_hint: float | None = None,
     temperatura: float | None = None,
     qat: bool = False,
+    relu6: bool = False,
+    semilla: int | None = None,
 ) -> list[dict]:
     """`max_epocas`/`paciencia` son overrides opcionales de la receta de cada
     candidato (default None = usar lo que dice la receta). Sirven para el
@@ -93,7 +116,13 @@ def correr(
     por STE sobre los pesos, `busqueda/cuantizacion.py`) ANTES de entrenar, así el
     modelo aprende pesos amigables a int8; al terminar se desempaquetan los
     wrappers y se proyectan los pesos a la grilla int8. Mismo patrón que la QAT de
-    `busqueda/tanda2.py`. Ataca la caída de accuracy al cuantizar."""
+    `busqueda/tanda2.py`. Ataca la caída de accuracy al cuantizar.
+
+    Experimento 10 (ReLU6): `relu6=True` reemplaza las `nn.ReLU` del modelo por
+    `nn.ReLU6` (clip en 6), sobre el objeto (no toca `curso/modelos.py`). Acota las
+    activaciones → el PTQ del evaluador cuantiza más limpio (la pérdida int8 la
+    dominan las activaciones, no los pesos). `semilla` fija la semilla del
+    entrenamiento (default None = 0) para poder correr varias semillas."""
     resultados = []
     teacher, _ = cargar_baseline()
     c_teacher = canales_finales(teacher)
@@ -121,6 +150,9 @@ def correr(
         modelo = _construir(cand["cfg"])
         if pesos_init is not None:
             modelo.load_state_dict(pesos_init)  # warm-start desde el .pth previo
+        if relu6:
+            n6 = _a_relu6(modelo)  # acota activaciones (ReLU6) para cuantizar más limpio
+            print(f"  relu6: {n6} activaciones acotadas", flush=True)
         info_qat = None
         if qat:
             from busqueda.cuantizacion import envolver_qat
@@ -140,6 +172,7 @@ def correr(
         comunes = dict(
             device=device,
             batch=batch,
+            semilla=semilla if semilla is not None else 0,
             lr=lr if lr is not None else receta["lr"],
             teacher=teacher,
             alpha=alpha if alpha is not None else receta["alpha"],

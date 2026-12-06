@@ -86,6 +86,10 @@ def main() -> int:
     parser.add_argument("--temperatura", type=float, default=None, help="override de la temperatura de la KD")
     parser.add_argument("--qat", action="store_true",
                         help="entrenar quantization-aware (envuelve convs con fake-quant int8)")
+    parser.add_argument("--relu6", action="store_true",
+                        help="acotar activaciones: reemplaza nn.ReLU por nn.ReLU6 (clip en 6)")
+    parser.add_argument("--semilla", type=int, default=None,
+                        help="semilla del entrenamiento (para correr varias semillas)")
     args = parser.parse_args()
 
     device = resolver(args.device)
@@ -130,7 +134,7 @@ def main() -> int:
         checkpoint_cada=args.checkpoint_cada, al_checkpoint=al_checkpoint,
         solo_nombre=args.solo_nombre, lr=args.lr, init_desde=args.desde,
         alpha=args.alpha, beta_hint=args.beta_hint, temperatura=args.temperatura,
-        qat=args.qat,
+        qat=args.qat, relu6=args.relu6, semilla=args.semilla,
     )
 
     print("\nTabla", flush=True)
