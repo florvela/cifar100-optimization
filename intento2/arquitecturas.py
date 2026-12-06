@@ -131,6 +131,26 @@ CANDIDATOS: list[dict] = [
         },
         "receta": _receta(),
     },
+    # Plata: bronce_r4 achicado. Misma topología de resolución (stage2 a 8x8,
+    # termina en 4x4) que dio 65.67% en Bronce, pero con canales más chicos para
+    # entrar en Plata. Medido cuantizando sin entrenar (scripts/chequeo_arqui.py):
+    # 124.8KB / 18KB / 3.24M → cabe en Plata (y en Bronce). stage2 con expansión 2
+    # para mantener el pico bajo. Es el más grande que entra en Plata (98k params);
+    # con +3.67pt de colchón sobre la barra (62%), el achique debería sobrarle.
+    {
+        "nombre": "plata_r4",
+        "nivel": "plata",
+        "camino": "A",
+        "cfg": {
+            "stem": (18, 2),                    # 32 -> 16
+            "stages": [
+                ("ir", 26, 2, 2, 3),            # 16 -> 8
+                ("ir", 52, 2, 1, 2),            # 8x8  (resolución; exp2 para el pico)
+                ("ir", 80, 2, 2, 3),            # 8 -> 4
+            ],
+        },
+        "receta": _receta(),
+    },
     # ---------------- Plata (stretch) — también intenta Bronce ----------------
     # 116KB / 16KB / 1.39M → cabe en Plata Y Bronce. Si llega a 63% entra en los dos.
     {
@@ -143,6 +163,26 @@ CANDIDATOS: list[dict] = [
                 ("ir", 24, 2, 2, 3),            # 16 -> 8
                 ("ir", 48, 2, 2, 3),            # 8 -> 4
                 ("ir", 72, 2, 2, 3),            # 4 -> 2
+            ],
+        },
+        "receta": _receta(),
+    },
+    # Oro: plata_r4 achicado ~a la mitad. Misma topología de resolución (stage2 a
+    # 8x8, termina en 4x4) con canales chicos (18/36/52) y expansión 2 en todo.
+    # Medido exacto (scripts/chequeo_arqui.py --pesos): 63.7KB / 12KB / 1.35M → el
+    # más grande que entra en Oro (37k params). Acá lo que aprieta es el peso
+    # (<=64KB); pico y MACs sobran. La barra de accuracy (52%) es baja vs lo que
+    # venimos logrando, así que el margen debería alcanzar.
+    {
+        "nombre": "oro_r4",
+        "nivel": "oro",
+        "camino": "A",
+        "cfg": {
+            "stem": (16, 2),                    # 32 -> 16
+            "stages": [
+                ("ir", 18, 2, 2, 2),            # 16 -> 8
+                ("ir", 36, 2, 1, 2),            # 8x8  (resolución)
+                ("ir", 52, 2, 2, 2),            # 8 -> 4
             ],
         },
         "receta": _receta(),

@@ -1,0 +1,17 @@
+{
+  "modelo": "plata_r4.onnx",
+  "parametros": 96740,
+  "macs": 3238656,
+  "pico_activaciones_bytes": 18432,
+  "pico_en": "Conv /features/features.1/f/f.0/f.0.0/Conv",
+  "pesos_bytes": 129152,
+  "acc_int8": 0.6382,
+  "acc_float": 0.6442,
+  "niveles": [
+    "Bronce",
+    "Plata"
+  ],
+  "nivel": "Plata",
+  "compite": true,
+  "score": 0.07932961324207656
+}

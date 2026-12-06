@@ -27,44 +27,31 @@ from curso.modelos import construir, exportar_onnx  # noqa: E402
 
 EVALUAR = RAIZ / "curso" / "evaluar.py"
 BRONCE = {"pesos": 163840, "pico": 32768, "macs": 30_000_000, "acc": 0.63}
+PLATA = {"pesos": 131072, "pico": 24576, "macs": 8_000_000, "acc": 0.62}
+ORO = {"pesos": 65536, "pico": 16384, "macs": 2_000_000, "acc": 0.52}
+OBJETIVO = ORO  # presupuesto contra el que se chequea
 
 # Variantes. La base (V0) es exp6. Las demás solo RELAJAN strides en etapas
 # tardías para mantener mapas más grandes (más resolución = más accuracy) sin
 # tocar canales/bloques → mismos params → mismos pesos.
 VARIANTES = {
-    # V0: exp6 tal cual. Termina en 2x2.
-    "V0_exp6": {"stem": (20, 2), "stages": [
-        ("ir", 28, 2, 2, 3), ("ir", 56, 2, 2, 3), ("ir", 88, 2, 2, 3)]},
-    # V1: última etapa stride 1 → termina en 4x4.
-    "V1_last_s1": {"stem": (20, 2), "stages": [
-        ("ir", 28, 2, 2, 3), ("ir", 56, 2, 2, 3), ("ir", 88, 2, 1, 3)]},
-    # V2: últimas dos etapas stride 1 → termina en 8x8 (topología tipo ResNet-CIFAR).
-    "V2_last2_s1": {"stem": (20, 2), "stages": [
-        ("ir", 28, 2, 2, 3), ("ir", 56, 2, 1, 3), ("ir", 88, 2, 1, 3)]},
-    # V3: como V2 pero sumando 1 bloque por etapa tardía (más capacidad; sube params).
-    "V3_last2_s1_mas_bloques": {"stem": (20, 2), "stages": [
-        ("ir", 28, 2, 2, 3), ("ir", 56, 3, 1, 3), ("ir", 88, 3, 1, 3)]},
-    # V4: stage2 a 8x8 pero stage3 vuelve a 4x4 (controla el pico, más cómputo a 8x8).
-    "V4_st2_s1_st3_s2": {"stem": (20, 2), "stages": [
-        ("ir", 28, 2, 2, 3), ("ir", 56, 2, 1, 3), ("ir", 88, 2, 2, 3)]},
-    # V5: termina en 8x8 pero con expansión 2 en las etapas tardías (baja el pico).
-    "V5_end8_exp2_late": {"stem": (20, 2), "stages": [
-        ("ir", 28, 2, 2, 3), ("ir", 56, 2, 1, 2), ("ir", 88, 2, 1, 2)]},
-    # V6: expansión 2 en todo, termina en 8x8.
-    "V6_exp2_end8": {"stem": (20, 2), "stages": [
-        ("ir", 28, 2, 2, 2), ("ir", 56, 2, 1, 2), ("ir", 88, 2, 1, 2)]},
-    # V7: exp2, canales un poco más anchos (usa el margen de pesos), termina en 8x8.
-    "V7_exp2_wide_end8": {"stem": (24, 2), "stages": [
-        ("ir", 32, 2, 2, 2), ("ir", 64, 2, 1, 2), ("ir", 96, 2, 1, 2)]},
-    # V8: exp2 end 8x8, más ancho aún para recuperar los ~125k params de exp6.
-    "V8_exp2_wide8_end8": {"stem": (24, 2), "stages": [
-        ("ir", 36, 2, 2, 2), ("ir", 72, 2, 1, 2), ("ir", 112, 2, 1, 2)]},
-    # V9: como V8, el más ancho que todavía entre en pico<=32.
-    "V9_exp2_wider_end8": {"stem": (28, 2), "stages": [
-        ("ir", 40, 2, 2, 2), ("ir", 80, 2, 1, 2), ("ir", 120, 2, 1, 2)]},
-    # V10: 125k params de exp6 pero stage2 Y stage3 con 1 bloque extra a 4x4/8x8 mixto.
-    "V10_st2_s1_3b": {"stem": (20, 2), "stages": [
-        ("ir", 28, 2, 2, 3), ("ir", 56, 3, 1, 3), ("ir", 88, 2, 2, 3)]},
+    # --- Oro: plata_r4 achicado ~a la mitad (misma resolución 8x8/4x4, canales chicos).
+    # Presupuesto durísimo: MACs<=2M y pico<=16KB son lo que aprieta.
+    # OA: 16/32/48, stage1 e2 (baja pico a 16x16), stage2@8x8 e2, termina en 4x4.
+    "OA_16_32_48": {"stem": (16, 2), "stages": [
+        ("ir", 16, 2, 2, 2), ("ir", 32, 2, 1, 2), ("ir", 48, 2, 2, 3)]},
+    # OB: más chico aún.
+    "OB_14_28_44": {"stem": (14, 2), "stages": [
+        ("ir", 16, 2, 2, 2), ("ir", 28, 2, 1, 2), ("ir", 44, 2, 2, 2)]},
+    # OC: termina en 2x2 (menos MACs/pico), por si OA/OB se pasan.
+    "OC_16_32_48_end2": {"stem": (16, 2), "stages": [
+        ("ir", 16, 2, 2, 2), ("ir", 32, 2, 2, 2), ("ir", 48, 2, 2, 3)]},
+    # OD: depthwise-separable (sin expansión → pico bajo), termina en 4x4.
+    "OD_dws_24_40_56": {"stem": (16, 2), "stages": [
+        ("dws", 24, 2, 2, 1), ("dws", 40, 2, 1, 1), ("dws", 56, 2, 2, 1)]},
+    # OE: un poco más grande, a ver cuánto margen de capacidad hay bajo Oro.
+    "OE_18_36_52": {"stem": (16, 2), "stages": [
+        ("ir", 18, 2, 2, 2), ("ir", 36, 2, 1, 2), ("ir", 52, 2, 2, 2)]},
 }
 
 
@@ -72,22 +59,24 @@ def params(m) -> int:
     return sum(p.numel() for p in m.parameters())
 
 
-def rapido(cfg) -> dict:
+def rapido(cfg, exacto=False) -> dict:
+    """exacto=False: solo MACs/pico (--rapido, segundos). exacto=True: cuantiza el
+    modelo SIN entrenar para medir el tamaño real del .espdl (pesos), que solo
+    depende de la arquitectura. Usa --n-test 1 --sin-float para que sea rápido."""
     m = construir(cfg)
     n = params(m)
     with tempfile.TemporaryDirectory(dir=RAIZ) as d:
         onnx = Path(d) / "cand.onnx"
         js = Path(d) / "r.json"
         exportar_onnx(m, onnx)
-        r = subprocess.run(
-            [sys.executable, str(EVALUAR), str(onnx), "--rapido", "--json", str(js)],
-            cwd=RAIZ, capture_output=True, text=True,
-        )
+        cmd = [sys.executable, str(EVALUAR), str(onnx), "--json", str(js)]
+        cmd += ["--n-test", "1", "--sin-float"] if exacto else ["--rapido"]
+        r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True)
         if not js.is_file():
             return {"params": n, "error": (r.stderr or r.stdout)[-800:]}
         d = json.loads(js.read_text())
     return {"params": n, "macs": d.get("macs"), "pico": d.get("pico_activaciones_bytes"),
-            "pico_en": d.get("pico_en")}
+            "pico_en": d.get("pico_en"), "pesos": d.get("pesos_bytes")}
 
 
 def kb(b):
@@ -95,17 +84,20 @@ def kb(b):
 
 
 def main() -> int:
-    print(f"Presupuesto BRONCE: pesos<=160KB, pico<=32KB, MACs<=30M, acc>=0.63\n")
-    print(f"{'variante':<26} {'params':>8} {'pesos~':>9} {'pico':>9} {'MACs':>9}  cabe?")
+    o = OBJETIVO
+    print(f"Presupuesto: pesos<={o['pesos']/1024:.0f}KB, pico<={o['pico']/1024:.0f}KB, "
+          f"MACs<={o['macs']/1e6:.0f}M, acc>={o['acc']}\n")
+    exacto = "--pesos" in sys.argv  # mide pesos reales cuantizando (más lento)
+    print(f"{'variante':<26} {'params':>8} {'pesos':>9} {'pico':>9} {'MACs':>9}  cabe?")
     for nombre, cfg in VARIANTES.items():
-        r = rapido(cfg)
+        r = rapido(cfg, exacto=exacto)
         if "error" in r:
             print(f"{nombre:<26} {r['params']:>8}  ERROR: {r['error']}")
             continue
-        pesos_est = r["params"] + 33 * 1024  # overhead ~33KB (empírico de exp6)
-        cabe = (pesos_est <= BRONCE["pesos"] and r["pico"] <= BRONCE["pico"]
-                and r["macs"] <= BRONCE["macs"])
-        print(f"{nombre:<26} {r['params']:>8} {kb(pesos_est):>9} {kb(r['pico']):>9} "
+        pesos = r["pesos"] if exacto and r.get("pesos") else r["params"] + 33 * 1024
+        cabe = (pesos <= o["pesos"] and r["pico"] <= o["pico"] and r["macs"] <= o["macs"])
+        marca = "" if exacto else "~"
+        print(f"{nombre:<26} {r['params']:>8} {marca+kb(pesos):>9} {kb(r['pico']):>9} "
               f"{r['macs']/1e6:>7.2f}M  {'SÍ' if cabe else 'NO'}   pico@{r.get('pico_en','')}")
     return 0
 

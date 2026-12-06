@@ -606,3 +606,73 @@ Receta:
 
 (Candidato de respaldo `bronce_r8` — termina en 8×8 — quedó en `arquitecturas.py`
 sin entrenar: no hizo falta, V4 ya aprobó con margen.)
+
+## exp14 (plata_r4) — 🥈 PLATA (y también Bronce, con un solo modelo)
+
+**Estrategia:** reusar el modelo que ganó Bronce (bronce_r4, int8 65.67%) y
+ACHICARLO hasta entrar en Plata, gastando el colchón de accuracy (+3.67pt sobre la
+barra de 62% de Plata). Misma topología de resolución (stage2 a 8×8, termina en 4×4),
+canales más chicos (26/52/80 vs 28/56/88), stage2 con expansión 2 para bajar el pico.
+
+Se eligió el candidato más grande que entra en Plata midiendo el `.espdl` exacto
+(cuantizando SIN entrenar, `scripts/chequeo_arqui.py --pesos`): 97k params / 126.1KB
+/ 18KB / 3.24M. Receta idéntica (batch 128, anneal completo, alpha 0.7, beta 0.2).
+
+**Resultado oficial (`evaluar.py`): int8 63.82% → `niveles: [Bronce, Plata]`.**
+
+| métrica          | Plata  | Bronce | plata_r4 |
+|------------------|--------|--------|----------|
+| acc int8         | ≥62%   | ≥63%   | **63.82%** ✅✅ |
+| acc float        | —      | —      | 64.42%   |
+| pesos (.espdl)   | ≤128KB | ≤160KB | 126.1KB ✅✅ |
+| pico             | ≤24KB  | ≤32KB  | 18.0KB ✅✅  |
+| MACs             | ≤8M    | ≤30M   | 3.24M ✅✅   |
+
+Como su accuracy cruza el 63% de Bronce Y es lo bastante chico, cumple las dos
+filas → **entra en 2 niveles con un solo modelo** (nota 8). Entrega:
+`resultados/intento2/exp14_plata/modelos/plata_r4.onnx` (sirve para Bronce y Plata).
+
+Receta:
+```bash
+.venv/bin/python scripts/run_intento2.py --solo-nombre plata_r4 \
+    --batch 128 --max-epocas 250 --paciencia 250 --alpha 0.7 --beta-hint 0.2 \
+    --checkpoint-cada 50 --nombre exp14_plata
+```
+
+## exp15 (oro_r4) — 🥇 ORO. Los 3 niveles → nota 10.
+
+**Estrategia:** mismo método — achicar el modelo ganador manteniendo la topología de
+resolución (stage2 a 8×8, termina en 4×4), ahora hasta ~la mitad de plata_r4
+(18/36/52, expansión 2). En Oro lo que aprieta es el PESO (≤64KB); pico y MACs sobran.
+Se eligió el candidato más grande que entra midiendo el `.espdl` exacto sin entrenar
+(`scripts/chequeo_arqui.py --pesos`): 37k params / 63.7KB / 12KB / 1.35M. Receta
+idéntica (batch 128, anneal completo).
+
+**Resultado oficial (`evaluar.py`): int8 53.02% → `niveles: [Oro]`.**
+
+| métrica          | Oro    | oro_r4  |
+|------------------|--------|---------|
+| acc int8         | ≥52%   | **53.02%** ✅ |
+| acc float        | —      | 55.38%  |
+| pesos (.espdl)   | ≤64KB  | 63.7KB ✅ |
+| pico             | ≤16KB  | 12.0KB ✅  |
+| MACs             | ≤2M    | 1.35M ✅   |
+
+Entrega: `resultados/intento2/exp15_oro/modelos/oro_r4.onnx`.
+
+### RESUMEN FINAL — nota 10 (los 3 niveles)
+
+Un modelo dedicado por nivel (entregables):
+
+| nivel  | modelo (onnx)                                     | int8   |
+|--------|---------------------------------------------------|--------|
+| Bronce | resultados/intento2/exp13_r4/.../bronce_r4.onnx    | 65.67% |
+| Plata  | resultados/intento2/exp14_plata/.../plata_r4.onnx  | 63.82% (cumple también Bronce) |
+| Oro    | resultados/intento2/exp15_oro/.../oro_r4.onnx      | 53.02% |
+
+**Clave de todo:** exp6 estaba sobre-reducido (terminaba en 2×2, usaba 1.9M de 30M
+MACs). Devolverle resolución espacial (stage2 a 8×8, terminar en 4×4) SIN subir
+params (el stride no cambia el peso) subió la accuracy de 62.76% a 65.67%. A partir
+de ahí, un solo "molde" escalado en canales — verificado siempre con
+`chequeo_arqui.py` antes de entrenar — entró en los tres niveles:
+bronce_r4 (125k) → plata_r4 (97k) → oro_r4 (37k).

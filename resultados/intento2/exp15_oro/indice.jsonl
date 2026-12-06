@@ -1,0 +1,1 @@
+{"nombre": "oro_r4", "tanda": "modelos", "tecnica": "[oro/camino A] stem16/s2 | ir18x2/s2/e2 ir36x2/s1/e2 ir52x2/s2/e2", "origen": null, "niveles": ["Oro"], "acc_int8": 0.5302, "pesos_bytes": 65216, "macs": 1348432, "pico_activaciones_bytes": 12288}

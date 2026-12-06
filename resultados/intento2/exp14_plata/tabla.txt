@@ -1,0 +1,4 @@
+tanda  origen                       nombre                               técnica                int8    espdlKB  picoKB  MACsM   niveles
+modelos -                            plata_r4                             [plata/camino A] stem18/s2 | ir26x2/s2/e3 ir52x2/s1/e2 ir80x2/s2/e3  63.82%   126.1   18.0   3.24 Bronce, Plata
+modelos -                            plata_r4                             [plata/camino A] stem18/s2 | ir26x2/s2/e3 ir52x2/s1/e2 ir80x2/s2/e3  63.82%   126.1   18.0   3.24 Bronce, Plata
+modelos -                            plata_r4                             [plata/camino A] stem18/s2 | ir26x2/s2/e3 ir52x2/s1/e2 ir80x2/s2/e3  63.82%   126.1   18.0   3.24 Bronce, Plata
