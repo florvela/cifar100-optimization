@@ -15,46 +15,50 @@ Diciembre de 2026
 
 ## 1. Punto de partida
 
-CIFAR-100: imágenes de 32×32 píxeles en color, 100 clases.
-
 ![Muestras de CIFAR-100](docs/img/cifar100_muestras.png)
 
-La cátedra nos dio una ResNet-56 ya entrenada que llega a 71.8 % en int8, pero pesa 950 KB (casi seis veces el límite de Bronce) y hace 126 M de MACs. No la achiqué: la usé como profesora para la destilación y diseñé una red alumna chica desde cero. En la Figura 1 está la profesora y en la Figura 2 la alumna, para compararlas.
+CIFAR-100: imágenes de 32×32 píxeles en color, 100 clases.
 
-![Figura 1](docs/img/fig1_profesora_resnet56.png)
+La cátedra nos dio una ResNet-56 ya entrenada que llega a 71.8 % en int8, pero pesa 950 KB (casi seis veces el límite de Bronce) y hace 126 M de MACs.
 
-*Figura 1. ResNet-56 de la cátedra, usada como profesora. La altura de cada etapa representa su resolución espacial; debajo se indican canales y parámetros.*
+La usé como profesora para la destilación y diseñé una red alumna chica desde cero.
 
 ## 2. Cómo lo encaré
 
 - **Destilación de conocimiento (KD):** la red chica aprende imitando al ResNet-56. Se usaron pesos alpha = 0.7 (logits) y beta-hint = 0.2 (features).
 - **Entrenamiento con OneCycle:** 250 épocas, batch 128, sin early-stop, para que el learning rate complete su annealing hasta cero.
-- **Diseño con presupuesto previo:** cada arquitectura se dimensionó para caber en su nivel antes de entrenar, con un chequeo rápido de pesos, pico y MACs (`scripts/chequeo_arqui.py`).
-- **Evaluación:** con el evaluador oficial sobre el modelo cuantizado a int8.
+- **Diseño con presupuesto previo:** cada arquitectura se dimensionó para caber en su nivel antes de entrenar, con un chequeo rápido de pesos, pico y MACs (`scripts/chequeo_arqui.py`)
 - **Convoluciones separables:** los bloques ir usan una convolución depthwise (un filtro 3×3 por canal) más convoluciones pointwise (1×1). Es mucho más barato que la 3×3 completa de los bloques basic, y por eso pasé de 860 k a 125 k parámetros.
 - **Menos capas y canales:** bajé de 27 bloques a 6, y Plata y Oro son la misma red que Bronce con menos canales.
-- **Poda:** la probé en el tramo 1, pero no alcanzó, así que pasé a diseñar la red desde cero.
+- **Poda:** la probé en los primeros experimentos, pero no alcanzó, así que pasé a diseñar la red desde cero.
 
 ## 3. Experimentos
 
-### Tramo 1: búsqueda inicial (Experimento 1)
+### Etapa 1: búsqueda inicial (Experimento 1)
 
 Se armaron variantes del baseline (NAS con bloques dws/ir, factorización, poda) combinadas con destilación, QAT y BN-folding.
 
 Ningún modelo entró en ningún nivel. Lo chico era impreciso (`nas_dws`, 16.9 %) y lo preciso seguía siendo enorme (`nas_ir`, 72 % pero 534 KB; `bn_folding`, 71.8 % pero 950 KB). Ni la poda ni la factorización alcanzaban para achicar la ResNet-56 sin perder accuracy, así que cambié de estrategia: diseñar una red chica desde cero.
 
-### Tramo 2: arquitecturas dirigidas y diagnóstico (Experimentos 2 a 10)
+### Etapa 2: arquitecturas dirigidas y diagnóstico (Experimentos 2 a 10)
 
 En vez de achicar la ResNet-56, diseñé redes chicas a propósito y fui cambiando una cosa por vez para ver qué movía la accuracy.
 
-La alumna (Figura 2) cambia los bloques basic de la profesora por bloques ir (inverted residual, los de MobileNetV2): una 1×1 que expande los canales ×3, una depthwise 3×3 y otra 1×1 que los vuelve a comprimir, con conexión residual. Además tiene 6 bloques en lugar de 27.
+La red “alumna” cambia los bloques basic de la profesora por bloques ir (inverted residual, los de MobileNetV2): una 1×1 que expande los canales ×3, una depthwise 3×3 y otra 1×1 que los vuelve a comprimir, con conexión residual. Además tiene 6 bloques en vez de 27.
+
 Un stem 3×3 de 20 canales con stride 2 baja la imagen a 16×16, y tres etapas de dos bloques con stride 2 la llevan a 8×8, 4×4 y 2×2, con 28, 56 y 88 canales.
 
-Queda en 125 k parámetros (152 KB), 1.9 M de MACs y 20 KB de pico: unas siete veces menos parámetros que la profesora. Ese mapa final de 2×2 fue el problema que resolví en el Tramo 3.
+Queda en 125 k parámetros (152 KB), 1.9 M de MACs y 20 KB de pico: unas siete veces menos parámetros que la red “profesora”. Ese mapa final de 2×2 fue el problema que resolví en la etapa 3.
+
+En la Figura 1 está la profesora y en la Figura 2 la alumna, para compararlas.
+
+![Figura 1](docs/img/fig1_profesora_resnet56.png)
+
+*Figura 1. ResNet-56 de la cátedra, usada como profesora. La altura de cada etapa representa su resolución espacial; debajo se indican canales y parámetros.*
 
 ![Figura 2](docs/img/fig2_alumna_bronce_ir.png)
 
-*Figura 2. Red alumna diseñada desde cero, base de los experimentos del Tramo 2. Cada etapa reduce la resolución a la mitad hasta llegar a 2×2.*
+*Figura 2. Red alumna diseñada desde cero, base de los experimentos de la etapa 2. Cada etapa reduce la resolución a la mitad hasta llegar a 2×2.*
 
 | Exp | Qué se probó | Accuracy int8 | Conclusión |
 |---|---|---|---|
@@ -67,11 +71,11 @@ Queda en 125 k parámetros (152 KB), 1.9 M de MACs y 20 KB de pico: unas siete v
 | 8 y 9 | QAT | 62.24 % | No ayudó: el costo int8 está en las activaciones |
 | 10 | ReLU6 para acotar activaciones | 60 a 62 % | Bajó el float y se pasó de pesos (167 KB) |
 
-Al cierre del tramo, el mejor modelo (Exp 6) quedaba a 0.24 puntos de Bronce, con las palancas de entrenamiento y cuantización agotadas.
+El mejor modelo (Exp 6) quedaba a 0.24 puntos de Bronce, con las palancas de entrenamiento y cuantización agotadas.
 
-### Tramo 3: entrenamiento local y desbloqueo (Exp 11 a 15)
+### Etapa 3: entrenamiento local y desbloqueo (Exp 11 a 15)
 
-Acá pasé a entrenar en mi Mac en vez de Colab.
+Acá pasé a entrenar en mi Mac en vez de Google Colab.
 
 - **Exp 11, un bug al pasar a la Mac:** los modelos daban 35 % y 10 %. El batch por defecto era 64 en la Mac (MPS) y 128 en Colab (CUDA); con el mismo learning rate, eso duplicaba el LR efectivo y el early-stop cortaba antes del annealing.
 - **Exp 12, el arreglo:** forzar batch 128 y desactivar el early-stop. Se reprodujo la curva de Colab (61.79 %).
@@ -94,12 +98,9 @@ Los tres los confirmó el evaluador oficial, y el de Plata también cumple Bronc
 
 ## 5. Aprendizajes
 
-1. **El annealing tiene que terminar.** La accuracy sale del final del schedule OneCycle. Cortar ese tramo, por early-stop o por estirar las épocas, la arruina. En la Mac hay que fijar batch 128 o el LR efectivo se dispara.
-2. **Primero resolución, después capacidad.** El modelo desperdiciaba resolución espacial teniendo MACs y pico de sobra. Devolvérsela sin subir los pesos, que eran el verdadero cuello de botella, fue lo que cruzó Bronce.
-3. **La pérdida por cuantización viene de las activaciones, no de los pesos.** Por eso QAT de pesos no ayudó.
-4. **Más destilación no siempre es mejor:** alpha 0.7 fue el punto óptimo; 0.8 desplomó el int8.
-
-El problema no era aprender CIFAR-100 sino comprimir sin perder accuracy; el desbloqueo fue aprovechar el cómputo sobrante para recuperar resolución espacial, y el mismo diseño achicado entró en los tres niveles.
+1. **Primero resolución, después capacidad.** El modelo desperdiciaba resolución espacial teniendo MACs y pico de sobra. Devolvérsela sin subir los pesos, que eran el verdadero cuello de botella, fue lo que cruzó Bronce.
+2. **La pérdida por cuantización viene de las activaciones, no de los pesos.** Por eso QAT de pesos no ayudó.
+3. **Más destilación no siempre es mejor:** alpha 0.7 fue el punto óptimo; 0.8 desplomó el int8.
 
 ## 6. Cómo reproducir
 
